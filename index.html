@@ -8,154 +8,85 @@
 <title>NOVA TOOLS | ابزارهای هوشمند</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#070b16;
+color:#fff;
+line-height:1.9;
 }
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #070b16;
-  color: #fff;
-  line-height: 1.8;
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+border-bottom:1px solid #183253;
 }
-
-header {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #142b4b;
+.logo{font-size:23px;font-weight:bold;color:#35aaff}
+.version{
+background:#10233c;
+color:#48baff;
+padding:5px 12px;
+border-radius:20px;
+font-size:12px;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #28aaff;
-  letter-spacing: 1px;
+.hero{text-align:center;padding:65px 20px 45px}
+.app-icon{
+width:110px;height:110px;
+margin:auto;
+border-radius:30px;
+background:linear-gradient(135deg,#087cff,#061a3d);
+border:2px solid #28aaff;
+box-shadow:0 0 35px #087cff66;
+display:flex;align-items:center;justify-content:center;
+font-size:48px;font-weight:bold;
 }
-
-.version {
-  background: #10233c;
-  color: #48baff;
-  padding: 5px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+h1{margin-top:22px;font-size:34px;color:#35aaff}
+.subtitle{color:#aab8ca;margin:12px auto 25px;max-width:480px}
+.download{
+display:inline-block;
+background:linear-gradient(135deg,#087cff,#0050c9);
+color:white;
+padding:14px 35px;
+border-radius:13px;
+text-decoration:none;
+font-size:17px;
+font-weight:bold;
+box-shadow:0 0 25px #087cff55;
 }
-
-.hero {
-  text-align: center;
-  padding: 65px 20px 45px;
+.download:active{transform:scale(.97)}
+.info{color:#8495aa;font-size:12px;margin-top:12px}
+.section{padding:25px 20px;max-width:850px;margin:auto}
+.section h2{color:#39aaff;margin-bottom:18px;font-size:21px}
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:13px;
 }
-
-.app-icon {
-  width: 105px;
-  height: 105px;
-  margin: auto;
-  border-radius: 28px;
-  background: linear-gradient(135deg,#087cff,#061a3d);
-  border: 2px solid #28aaff;
-  box-shadow: 0 0 35px #087cff66;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 42px;
-  font-weight: bold;
+.feature{
+background:#101a2b;
+border:1px solid #1b3555;
+border-radius:15px;
+padding:20px 12px;
+text-align:center;
 }
-
-h1 {
-  margin-top: 25px;
-  font-size: 32px;
-  color: #35aaff;
+.symbol{font-size:28px}
+.feature h3{font-size:14px;color:#45b3ff}
+.feature p{color:#aab8ca;font-size:12px;margin-top:5px}
+.about{
+background:#0d1728;
+border:1px solid #1b3555;
+border-radius:16px;
+padding:20px;
+color:#b7c5d8;
 }
-
-.subtitle {
-  color: #aab8ca;
-  margin: 12px auto 25px;
-  max-width: 450px;
-}
-
-.download {
-  display: inline-block;
-  background: linear-gradient(135deg,#087cff,#0050c9);
-  color: white;
-  padding: 14px 35px;
-  border-radius: 13px;
-  text-decoration: none;
-  font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 0 25px #087cff55;
-  transition: .2s;
-}
-
-.download:active {
-  transform: scale(.96);
-}
-
-.info {
-  color: #8495aa;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.section {
-  padding: 25px 20px;
-  max-width: 850px;
-  margin: auto;
-}
-
-.section h2 {
-  color: #39aaff;
-  margin-bottom: 18px;
-  font-size: 21px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 13px;
-}
-
-.feature {
-  background: #101a2b;
-  border: 1px solid #1b3555;
-  border-radius: 15px;
-  padding: 20px 12px;
-  text-align: center;
-}
-
-.feature .symbol {
-  font-size: 27px;
-  margin-bottom: 8px;
-}
-
-.feature h3 {
-  font-size: 14px;
-  color: #45b3ff;
-}
-
-.feature p {
-  color: #aab8ca;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-.about {
-  background: #0d1728;
-  border: 1px solid #1b3555;
-  border-radius: 16px;
-  padding: 20px;
-  color: #b7c5d8;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  margin-top: 35px;
-  border-top: 1px solid #142b4b;
-  color: #71849e;
-  font-size: 12px;
+footer{
+text-align:center;
+padding:25px;
+margin-top:35px;
+border-top:1px solid #142b4b;
+color:#71849e;
+font-size:12px;
 }
 </style>
 </head>
@@ -163,113 +94,101 @@ footer {
 <body>
 
 <header>
-  <div class="logo">NOVA TOOLS</div>
-  <div class="version">VERSION 1.3</div>
+<div class="logo">NOVA TOOLS</div>
+<div class="version">VERSION 1.3</div>
 </header>
 
 <section class="hero">
+<div class="app-icon">N</div>
 
-  <div class="app-icon">N</div>
+<h1>NOVA TOOLS</h1>
 
-  <h1>NOVA TOOLS</h1>
+<p class="subtitle">
+ابزارهای کاربردی در یک برنامه،
+با طراحی مدرن و تجربه کاربری ساده.
+</p>
 
-  <p class="subtitle">
-    مجموعه‌ای از ابزارهای کاربردی در یک برنامه،
-    با طراحی مدرن و رابط کاربری ساده.
-  </p>
+<a class="download"
+href="https://github.com/ksrajwany120-spec/kasra.github.io/raw/refs/heads/main/NOVA-TOOLS-v1.3.apk"
+download>
+دانلود برنامه
+</a>
 
-  <a class="download"
-     href="https://github.com/ksrajwany120-spec/kasra.github.io/blob/main/NOVA-TOOLS-v1.3.apk?raw=true">
-     دانلود برنامه
-  </a>
-
-  <p class="info">
-    نسخه 1.3 | فایل نصب اندروید | رایگان
-  </p>
-
+<p class="info">نسخه 1.3 | اندروید | رایگان</p>
 </section>
 
 <section class="section">
+<h2>امکانات برنامه</h2>
 
-  <h2>امکانات برنامه</h2>
+<div class="features">
 
-  <div class="features">
+<div class="feature">
+<div class="symbol">🧮</div>
+<h3>ماشین حساب</h3>
+<p>محاسبات سریع و آسان</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">🧮</div>
-      <h3>ماشین حساب</h3>
-      <p>محاسبات سریع و آسان</p>
-    </div>
+<div class="feature">
+<div class="symbol">📝</div>
+<h3>یادداشت‌ها</h3>
+<p>ثبت و نگهداری نوشته‌ها</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">📝</div>
-      <h3>یادداشت‌ها</h3>
-      <p>ثبت و نگهداری نوشته‌ها</p>
-    </div>
+<div class="feature">
+<div class="symbol">⏱️</div>
+<h3>کرنومتر</h3>
+<p>اندازه‌گیری زمان</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">⏱️</div>
-      <h3>کرنومتر</h3>
-      <p>اندازه‌گیری زمان</p>
-    </div>
+<div class="feature">
+<div class="symbol">🕒</div>
+<h3>ساعت</h3>
+<p>نمایش ساعت و تاریخ</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">🕒</div>
-      <h3>ساعت</h3>
-      <p>نمایش ساعت و تاریخ</p>
-    </div>
+<div class="feature">
+<div class="symbol">🔳</div>
+<h3>QR Studio</h3>
+<p>ساخت کد QR</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">🔳</div>
-      <h3>QR Studio</h3>
-      <p>ساخت کد QR</p>
-    </div>
+<div class="feature">
+<div class="symbol">🔐</div>
+<h3>رمزساز</h3>
+<p>ساخت رمز تصادفی</p>
+</div>
 
-    <div class="feature">
-      <div class="symbol">🔐</div>
-      <h3>رمزساز</h3>
-      <p>تولید رمزهای تصادفی</p>
-    </div>
-
-  </div>
-
+</div>
 </section>
 
 <section class="section">
-
-  <h2>درباره NOVA TOOLS</h2>
-
-  <div class="about">
-    NOVA TOOLS یک برنامه کاربردی با هدف جمع‌آوری
-    ابزارهای روزمره در یک محیط ساده و مدرن است.
-
-    <br><br>
-
-    این پروژه با تمرکز بر طراحی زیبا،
-    سرعت و کاربرد آسان توسعه داده شده است.
-  </div>
-
+<h2>درباره NOVA TOOLS</h2>
+<div class="about">
+NOVA TOOLS یک برنامه کاربردی برای جمع‌آوری
+ابزارهای روزمره در یک محیط ساده و مدرن است.
+<br><br>
+این پروژه با تمرکز بر طراحی زیبا،
+سرعت و کاربرد آسان توسعه داده شده است.
+</div>
 </section>
 
 <section class="section" style="text-align:center">
+<h2>شروع کنید!</h2>
+<p style="color:#aab8ca;margin-bottom:20px">
+نسخه جدید NOVA TOOLS را دریافت کنید.
+</p>
 
-  <h2>شروع کنید!</h2>
-
-  <p style="color:#aab8ca;margin-bottom:20px">
-    نسخه جدید NOVA TOOLS را دریافت کنید.
-  </p>
-
-  <a class="download"
-     href="https://github.com/ksrajwany120-spec/kasra.github.io/blob/main/NOVA-TOOLS-v1.3.apk?raw=true">
-     دریافت NOVA TOOLS
-  </a>
-
+<a class="download"
+href="https://github.com/ksrajwany120-spec/kasra.github.io/raw/refs/heads/main/NOVA-TOOLS-v1.3.apk"
+download>
+دریافت NOVA TOOLS
+</a>
 </section>
 
 <footer>
-  © 2026 NOVA TOOLS
-  <br>
-  Designed & Developed by Kasra
+© 2026 NOVA TOOLS
+<br>
+Designed & Developed by Kasra
 </footer>
 
 </body>
