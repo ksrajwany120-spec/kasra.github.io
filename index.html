@@ -4,498 +4,497 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#14251a">
+<meta name="theme-color" content="#172515">
 <title>BLOCK WORLD | Minecraft Bedrock</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --green:#65d64a;
- --dark:#101b14;
- --panel:#1b2b20;
- --light:#eaffdf;
+ --green:#65bd42;
+ --dark:#172515;
+ --panel:#263b25;
  --brown:#79502e;
- --gold:#f2c45b;
+ --stone:#747b78;
+ --text:#f4f6ed;
+ --muted:#b6c3ad;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
 body{
- background:#101a13;
- color:#f4f5ec;
+ margin:0;
+ background:#172515;
+ color:var(--text);
  font-family:Vazirmatn,sans-serif;
  overflow-x:hidden;
 }
 button,input{font:inherit}
-a{text-decoration:none;color:inherit}
 button{cursor:pointer}
-::selection{background:#65d64a;color:#102012}
+a{color:inherit;text-decoration:none}
 
-/* NAVBAR */
+/* BACKGROUND */
+.background{
+ position:fixed;inset:0;z-index:-3;
+ background:linear-gradient(#5486a2 0%,#a7c7c1 48%,#647b4c 100%);
+}
+.sun{
+ position:absolute;top:11%;left:12%;
+ width:75px;height:75px;background:#ffe69a;
+ box-shadow:0 0 70px #ffe69a;
+}
+.cloud{
+ position:absolute;background:#e4eee6;
+ width:130px;height:28px;
+ box-shadow:25px -20px #e4eee6,65px 0 #e4eee6;
+ opacity:.7;
+ animation:cloud 35s linear infinite;
+}
+.cloud.one{top:17%;left:-180px}
+.cloud.two{top:31%;left:-300px;animation-delay:-15s;transform:scale(.7)}
+@keyframes cloud{to{left:110%}}
+.mountain{
+ position:absolute;bottom:15%;width:0;height:0;
+ border-left:160px solid transparent;
+ border-right:160px solid transparent;
+ border-bottom:220px solid #536a54;
+}
+.mountain:after{
+ content:"";position:absolute;top:50px;left:-65px;
+ border-left:65px solid transparent;
+ border-right:65px solid transparent;
+ border-bottom:90px solid #b6c6b0;
+}
+.m1{left:5%}.m2{right:5%;transform:scale(1.3)}
+.ground{
+ position:absolute;bottom:0;left:0;width:100%;height:17%;
+ background:
+ linear-gradient(#5b9c3d 0 18%,transparent 18%),
+ repeating-linear-gradient(90deg,#65442a 0 45px,#704b2e 45px 90px);
+ border-top:7px solid #74bb46;
+}
+.tree{
+ position:absolute;bottom:16%;
+ width:25px;height:120px;background:#634326;
+}
+.tree:before{
+ content:"";position:absolute;bottom:65px;left:-45px;
+ width:115px;height:90px;background:#286b36;
+ box-shadow:20px -35px #348342,-20px -20px #3a9144;
+}
+.t1{left:12%}.t2{right:14%;transform:scale(.8)}
+
+/* HEADER */
 header{
- position:sticky;top:0;z-index:100;
- background:rgba(13,25,17,.92);
- backdrop-filter:blur(15px);
- border-bottom:1px solid #426b3b;
+ position:sticky;top:0;z-index:20;
+ background:#172515ed;
+ border-bottom:4px solid #4e813b;
+ backdrop-filter:blur(12px);
 }
 .nav{
- max-width:1200px;margin:auto;padding:13px 20px;
- display:flex;align-items:center;justify-content:space-between;gap:15px;
+ max-width:1200px;margin:auto;padding:12px 20px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:20px;
 }
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px}
-.brand-icon{
- width:42px;height:42px;display:grid;place-items:center;
- background:linear-gradient(145deg,#8de45a,#287d34);
- border:3px solid #b6fa79;
- box-shadow:inset -5px -5px #155324,0 5px 15px #0008;
- font-size:23px;
+.brand{display:flex;align-items:center;gap:12px}
+.brand-cube{
+ width:42px;height:42px;
+ background:linear-gradient(135deg,#83ce50 0 35%,#428d35 35% 65%,#28602e 65%);
+ border:3px solid #b5e28b;
+ box-shadow:4px 4px #172515;
  transform:rotate(-5deg);
 }
-.brand span{color:var(--green)}
-.nav-links{display:flex;gap:23px;align-items:center;font-size:13px;color:#c5d5c2}
-.nav-links a:hover{color:var(--green)}
-.menu-btn{
- display:none;background:#29452c;color:white;border:1px solid #59894d;
- padding:8px 12px;border-radius:8px;
+.brand strong{font-size:21px;letter-spacing:1px}
+.brand small{display:block;color:#a6c798;font-size:10px;letter-spacing:2px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{font-size:13px;color:#d4e2cb;transition:.2s}
+nav a:hover{color:#8fe36c}
+.menu-button{
+ display:none;background:#355b2d;color:white;
+ border:2px solid #83c75c;padding:8px 13px;
 }
 
 /* HERO */
 .hero{
- min-height:640px;position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:center;text-align:center;
- background:linear-gradient(#193d48 0%,#427b72 52%,#182b1a 100%);
+ max-width:1200px;margin:auto;min-height:520px;
+ padding:85px 25px 100px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:35px;
 }
-.sun{
- position:absolute;width:110px;height:110px;border-radius:50%;
- background:#f7d77c;top:85px;left:15%;
- box-shadow:0 0 90px 30px #f7d77c55;
-}
-.cloud{
- position:absolute;width:130px;height:35px;background:#d9e8d5;
- opacity:.7;top:150px;left:60%;
- box-shadow:25px -20px 0 -3px #d9e8d5,-30px -10px 0 -5px #d9e8d5;
- animation:cloud 18s linear infinite alternate;
-}
-@keyframes cloud{to{transform:translateX(-130px)}}
-.mountain{
- position:absolute;bottom:115px;width:0;height:0;
- border-left:180px solid transparent;border-right:180px solid transparent;
- border-bottom:280px solid #294c37;
- filter:drop-shadow(12px 0 #203c2b);
-}
-.m1{left:-40px}.m2{right:-20px;transform:scale(1.3);border-bottom-color:#345d3d}
-.m3{left:36%;transform:scale(.8);border-bottom-color:#416b42}
-.ground{
- position:absolute;bottom:0;left:0;width:100%;height:130px;
- background:
- linear-gradient(#478d39 0 24px,#744c2d 24px 100%);
- border-top:8px solid #68b74a;
- box-shadow:inset 0 10px 0 #82d15b;
-}
-.ground:after{
- content:"";position:absolute;inset:30px 0 0;
- background-image:linear-gradient(90deg,#0002 2px,transparent 2px),linear-gradient(#0002 2px,transparent 2px);
- background-size:45px 35px;opacity:.5;
-}
-.hero-content{position:relative;z-index:5;padding:60px 20px 150px}
-.eyebrow{
- display:inline-block;padding:8px 16px;border:1px solid #b1e69b;
- background:#102a1bbd;border-radius:30px;font-size:12px;color:#d9ffca;
- margin-bottom:25px;
-}
-.hero h1{
- font-size:clamp(39px,8vw,82px);font-weight:900;
- color:#fff;text-shadow:5px 5px 0 #28542a,9px 10px 0 #142e1b,0 15px 35px #0009;
- letter-spacing:1px;
-}
-.hero h1 span{color:#8df15e}
-.hero p{max-width:620px;margin:25px auto;color:#efffe9;line-height:2;font-size:16px;text-shadow:0 2px 6px #0008}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- padding:13px 24px;border:0;border-radius:5px;
- font-weight:800;transition:.2s;box-shadow:0 5px 0 #163c20;
-}
-.btn:hover{transform:translateY(-4px);filter:brightness(1.1)}
-.btn-primary{background:linear-gradient(#8bea58,#4baf37);color:#142a13}
-.btn-secondary{background:#243c2b;color:#efffe9;border:1px solid #82c96b}
-
-/* FLOATING BLOCKS */
-.float-block{
- position:absolute;width:65px;height:65px;z-index:3;
- background:linear-gradient(135deg,#83d54e 0 28%,#4b983c 28% 100%);
- border:4px solid #a1e86c;
- box-shadow:inset -10px -10px #245a2c,8px 12px 0 #132c1d;
- animation:float 5s ease-in-out infinite;
-}
-.fb1{left:10%;top:40%;transform:rotate(12deg)}
-.fb2{right:12%;top:25%;background:linear-gradient(135deg,#62b8d5,#256b9d);border-color:#9ee5f5;animation-delay:1s}
-.fb3{right:24%;bottom:22%;width:43px;height:43px;background:#b9b9b9;border-color:#eee;animation-delay:2s}
-@keyframes float{50%{translate:0 -22px;rotate:8deg}}
-
-/* COMMON */
-.section{max-width:1200px;margin:auto;padding:75px 20px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:28px}
-.section h2{font-size:27px;font-weight:900}
-.section h2 span{color:var(--green)}
-.section-head p{font-size:12px;color:#aab8a8;margin-top:8px}
+.hero-content{max-width:600px}
 .tag{
- font-size:11px;background:#29452c;border:1px solid #497b43;
- color:#b8f5a1;padding:6px 12px;border-radius:5px;
+ display:inline-block;padding:7px 13px;
+ background:#1b3d25;border:2px solid #75b94b;
+ color:#b6ef8d;font-size:12px;
 }
-.categories{
- display:grid;grid-template-columns:repeat(6,1fr);gap:13px;
+h1{
+ font-size:clamp(38px,7vw,75px);
+ line-height:1.2;margin:20px 0;
+ text-shadow:5px 5px #1c351c;
 }
-.category{
- background:linear-gradient(145deg,#263d2b,#17271c);
- border:1px solid #395c3b;border-radius:10px;padding:22px 10px;
- text-align:center;transition:.25s;cursor:pointer;
- box-shadow:0 7px 0 #0a140d;
+h1 span{color:#a1e86c}
+.hero p{font-size:16px;line-height:2;color:#edf3e6}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+ padding:13px 22px;border:0;
+ background:#65b83d;color:#10200e;
+ border-bottom:5px solid #36752a;
+ font-weight:900;transition:.15s;
 }
-.category:hover{transform:translateY(-7px);border-color:#82df5d;background:#2c4b31}
-.cat-icon{font-size:35px;display:block;margin-bottom:12px}
-.category strong{font-size:13px}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.btn.secondary{
+ background:#5a625d;color:white;
+ border-bottom-color:#343b36;
+}
+.hero-scene{
+ width:300px;height:300px;position:relative;
+ display:grid;place-items:center;
+}
+.big-cube{
+ width:145px;height:145px;
+ position:relative;transform:rotate(-30deg) skew(8deg);
+ background:#4d9d39;
+ border:5px solid #b0e47d;
+ box-shadow:18px 18px 0 #24572b,30px 30px 35px #172515aa;
+ animation:float 4s ease-in-out infinite;
+}
+.big-cube:before{
+ content:"";position:absolute;top:-47px;left:18px;
+ width:100px;height:42px;background:#91d45a;
+ border:4px solid #b0e47d;
+ transform:skew(-45deg);
+}
+.big-cube:after{
+ content:"";position:absolute;right:-48px;top:-22px;
+ width:42px;height:145px;background:#286a31;
+ border:4px solid #b0e47d;
+ transform:skewY(-45deg);
+}
+@keyframes float{50%{transform:translateY(-20px) rotate(-30deg) skew(8deg)}}
 
-/* CONTENT CARDS */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.content-card{
- overflow:hidden;background:#1a2a1e;border:1px solid #35583a;
- border-radius:10px;transition:.25s;
+/* SECTION */
+section{max-width:1200px;margin:auto;padding:55px 20px}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;margin-bottom:25px;
 }
-.content-card:hover{transform:translateY(-6px);border-color:#80d65b;box-shadow:0 15px 30px #0005}
-.card-art{
- height:175px;position:relative;display:grid;place-items:center;
- background:linear-gradient(140deg,#315c39,#142a1c);
- overflow:hidden;
+.section-head h2{font-size:25px;margin:0}
+.section-head h2:before{
+ content:"";display:inline-block;width:10px;height:25px;
+ background:#83d14c;margin-left:12px;vertical-align:middle;
 }
-.card-art:before{
- content:"";position:absolute;inset:0;
- background-image:linear-gradient(90deg,#ffffff0a 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px);
- background-size:25px 25px;
-}
-.art-emoji{font-size:75px;position:relative;z-index:1;filter:drop-shadow(8px 10px 4px #0007)}
-.card-body{padding:18px}
-.card-body h3{font-size:16px;margin-bottom:8px}
-.card-body p{font-size:12px;color:#aabbaa;line-height:1.9;min-height:44px}
-.meta{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
-.version{font-size:10px;color:#b9e8a7;background:#29462c;padding:5px 8px;border-radius:4px}
-.card-link{font-size:12px;color:#9be875;font-weight:800}
+.section-head p{color:var(--muted);font-size:12px}
 
 /* SEARCH */
-.search-wrap{margin-bottom:24px}
+.search-wrap{margin-bottom:25px}
 .search{
- width:100%;padding:14px 18px;border-radius:8px;
- border:1px solid #476e47;background:#142319;color:white;outline:none;
+ width:100%;padding:15px 18px;
+ background:#182719;border:2px solid #527d3d;
+ color:white;outline:none;
 }
-.search:focus{border-color:#8bea58;box-shadow:0 0 0 3px #8bea5822}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.filter{
- border:1px solid #3c6040;background:#1b2c20;color:#dcebd8;
- padding:7px 14px;border-radius:5px;font-size:12px;
-}
-.filter.active,.filter:hover{background:#64b94a;color:#102013;border-color:#9bea76}
-.empty{display:none;text-align:center;padding:35px;color:#b6c8b3}
+.search:focus{border-color:#9be66b}
 
-/* FEATURE BANNER */
-.banner{
- max-width:1160px;margin:10px auto 60px;padding:40px 30px;
- border:1px solid #4c7844;border-radius:12px;
- background:linear-gradient(110deg,#294b2b,#17291c);
- display:flex;align-items:center;justify-content:space-between;gap:25px;
+/* CATEGORY */
+.categories{
+ display:grid;grid-template-columns:repeat(6,1fr);
+ gap:13px;margin-bottom:35px;
 }
-.banner h2{font-size:25px;margin-bottom:10px}
-.banner p{color:#c4d5c0;font-size:13px;line-height:2}
-.banner-icon{font-size:75px;filter:drop-shadow(0 10px 8px #0008)}
+.category{
+ background:#283d27;border:2px solid #496e3b;
+ padding:18px 8px;text-align:center;
+ transition:.2s;
+}
+.category:hover,.category.active{
+ background:#426c32;border-color:#a1e86c;
+ transform:translateY(-4px);
+}
+.pixel-icon{
+ width:39px;height:39px;margin:0 auto 12px;
+ position:relative;display:block;
+ border:3px solid #b7d99b;
+ box-shadow:4px 4px #152415;
+}
+.icon-map{background:linear-gradient(135deg,#6eaa52 50%,#b5a16b 50%)}
+.icon-skin{background:linear-gradient(#e4bd91 0 35%,#4c82a0 35% 100%)}
+.icon-pack{background:linear-gradient(90deg,#4d923b 50%,#285f34 50%)}
+.icon-server{background:linear-gradient(#8bc8dc 0 35%,#3e7839 35% 100%)}
+.icon-book{background:linear-gradient(90deg,#d5b16b 0 50%,#9b713b 50%)}
+.icon-tool{background:linear-gradient(135deg,#aaa 0 40%,#4e7777 40%)}
+.category b{font-size:13px}
+
+/* CARDS */
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.card{
+ background:#263b27;
+ border:2px solid #527d3d;
+ box-shadow:6px 6px #172515;
+ overflow:hidden;transition:.2s;
+}
+.card:hover{transform:translateY(-5px);border-color:#a1e86c}
+.card-art{
+ height:155px;position:relative;overflow:hidden;
+ display:grid;place-items:center;
+ background:linear-gradient(#8db6c0 0 60%,#537b42 60%);
+}
+.art-block{
+ width:75px;height:75px;
+ background:linear-gradient(#78c84c 0 30%,#477c35 30% 100%);
+ border:5px solid #a9d77c;
+ box-shadow:12px 12px #253c24;
+ transform:rotate(-8deg);
+}
+.art-diamond{
+ width:70px;height:70px;
+ background:#42d7d1;clip-path:polygon(25% 0,75% 0,100% 50%,50% 100%,0 50%);
+ filter:drop-shadow(8px 8px 0 #177d79);
+}
+.art-stone{
+ width:90px;height:90px;
+ background:repeating-linear-gradient(0deg,#777 0 18px,#666 18px 20px);
+ border:5px solid #aaa;
+ box-shadow:9px 9px #303a31;
+}
+.card-body{padding:17px}
+.card h3{margin:0 0 8px;font-size:16px}
+.card p{color:#b9c9b0;font-size:12px;line-height:1.8}
+.meta{
+ display:flex;justify-content:space-between;
+ color:#9fc78b;font-size:11px;margin:15px 0;
+}
+.card .btn{width:100%;padding:10px}
+
+/* FEATURE STRIP */
+.feature{
+ background:#233923;
+ border:3px solid #557c40;
+ padding:25px;margin:30px 0;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature-item{text-align:center}
+.feature-item strong{display:block;color:#a6e47d;font-size:20px}
+.feature-item small{color:#c3d2bc}
 
 /* FOOTER */
-footer{background:#0b140e;border-top:1px solid #304b32;padding:35px 20px;text-align:center}
-footer .brand{justify-content:center;margin-bottom:13px}
-footer p{font-size:12px;color:#8da18b;line-height:2}
-.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:17px 0;font-size:12px;color:#b5c5b1}
-footer small{color:#687c68;font-size:10px}
-
-@media(max-width:850px){
- .categories{grid-template-columns:repeat(3,1fr)}
- .cards{grid-template-columns:repeat(2,1fr)}
- .nav-links{display:none;position:absolute;top:67px;right:0;left:0;background:#122117;padding:20px;flex-direction:column;border-bottom:1px solid #456b42}
- .nav-links.open{display:flex}
- .menu-btn{display:block}
+footer{
+ margin-top:60px;background:#101b12;
+ border-top:5px solid #4e813b;
+ padding:35px 20px;text-align:center;
 }
-@media(max-width:560px){
- .hero{min-height:590px}
- .hero-content{padding-top:75px}
+footer strong{font-size:23px}
+footer p{color:#aab8a3;font-size:12px;line-height:2}
+footer small{color:#71836b}
+
+/* MOBILE */
+@media(max-width:750px){
+ nav{
+ display:none;position:absolute;top:65px;right:0;left:0;
+ background:#172515;padding:20px;flex-direction:column;
+ border-bottom:3px solid #65bd42;
+ }
+ nav.open{display:flex}
+ .menu-button{display:block}
+ .hero{padding-top:55px;min-height:470px}
+ .hero-scene{width:130px;height:180px;transform:scale(.7)}
  .hero p{font-size:14px}
+ .categories{grid-template-columns:repeat(3,1fr)}
  .cards{grid-template-columns:1fr}
- .categories{grid-template-columns:repeat(2,1fr)}
- .section{padding:55px 15px}
- .section-head{align-items:start;flex-direction:column}
- .banner{margin:0 15px 45px;padding:25px 20px}
- .banner-icon{font-size:48px}
- .float-block{scale:.7}
+ .feature{grid-template-columns:1fr}
+ .section-head{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
 
 <body>
+<div class="background">
+ <div class="sun"></div>
+ <div class="cloud one"></div>
+ <div class="cloud two"></div>
+ <div class="mountain m1"></div>
+ <div class="mountain m2"></div>
+ <div class="tree t1"></div>
+ <div class="tree t2"></div>
+ <div class="ground"></div>
+</div>
 
 <header>
- <nav class="nav">
-  <a class="brand" href="#home">
-   <div class="brand-icon">⛏</div>
-   <div>BLOCK <span>WORLD</span></div>
+ <div class="nav">
+  <a class="brand" href="#">
+   <div class="brand-cube"></div>
+   <div><strong>BLOCK WORLD</strong><small>BEDROCK COMMUNITY</small></div>
   </a>
-  <div class="nav-links" id="navLinks">
+  <nav id="navigation">
    <a href="#home">خانه</a>
-   <a href="#categories">دسته‌بندی‌ها</a>
    <a href="#downloads">دانلودها</a>
+   <a href="#tutorials">آموزش‌ها</a>
    <a href="#servers">سرورها</a>
    <a href="#tools">ابزارها</a>
-  </div>
-  <button class="menu-btn" onclick="toggleMenu()">☰ منو</button>
- </nav>
+  </nav>
+  <button class="menu-button" onclick="toggleMenu()">منو</button>
+ </div>
 </header>
 
 <main>
-<section class="hero" id="home">
- <div class="sun"></div>
- <div class="cloud"></div>
- <div class="mountain m1"></div>
- <div class="mountain m2"></div>
- <div class="mountain m3"></div>
- <div class="float-block fb1"></div>
- <div class="float-block fb2"></div>
- <div class="float-block fb3"></div>
-
+<div class="hero" id="home">
  <div class="hero-content">
-  <div class="eyebrow">دنیای بزرگ Minecraft Bedrock</div>
-  <h1>BLOCK <span>WORLD</span></h1>
+  <span class="tag">دنیای Minecraft Bedrock</span>
+  <h1>به دنیای <span>بلاک‌ها</span> خوش آمدی!</h1>
   <p>
-   به دنیای بلوک‌ها خوش آمدی! اینجا می‌تونی مپ،
-   تکسچر، اسکین، آموزش و سرورهای Minecraft Bedrock رو پیدا کنی.
+   دنیای جدیدی از مپ‌ها، اسکین‌ها، تکسچرپک‌ها،
+   آموزش‌ها و سرورهای ماینکرفت بدراک را کشف کن.
   </p>
   <div class="actions">
-   <a href="#downloads" class="btn btn-primary">◈ مشاهده دانلودها</a>
-   <a href="#categories" class="btn btn-secondary">گشت‌وگذار در سایت</a>
+   <a class="btn" href="#downloads">شروع ماجراجویی</a>
+   <a class="btn secondary" href="#tutorials">مشاهده آموزش‌ها</a>
   </div>
  </div>
- <div class="ground"></div>
-</section>
+ <div class="hero-scene"><div class="big-cube"></div></div>
+</div>
 
-<section class="section" id="categories">
+<section id="downloads">
  <div class="section-head">
-  <div>
-   <h2>دسته‌بندی <span>محتوا</span></h2>
-   <p>هر چیزی که برای ماجراجویی در بدراک نیاز داری</p>
-  </div>
-  <span class="tag">BEDROCK EDITION</span>
+  <div><h2>مرکز دانلود</h2><p>محتوای مخصوص Minecraft Bedrock</p></div>
  </div>
+
+ <input class="search" id="search" placeholder="جستجو در مپ، اسکین و تکسچرپک..." oninput="filterCards()">
 
  <div class="categories">
-  <a class="category" href="#downloads" onclick="setFilter('texture')"><span class="cat-icon">🧱</span><strong>تکسچر پک</strong></a>
-  <a class="category" href="#downloads" onclick="setFilter('map')"><span class="cat-icon">🗺️</span><strong>مپ‌ها</strong></a>
-  <a class="category" href="#downloads" onclick="setFilter('skin')"><span class="cat-icon">🧑</span><strong>اسکین‌ها</strong></a>
-  <a class="category" href="#tutorials"><span class="cat-icon">📚</span><strong>آموزش‌ها</strong></a>
-  <a class="category" href="#servers"><span class="cat-icon">🌐</span><strong>سرورها</strong></a>
-  <a class="category" href="#tools"><span class="cat-icon">⚒️</span><strong>ابزارها</strong></a>
- </div>
-</section>
-
-<section class="section" id="downloads">
- <div class="section-head">
-  <div>
-   <h2>دانلودهای <span>Minecraft</span></h2>
-   <p>محتوای مخصوص Minecraft Bedrock</p>
-  </div>
-  <span class="tag">نسخه بدراک</span>
- </div>
-
- <div class="search-wrap">
-  <input class="search" id="searchInput" type="search" placeholder="🔍 جست‌وجو بین محتوا..." oninput="renderCards()">
-  <div class="filters">
-   <button class="filter active" onclick="setFilter('all',this)">همه</button>
-   <button class="filter" onclick="setFilter('texture',this)">تکسچر</button>
-   <button class="filter" onclick="setFilter('map',this)">مپ</button>
-   <button class="filter" onclick="setFilter('skin',this)">اسکین</button>
-  </div>
+  <button class="category active" onclick="filterCategory('all',this)">
+   <span class="pixel-icon icon-tool"></span><b>همه</b>
+  </button>
+  <button class="category" onclick="filterCategory('texture',this)">
+   <span class="pixel-icon icon-pack"></span><b>تکسچرپک</b>
+  </button>
+  <button class="category" onclick="filterCategory('map',this)">
+   <span class="pixel-icon icon-map"></span><b>مپ</b>
+  </button>
+  <button class="category" onclick="filterCategory('skin',this)">
+   <span class="pixel-icon icon-skin"></span><b>اسکین</b>
+  </button>
+  <button class="category" onclick="filterCategory('server',this)">
+   <span class="pixel-icon icon-server"></span><b>سرور</b>
+  </button>
+  <button class="category" onclick="filterCategory('tutorial',this)">
+   <span class="pixel-icon icon-book"></span><b>آموزش</b>
+  </button>
  </div>
 
  <div class="cards" id="downloadCards">
-  <article class="content-card" data-type="texture" data-search="تکسچر پک گرافیکی">
-   <div class="card-art"><span class="art-emoji">💎</span></div>
+  <article class="card" data-category="texture">
+   <div class="card-art"><div class="art-diamond"></div></div>
    <div class="card-body">
     <h3>تکسچر پک گرافیکی</h3>
-    <p>مجموعه‌ای از تکسچرهای زیبا برای تغییر ظاهر دنیای بازی.</p>
-    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+    <p>تکسچرهای زیبا برای تغییر ظاهر دنیای بازی.</p>
+    <div class="meta"><span>Bedrock</span><span>نسخه: 1.21+</span></div>
+    <button class="btn" onclick="comingSoon()">به‌زودی</button>
    </div>
   </article>
-  <article class="content-card" data-type="map" data-search="مپ شهر قرون وسطایی">
-   <div class="card-art" style="background:linear-gradient(140deg,#526b3e,#263c2c)"><span class="art-emoji">🏰</span></div>
+
+  <article class="card" data-category="map">
+   <div class="card-art"><div class="art-block"></div></div>
    <div class="card-body">
-    <h3>مپ شهر قرون وسطایی</h3>
-    <p>یک شهر بلوکی با ساختمان‌ها و مسیرهای ماجراجویی.</p>
-    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+    <h3>مپ ماجراجویی</h3>
+    <p>یک دنیای بلوکی برای ماجراجویی و کشف مکان‌ها.</p>
+    <div class="meta"><span>Bedrock</span><span>نسخه: 1.21+</span></div>
+    <button class="btn" onclick="comingSoon()">به‌زودی</button>
    </div>
   </article>
-  <article class="content-card" data-type="skin" data-search="اسکین ماجراجو">
-   <div class="card-art" style="background:linear-gradient(140deg,#536c83,#253849)"><span class="art-emoji">🧑‍🚀</span></div>
+
+  <article class="card" data-category="skin">
+   <div class="card-art"><div class="art-stone"></div></div>
    <div class="card-body">
-    <h3>اسکین ماجراجو</h3>
-    <p>اسکین‌های متنوع برای شخصیت Minecraft شما.</p>
-    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+    <h3>مجموعه اسکین‌ها</h3>
+    <p>اسکین‌های متنوع برای شخصیت بازی.</p>
+    <div class="meta"><span>Bedrock</span><span>نسخه: همه نسخه‌ها</span></div>
+    <button class="btn" onclick="comingSoon()">به‌زودی</button>
    </div>
   </article>
  </div>
- <div class="empty" id="emptyMessage">موردی پیدا نشد.</div>
 </section>
 
-<section class="section" id="tutorials">
- <div class="section-head">
-  <div>
-   <h2>آموزش‌های <span>Minecraft</span></h2>
-   <p>ترفندها و راهنماهای کاربردی برای بازیکنان بدراک</p>
-  </div>
- </div>
+<section id="tutorials">
+ <div class="section-head"><h2>آموزش‌های ماینکرفت</h2></div>
  <div class="cards">
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">🌾</span></div>
+  <article class="card">
+   <div class="card-art"><div class="art-block"></div></div>
+   <div class="card-body">
+    <h3>آموزش شروع بازی</h3>
+    <p>با اصول اولیه بازی و ساخت اولین خانه آشنا شو.</p>
+    <button class="btn" onclick="comingSoon()">مشاهده آموزش</button>
+   </div>
+  </article>
+  <article class="card">
+   <div class="card-art"><div class="art-diamond"></div></div>
+   <div class="card-body">
+    <h3>آموزش پیدا کردن منابع</h3>
+    <p>با منابع و کاربردهای آن‌ها آشنا شو.</p>
+    <button class="btn" onclick="comingSoon()">مشاهده آموزش</button>
+   </div>
+  </article>
+  <article class="card">
+   <div class="card-art"><div class="art-stone"></div></div>
    <div class="card-body">
     <h3>آموزش ساخت فارم</h3>
-    <p>راهنمای ساخت فارم‌های کاربردی در دنیای بقا.</p>
-    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
-   </div>
-  </article>
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">🔴</span></div>
-   <div class="card-body">
-    <h3>آموزش ردستون</h3>
-    <p>با مدارهای ردستونی و سیستم‌های خودکار آشنا شو.</p>
-    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
-   </div>
-  </article>
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">⚔️</span></div>
-   <div class="card-body">
-    <h3>ترفندهای بقا</h3>
-    <p>ترفندهای مفید برای ماجراجویی و پیشرفت در بازی.</p>
-    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
+    <p>با روش‌های ساخت فارم در دنیای بدراک آشنا شو.</p>
+    <button class="btn" onclick="comingSoon()">مشاهده آموزش</button>
    </div>
   </article>
  </div>
 </section>
 
-<section class="section" id="servers">
- <div class="banner">
-  <div>
-   <h2>دنیای سرورهای <span style="color:#9bea76">Bedrock</span></h2>
-   <p>به‌زودی مجموعه‌ای از سرورهای Minecraft Bedrock را با اطلاعات نسخه و آدرس اتصال معرفی می‌کنیم.</p>
-   <a href="#contact" class="btn btn-primary" style="margin-top:18px">اطلاعات بیشتر</a>
+<section id="servers">
+ <div class="section-head"><h2>سرورهای Minecraft</h2></div>
+ <div class="card">
+  <div class="card-body">
+   <h3>مرکز معرفی سرورها</h3>
+   <p>اینجا سرورهای Minecraft Bedrock معرفی خواهند شد.</p>
+   <button class="btn" onclick="comingSoon()">مشاهده سرورها</button>
   </div>
-  <div class="banner-icon">🌍</div>
  </div>
 </section>
 
-<section class="section" id="tools">
- <div class="section-head">
-  <div>
-   <h2>ابزارهای <span>Minecraft</span></h2>
-   <p>ابزارهای کمکی برای ماجراجویی بهتر</p>
-  </div>
- </div>
- <div class="cards">
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">✨</span></div>
-   <div class="card-body">
-    <h3>راهنمای انچنت</h3>
-    <p>آشنایی با انچنت‌ها و کاربرد هرکدام.</p>
-    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
-   </div>
-  </article>
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">📐</span></div>
-   <div class="card-body">
-    <h3>تبدیل مختصات</h3>
-    <p>راهنمای تبدیل مختصات بین Overworld و Nether.</p>
-    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
-   </div>
-  </article>
-  <article class="content-card">
-   <div class="card-art"><span class="art-emoji">🛠️</span></div>
-   <div class="card-body">
-    <h3>راهنمای ساخت آیتم</h3>
-    <p>دستور ساخت آیتم‌ها و ابزارهای مختلف بازی.</p>
-    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
-   </div>
-  </article>
- </div>
-</section>
-
-<section class="section" id="contact">
- <div class="banner">
-  <div>
-   <h2>به BLOCK WORLD خوش آمدی!</h2>
-   <p>این دنیا با کمک بازیکنان Minecraft ساخته می‌شود. محتوای جدید در راه است.</p>
-  </div>
-  <div class="banner-icon">⛏️</div>
+<section id="tools">
+ <div class="section-head"><h2>ابزارهای ماینکرفت</h2></div>
+ <div class="feature">
+  <div class="feature-item"><strong>GUIDES</strong><small>راهنماهای بازی</small></div>
+  <div class="feature-item"><strong>TOOLS</strong><small>ابزارهای کاربردی</small></div>
+  <div class="feature-item"><strong>UPDATES</strong><small>خبرهای جدید</small></div>
  </div>
 </section>
 </main>
 
 <footer>
- <div class="brand"><div class="brand-icon">⛏</div><div>BLOCK <span>WORLD</span></div></div>
- <p>مرجع محتوای Minecraft Bedrock</p>
- <div class="footer-links">
-  <a href="#home">خانه</a>
-  <a href="#downloads">دانلودها</a>
-  <a href="#tutorials">آموزش‌ها</a>
-  <a href="#servers">سرورها</a>
- </div>
- <small>© 2026 BLOCK WORLD — ساخته‌شده برای طرفداران Minecraft</small>
+ <strong>BLOCK WORLD</strong>
+ <p>یک جامعه طرفداری برای بازیکنان Minecraft Bedrock</p>
+ <small>این وب‌سایت رسمی Minecraft یا Mojang نیست.</small>
 </footer>
 
 <script>
+let currentCategory="all";
+
 function toggleMenu(){
- document.getElementById("navLinks").classList.toggle("open");
-}
-document.querySelectorAll(".nav-links a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.getElementById("navLinks").classList.remove("open");
- });
-});
-
-let currentFilter="all";
-
-function setFilter(type,button){
- currentFilter=type;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- if(button) button.classList.add("active");
- else{
-  document.querySelectorAll(".filter").forEach(b=>{
-   if((type==="all" && b.textContent.trim()==="همه") ||
-      (type==="texture" && b.textContent.trim()==="تکسچر") ||
-      (type==="map" && b.textContent.trim()==="مپ") ||
-      (type==="skin" && b.textContent.trim()==="اسکین")){
-       b.classList.add("active");
-   }
-  });
- }
- renderCards();
+ document.getElementById("navigation").classList.toggle("open");
 }
 
-function renderCards(){
- const query=document.getElementById("searchInput").value.trim().toLowerCase();
- const cards=document.querySelectorAll("#downloadCards .content-card");
- let visible=0;
- cards.forEach(card=>{
-  const matchesType=currentFilter==="all" || card.dataset.type===currentFilter;
-  const matchesText=(card.dataset.search+" "+card.innerText).toLowerCase().includes(query);
-  const show=matchesType && matchesText;
-  card.style.display=show?"":"none";
-  if(show) visible++;
+function filterCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
+ button.classList.add("active");
+ filterCards();
+}
+
+function filterCards(){
+ const query=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll("#downloadCards .card").forEach(card=>{
+  const matchesCategory=currentCategory==="all"||card.dataset.category===currentCategory;
+  const matchesText=card.innerText.toLowerCase().includes(query);
+  card.style.display=matchesCategory&&matchesText?"block":"none";
  });
- document.getElementById("emptyMessage").style.display=visible?"none":"block";
+}
+
+function comingSoon(){
+ alert("این بخش به‌زودی در BLOCK WORLD فعال می‌شود.");
 }
 </script>
-
 </body>
 </html>
