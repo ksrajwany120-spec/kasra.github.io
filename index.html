@@ -3,275 +3,666 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050918">
-<title>NOVA TOOLS | Official Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="NOVA TOOLS - مجموعه‌ای از ابزارهای کاربردی در یک برنامه مدرن اندرویدی">
+<title>NOVA TOOLS | ابزارهای هوشمند</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
 
 :root{
- --bg:#050918;
- --panel:#101b34;
+ --bg:#070b16;
+ --bg2:#0b1222;
+ --card:#101a2d;
  --blue:#168bff;
- --cyan:#42d9ff;
- --muted:#9cacc6;
+ --cyan:#36d5ff;
+ --text:#f2f7ff;
+ --muted:#91a2bc;
+ --border:rgba(110,165,255,.15);
+ --glow:0 0 45px rgba(0,130,255,.18);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
- font-family:Vazirmatn,sans-serif;
- background:
- radial-gradient(ellipse at 50% -10%,#164b86 0%,transparent 42%),
- radial-gradient(ellipse at 100% 50%,#10254d 0%,transparent 35%),
- var(--bg);
- color:#f5f8ff;
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--bg);
+ color:var(--text);
  overflow-x:hidden;
+ line-height:1.8;
 }
 a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+::selection{background:#168bff;color:white}
+
+/* BACKGROUND */
+.background{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 15% 15%,rgba(0,104,255,.13),transparent 38%),
+ radial-gradient(ellipse at 85% 55%,rgba(0,190,255,.08),transparent 35%),
+ #070b16;
+}
+.orb{
+ position:absolute;border-radius:50%;
+ filter:blur(90px);opacity:.2;
+ animation:float 12s ease-in-out infinite alternate;
+}
+.orb.one{width:300px;height:300px;background:#006aff;top:10%;left:-100px}
+.orb.two{width:250px;height:250px;background:#00bfff;right:-100px;top:55%;animation-delay:-5s}
+.grid-bg{
+ position:absolute;inset:0;opacity:.12;
+ background-image:
+ linear-gradient(rgba(60,130,220,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(60,130,220,.12) 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+@keyframes float{to{transform:translate(50px,-40px) scale(1.2)}}
+
+/* HEADER */
 header{
- position:sticky;top:0;z-index:20;
- padding:14px 7%;
- display:flex;justify-content:space-between;align-items:center;
- background:#070d20dc;
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ background:rgba(7,11,22,.75);
  backdrop-filter:blur(20px);
- border-bottom:1px solid #258cff44;
+ border-bottom:1px solid var(--border);
 }
-.logo{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:900}
-.logo-icon{
- width:42px;height:42px;border-radius:13px;
+.nav{
+ max-width:1200px;margin:auto;padding:14px 22px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{
+ width:43px;height:43px;border-radius:13px;
  display:grid;place-items:center;
- background:linear-gradient(135deg,#087cff,#42d9ff);
- box-shadow:0 0 28px #168bff77;
- font-size:25px;
+ background:linear-gradient(145deg,#168bff,#0043a8);
+ font-size:25px;font-weight:900;
+ box-shadow:0 0 24px rgba(0,130,255,.35);
+ border:1px solid rgba(255,255,255,.2);
 }
-.version{
- border:1px solid #299bff77;border-radius:30px;
- padding:6px 13px;color:var(--cyan);font-size:12px;
- background:#168bff15;
+.brand-name{font-size:19px;font-weight:900;letter-spacing:1px}
+.brand-name span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:13px;color:#aabbd2;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-download{
+ padding:9px 18px;border-radius:10px;
+ background:linear-gradient(120deg,#0877ed,#00a9e8);
+ font-size:13px;font-weight:700;
+ box-shadow:0 5px 25px rgba(0,130,255,.2);
 }
+.menu-btn{
+ display:none;background:none;border:0;color:white;
+ font-size:26px;cursor:pointer;
+}
+
+/* HERO */
 .hero{
- text-align:center;max-width:950px;margin:auto;
- padding:90px 20px 65px;
- perspective:1000px;
+ max-width:1200px;margin:auto;
+ min-height:740px;padding:145px 25px 90px;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:45px;
 }
-.hero-logo{
- width:100px;height:100px;margin:0 auto 25px;
- display:grid;place-items:center;border-radius:28px;
- font-size:55px;font-weight:900;
- background:linear-gradient(145deg,#087cff,#42d9ff);
- box-shadow:0 0 60px #168bff77, inset 0 3px 12px #ffffff66;
- transform:rotateY(-12deg) rotateX(8deg);
- animation:float 4s ease-in-out infinite;
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid rgba(54,213,255,.22);
+ background:rgba(22,139,255,.08);
+ padding:7px 15px;border-radius:50px;
+ color:#75d8ff;font-size:12px;margin-bottom:25px;
 }
-@keyframes float{
- 50%{transform:translateY(-12px) rotateY(12deg) rotateX(-5deg)}
+.status-dot{
+ width:7px;height:7px;background:#29d6ff;
+ border-radius:50%;box-shadow:0 0 12px #29d6ff;
 }
-h1{
- font-size:clamp(38px,8vw,68px);font-weight:900;
- background:linear-gradient(90deg,#fff,#54d5ff,#168bff);
- -webkit-background-clip:text;color:transparent;
- filter:drop-shadow(0 0 15px #168bff55);
+.hero h1{
+ font-size:clamp(43px,6vw,76px);
+ font-weight:900;line-height:1.25;
+ letter-spacing:-2px;
 }
-.hero p{color:var(--muted);line-height:2;margin:16px auto 28px;max-width:620px}
-.buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.hero h1 span{
+ background:linear-gradient(100deg,#168bff,#51dfff);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;
+}
+.hero-desc{
+ color:var(--muted);font-size:16px;
+ max-width:540px;margin:22px 0 30px;
+ line-height:2.1;
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
 .btn{
- display:inline-block;padding:13px 25px;border-radius:13px;
- font-family:inherit;font-weight:700;transition:.25s;
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:9px;padding:13px 22px;border-radius:12px;
+ font-size:14px;font-weight:700;transition:.3s;
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #168bff44}
-.primary{background:linear-gradient(110deg,#087cff,#24c7ff);color:white}
-.secondary{background:#12213a;border:1px solid #318bdb88;color:#d9edff}
-section{max-width:1100px;margin:auto;padding:45px 22px}
-.section-title{font-size:27px;font-weight:900;margin-bottom:25px}
-.section-title span{color:var(--cyan)}
-.features{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px
+.btn-primary{
+ color:white;background:linear-gradient(120deg,#0877ed,#00a9e8);
+ box-shadow:0 10px 35px rgba(0,130,255,.25);
 }
-.card{
- padding:25px;border:1px solid #31517a66;border-radius:20px;
- background:linear-gradient(145deg,#162743,#0b1429);
- box-shadow:0 15px 35px #0004;
- transition:.3s;
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,130,255,.4)}
+.btn-secondary{
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.035);color:#d7e8ff;
 }
-.card:hover{transform:translateY(-7px);border-color:#28baff;box-shadow:0 12px 35px #168bff22}
-.card-icon{font-size:31px;margin-bottom:12px}
-.card h3{margin-bottom:8px}
-.card p{color:var(--muted);font-size:13px;line-height:2}
+.btn-secondary:hover{border-color:#168bff;background:rgba(22,139,255,.1)}
+.hero-meta{
+ display:flex;gap:22px;margin-top:35px;
+ color:#7f91ac;font-size:12px;flex-wrap:wrap;
+}
+.hero-meta span{display:flex;align-items:center;gap:7px}
 
-/* Gallery */
-.gallery{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:24px;perspective:1000px;
+/* HERO VISUAL */
+.visual{
+ min-height:420px;display:grid;place-items:center;position:relative;
 }
-.gallery-card{
- padding:12px;border-radius:22px;
- background:linear-gradient(145deg,#1c3d66,#0b1429);
- border:1px solid #328dce88;
- box-shadow:0 18px 40px #0006,0 0 20px #168bff12;
+.visual-ring{
+ width:350px;height:350px;border-radius:50%;
+ border:1px solid rgba(40,150,255,.2);
+ display:grid;place-items:center;position:relative;
+ box-shadow:0 0 100px rgba(0,100,255,.1),inset 0 0 60px rgba(0,100,255,.05);
+ animation:ring 8s linear infinite;
+}
+.visual-ring:before,.visual-ring:after{
+ content:"";position:absolute;border:1px solid rgba(40,150,255,.15);
+ border-radius:50%;
+}
+.visual-ring:before{inset:25px}
+.visual-ring:after{inset:55px}
+@keyframes ring{to{transform:rotate(360deg)}}
+.big-logo{
+ width:190px;height:190px;border-radius:48px;
+ display:grid;place-items:center;
+ font-size:115px;font-weight:900;
+ color:white;
+ background:linear-gradient(145deg,#1c9cff,#0646a7 65%,#071d50);
+ border:1px solid rgba(150,220,255,.5);
+ box-shadow:0 0 70px rgba(0,130,255,.4),inset 0 3px 20px rgba(255,255,255,.2);
+ transform:rotate(-8deg);
+ animation:logoFloat 4s ease-in-out infinite;
+ text-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+@keyframes logoFloat{
+ 50%{transform:rotate(-3deg) translateY(-12px)}
+}
+.float-label{
+ position:absolute;padding:10px 15px;
+ background:rgba(13,28,51,.88);
+ border:1px solid rgba(70,160,255,.25);
+ border-radius:12px;font-size:12px;
+ box-shadow:var(--glow);backdrop-filter:blur(12px);
+}
+.float-label.one{top:55px;right:-5px}
+.float-label.two{bottom:65px;left:-15px}
+.float-label strong{color:var(--cyan)}
+
+/* SECTION */
+section{padding:90px 22px}
+.container{max-width:1150px;margin:auto}
+.section-head{text-align:center;margin-bottom:48px}
+.section-tag{
+ color:var(--cyan);font-size:12px;
+ letter-spacing:2px;font-weight:700;
+}
+.section-head h2{font-size:clamp(27px,4vw,39px);margin:10px 0}
+.section-head p{color:var(--muted);font-size:14px}
+
+/* FEATURES */
+.features-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.feature-card{
+ position:relative;overflow:hidden;
+ padding:27px 24px;min-height:205px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,rgba(19,34,58,.85),rgba(10,18,33,.8));
+ border-radius:19px;transition:.35s;
+}
+.feature-card:before{
+ content:"";position:absolute;width:150px;height:150px;
+ background:#0877ed;filter:blur(90px);opacity:0;
+ top:-70px;left:-70px;transition:.4s;
+}
+.feature-card:hover{
+ transform:translateY(-7px);
+ border-color:rgba(54,180,255,.45);
+ box-shadow:0 18px 50px rgba(0,100,255,.12);
+}
+.feature-card:hover:before{opacity:.25}
+.feature-icon{
+ width:52px;height:52px;display:grid;place-items:center;
+ border-radius:15px;margin-bottom:17px;
+ background:linear-gradient(145deg,rgba(22,139,255,.2),rgba(0,190,255,.06));
+ border:1px solid rgba(54,180,255,.18);
+ color:#53caff;font-size:24px;
+}
+.feature-card h3{font-size:17px;margin-bottom:7px}
+.feature-card p{color:var(--muted);font-size:12px;line-height:2}
+
+/* GALLERY */
+.gallery-section{
+ background:linear-gradient(180deg,transparent,rgba(13,30,55,.35),transparent);
+}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.gallery-item{
+ padding:10px;border-radius:24px;
+ background:linear-gradient(145deg,#172844,#0a1426);
+ border:1px solid var(--border);
  transition:.35s;
- transform-style:preserve-3d;
 }
-.gallery-card:hover{
- transform:translateY(-9px) rotateY(-5deg) rotateX(3deg);
- box-shadow:0 25px 45px #168bff25;
+.gallery-item:hover{transform:translateY(-7px);border-color:#168bff}
+.phone{
+ max-width:260px;margin:auto;
+ background:#050b16;padding:8px;
+ border:1px solid #293d5c;border-radius:27px;
+ box-shadow:0 15px 40px rgba(0,0,0,.35);
 }
-.gallery-card img{
- display:block;width:100%;height:auto;
- aspect-ratio:9/16;object-fit:contain;
- border-radius:14px;background:#050918;
+.phone img{
+ width:100%;display:block;border-radius:19px;
 }
-.gallery-card h3{text-align:center;padding:13px 5px 5px;font-size:15px}
+.gallery-caption{text-align:center;padding:14px 5px 7px;font-size:13px;color:#c7d8ed}
 
-/* Coming soon */
-.coming{
- text-align:center;padding:35px 20px;
- border:1px solid #278bd966;border-radius:22px;
- background:linear-gradient(145deg,#142b4c,#0b1429);
- box-shadow:0 15px 45px #0004;
-}
-.coming-icon{font-size:38px;margin-bottom:10px}
-.coming h3{font-size:22px;color:var(--cyan);margin-bottom:10px}
-.coming p{color:var(--muted);line-height:2}
-.soon{
- display:inline-block;margin-top:18px;padding:8px 20px;
- border-radius:30px;background:#168bff20;
- border:1px solid #168bff77;color:#55d5ff;font-size:13px;
-}
+/* SPECS */
 .specs{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
 .spec{
- background:#101c32;border:1px solid #294c76;
- padding:20px;border-radius:15px;text-align:center
+ text-align:center;padding:23px 10px;
+ background:rgba(16,28,48,.75);
+ border:1px solid var(--border);border-radius:16px;
 }
-.spec strong{display:block;color:var(--cyan);font-size:19px;margin-top:7px}
-.contact{
- background:linear-gradient(135deg,#10264a,#0b1429);
- border:1px solid #258cff66;border-radius:23px;padding:28px;
- box-shadow:0 0 45px #087cff15;
+.spec strong{display:block;color:#52caff;font-size:21px}
+.spec span{font-size:12px;color:var(--muted)}
+
+/* DOWNLOAD */
+.download-box{
+ position:relative;overflow:hidden;
+ padding:55px 30px;text-align:center;
+ border-radius:25px;
+ border:1px solid rgba(45,150,255,.3);
+ background:
+ radial-gradient(circle at 50% 110%,rgba(0,130,255,.22),transparent 55%),
+ linear-gradient(135deg,#101d35,#0b1425);
 }
-.contact-item{
- margin-top:15px;padding:16px;background:#081225;
- border:1px solid #294a70;border-radius:13px;
+.download-box:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent,rgba(80,180,255,.05),transparent);
+ pointer-events:none;
 }
-.contact-item small{display:block;color:var(--muted);margin-bottom:7px}
-.contact-item a{color:var(--cyan);font-weight:700;direction:ltr;display:inline-block}
+.download-box h2{font-size:30px;margin-bottom:10px}
+.download-box p{color:var(--muted);font-size:14px;margin-bottom:25px}
+
+/* CONTACT */
+.contact-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:18px;
+}
+.contact-card{
+ border:1px solid var(--border);
+ border-radius:17px;padding:23px;
+ background:rgba(16,28,48,.7);
+}
+.contact-card h3{font-size:16px;margin-bottom:8px}
+.contact-card p{font-size:13px;color:var(--muted)}
+.contact-card a{color:var(--cyan)}
+.contact-card a:hover{text-decoration:underline}
+
+/* FOOTER */
 footer{
- text-align:center;color:#8293af;padding:30px 15px;
- border-top:1px solid #1e3454;font-size:12px
+ border-top:1px solid var(--border);
+ padding:30px 20px;text-align:center;
+ background:rgba(5,9,18,.65);
+}
+.footer-brand{font-weight:900;font-size:18px;letter-spacing:1px}
+.footer-brand span{color:var(--cyan)}
+footer p{font-size:11px;color:#71829d;margin-top:8px}
+.footer-line{
+ width:70px;height:2px;margin:15px auto;
+ background:linear-gradient(90deg,#168bff,#36d5ff);
+ border-radius:5px;
+}
+
+/* REVEAL */
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+.back-top{
+ position:fixed;bottom:20px;left:20px;z-index:50;
+ width:42px;height:42px;border-radius:13px;
+ background:#0877ed;color:white;border:0;
+ font-size:20px;cursor:pointer;
+ box-shadow:0 5px 25px rgba(0,120,255,.3);
+ opacity:0;pointer-events:none;transition:.3s;
+}
+.back-top.visible{opacity:1;pointer-events:auto}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:130px;gap:10px}
+ .hero-desc{margin-left:auto;margin-right:auto}
+ .hero-actions,.hero-meta{justify-content:center}
+ .visual{min-height:390px}
+ .features-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-item:last-child{grid-column:1/-1}
+ .gallery-item:last-child .phone{max-width:230px}
 }
 @media(max-width:600px){
- header{padding:12px 5%}
- .hero{padding-top:65px}
- section{padding:35px 17px}
- .contact{padding:20px}
+ .nav{padding:12px 16px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;position:absolute;top:68px;right:12px;left:12px;
+  padding:18px;background:#0d192d;
+  border:1px solid var(--border);border-radius:15px;
+  flex-direction:column;gap:15px;align-items:stretch;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{text-align:center}
+ .nav-download{text-align:center}
+ .hero{min-height:auto;padding:125px 20px 55px}
+ .hero h1{font-size:46px}
+ .hero-desc{font-size:14px}
+ .visual{min-height:330px}
+ .visual-ring{width:270px;height:270px}
+ .big-logo{width:145px;height:145px;font-size:85px;border-radius:38px}
+ .float-label.one{right:-5px;top:35px}
+ .float-label.two{left:-5px;bottom:40px}
+ section{padding:65px 17px}
+ .features-grid{grid-template-columns:1fr}
+ .feature-card{min-height:170px}
+ .gallery-grid{grid-template-columns:1fr}
+ .gallery-item:last-child{grid-column:auto}
+ .gallery-item .phone{max-width:250px}
+ .specs{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
+ .download-box{padding:40px 18px}
+ .download-box h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
+
 <body>
 
+<div class="background">
+ <div class="grid-bg"></div>
+ <div class="orb one"></div>
+ <div class="orb two"></div>
+</div>
+
 <header>
- <div class="logo"><div class="logo-icon">N</div>NOVA TOOLS</div>
- <div class="version">VERSION 1.3</div>
+ <nav class="nav">
+  <a href="#home" class="brand">
+   <div class="brand-logo">N</div>
+   <div class="brand-name">NOVA <span>TOOLS</span></div>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+
+  <div class="nav-links" id="navLinks">
+   <a href="#home">خانه</a>
+   <a href="#features">قابلیت‌ها</a>
+   <a href="#gallery">تصاویر</a>
+   <a href="#specs">مشخصات</a>
+   <a href="#contact">ارتباط</a>
+   <a class="nav-download" href="#download">دانلود برنامه</a>
+  </div>
+ </nav>
 </header>
 
 <main>
-<div class="hero">
- <div class="hero-logo">N</div>
- <h1>NOVA TOOLS</h1>
- <p>SMART TOOLS • SIMPLE LIFE<br>
- مجموعه‌ای از ابزارهای کاربردی در یک برنامه؛ سریع، ساده و مدرن.</p>
- <div class="buttons">
-  <a class="btn primary" href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04" target="_blank">دانلود برنامه</a>
-  <a class="btn secondary" href="#gallery">مشاهده تصاویر</a>
- </div>
-</div>
 
-<section id="gallery">
- <h2 class="section-title">گالری <span>برنامه</span></h2>
- <div class="gallery">
-  <div class="gallery-card">
-   <img src="nova_tools_home_screen.jpg" alt="صفحه اصلی NOVA TOOLS">
-   <h3>صفحه اصلی برنامه</h3>
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="hero-content reveal">
+  <div class="eyebrow"><span class="status-dot"></span> نسل جدید ابزارهای کاربردی</div>
+
+  <h1>
+   ابزارهای بیشتر،<br>
+   تجربه‌ای <span>هوشمندتر.</span>
+  </h1>
+
+  <p class="hero-desc">
+   با NOVA TOOLS مجموعه‌ای از ابزارهای کاربردی را در یک محیط مدرن و ساده تجربه کن.
+   طراحی شده برای دسترسی سریع، استفاده آسان و تجربه‌ای متفاوت.
+  </p>
+
+  <div class="hero-actions">
+   <a href="#download" class="btn btn-primary">↓ دانلود NOVA TOOLS</a>
+   <a href="#features" class="btn btn-secondary">مشاهده قابلیت‌ها ←</a>
   </div>
-  <div class="gallery-card">
-   <img src="nova_tools_app_screen.jpg" alt="یادداشت های NOVA TOOLS">
-   <h3>بخش یادداشت‌ها</h3>
+
+  <div class="hero-meta">
+   <span>✦ نسخه 1.3</span>
+   <span>◈ مخصوص اندروید</span>
+   <span>● طراحی مدرن</span>
   </div>
-  <div class="gallery-card">
-   <img src="nova_tools_calculator_screen.jpg" alt="ماشین حساب NOVA TOOLS">
-   <h3>ماشین حساب</h3>
+ </div>
+
+ <div class="visual reveal">
+  <div class="visual-ring">
+   <div class="big-logo">N</div>
   </div>
+  <div class="float-label one">NOVA <strong>TOOLS</strong></div>
+  <div class="float-label two">⚡ سریع و کاربردی</div>
  </div>
 </section>
 
+<!-- FEATURES -->
 <section id="features">
- <h2 class="section-title">امکانات <span>برنامه</span></h2>
- <div class="features">
-  <div class="card"><div class="card-icon">🧮</div><h3>ماشین حساب</h3><p>محاسبات روزمره با محیطی ساده و کاربردی.</p></div>
-  <div class="card"><div class="card-icon">📝</div><h3>یادداشت‌ها</h3><p>ثبت و نگهداری یادداشت‌های شخصی.</p></div>
-  <div class="card"><div class="card-icon">⏱️</div><h3>کرنومتر</h3><p>اندازه‌گیری زمان با دقت مناسب.</p></div>
-  <div class="card"><div class="card-icon">▦</div><h3>ساخت QR</h3><p>تبدیل متن و لینک به کد QR.</p></div>
-  <div class="card"><div class="card-icon">🔐</div><h3>تولید رمز</h3><p>ساخت رمزهای تصادفی.</p></div>
-  <div class="card"><div class="card-icon">🕒</div><h3>ساعت و تاریخ</h3><p>نمایش ساعت و تاریخ در برنامه.</p></div>
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="section-tag">FEATURES</span>
+   <h2>ابزارهایی برای کارهای روزمره</h2>
+   <p>قابلیت‌های NOVA TOOLS را در یک نگاه ببین.</p>
+  </div>
+
+  <div class="features-grid">
+   <article class="feature-card reveal">
+    <div class="feature-icon">⌗</div>
+    <h3>ماشین حساب</h3>
+    <p>محاسبات روزمره با محیطی ساده و دسترسی سریع.</p>
+   </article>
+
+   <article class="feature-card reveal">
+    <div class="feature-icon">▤</div>
+    <h3>یادداشت‌ها</h3>
+    <p>یادداشت‌های خود را ثبت کن و در برنامه نگه دار.</p>
+   </article>
+
+   <article class="feature-card reveal">
+    <div class="feature-icon">◷</div>
+    <h3>کرنومتر</h3>
+    <p>اندازه‌گیری زمان با ابزار کرنومتر داخلی.</p>
+   </article>
+
+   <article class="feature-card reveal">
+    <div class="feature-icon">▦</div>
+    <h3>QR Studio</h3>
+    <p>ساخت کد QR برای اطلاعات و لینک‌های مختلف.</p>
+   </article>
+
+   <article class="feature-card reveal">
+    <div class="feature-icon">⚿</div>
+    <h3>تولید رمز عبور</h3>
+    <p>ساخت رمزهای تصادفی برای استفاده‌های مختلف.</p>
+   </article>
+
+   <article class="feature-card reveal">
+    <div class="feature-icon">◉</div>
+    <h3>ساعت و تاریخ</h3>
+    <p>دسترسی سریع به ساعت و تاریخ در برنامه.</p>
+   </article>
+  </div>
  </div>
 </section>
 
-<section id="news">
- <h2 class="section-title">اخبار <span>NOVA</span></h2>
- <div class="coming">
-  <div class="coming-icon">📡</div>
-  <h3>اخبار برنامه</h3>
-  <p>خبرها و اطلاعیه‌های جدید NOVA TOOLS به‌زودی در این بخش منتشر خواهند شد.</p>
-  <span class="soon">به‌زودی</span>
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="section-tag">SCREENSHOTS</span>
+   <h2>نگاهی به محیط برنامه</h2>
+   <p>تصاویر واقعی از رابط کاربری NOVA TOOLS</p>
+  </div>
+
+  <div class="gallery-grid">
+   <div class="gallery-item reveal">
+    <div class="phone">
+     <img src="nova_tools_home_screen.jpg" alt="صفحه اصلی NOVA TOOLS" loading="lazy">
+    </div>
+    <div class="gallery-caption">صفحه اصلی برنامه</div>
+   </div>
+
+   <div class="gallery-item reveal">
+    <div class="phone">
+     <img src="nova_tools_app_screen.jpg" alt="محیط یادداشت برنامه" loading="lazy">
+    </div>
+    <div class="gallery-caption">محیط ابزارها</div>
+   </div>
+
+   <div class="gallery-item reveal">
+    <div class="phone">
+     <img src="nova_tools_calculator_screen.jpg" alt="ماشین حساب NOVA TOOLS" loading="lazy">
+    </div>
+    <div class="gallery-caption">ماشین حساب</div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section id="reviews">
- <h2 class="section-title">امتیاز و نظرات <span>کاربران</span></h2>
- <div class="coming">
-  <div class="coming-icon">⭐</div>
-  <h3>نظر شما مهم است</h3>
-  <p>امکان امتیازدهی و ثبت پیشنهادها و نظرات کاربران به‌زودی فعال می‌شود.</p>
-  <span class="soon">به‌زودی</span>
+<!-- SPECS -->
+<section id="specs">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="section-tag">SPECIFICATIONS</span>
+   <h2>مشخصات برنامه</h2>
+   <p>اطلاعات نسخه فعلی NOVA TOOLS</p>
+  </div>
+
+  <div class="specs reveal">
+   <div class="spec">
+    <strong>1.3</strong>
+    <span>نسخه برنامه</span>
+   </div>
+   <div class="spec">
+    <strong>10.5 MB</strong>
+    <span>حجم تقریبی</span>
+   </div>
+   <div class="spec">
+    <strong>Android</strong>
+    <span>سیستم‌عامل</span>
+   </div>
+   <div class="spec">
+    <strong>APK</strong>
+    <span>فرمت نصب</span>
+   </div>
+  </div>
  </div>
 </section>
 
-<section>
- <h2 class="section-title">مشخصات <span>برنامه</span></h2>
- <div class="specs">
-  <div class="spec">نسخه<strong>1.3</strong></div>
-  <div class="spec">حجم تقریبی<strong>10.5 MB</strong></div>
-  <div class="spec">سیستم عامل<strong>Android</strong></div>
-  <div class="spec">فرمت<strong>APK</strong></div>
+<!-- DOWNLOAD -->
+<section id="download">
+ <div class="container">
+  <div class="download-box reveal">
+   <span class="section-tag">GET NOVA TOOLS</span>
+   <h2>آماده‌ای تجربه‌اش کنی؟</h2>
+   <p>نسخه فعلی برنامه را از لینک زیر دریافت کن.</p>
+   <a class="btn btn-primary"
+    href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
+    target="_blank" rel="noopener noreferrer">
+    ↓ دریافت فایل نصب
+   </a>
+  </div>
  </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
- <h2 class="section-title">ارتباط با <span>ما</span></h2>
- <div class="contact">
-  <p style="color:#aabbd2;line-height:2">برای پیشنهاد، انتقاد یا ارتباط با توسعه‌دهنده از راه‌های زیر استفاده کنید.</p>
-  <div class="contact-item">
-   <small>سازنده و توسعه‌دهنده</small>
-   <strong>کسرا</strong>
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="section-tag">CONTACT</span>
+   <h2>ارتباط با سازنده</h2>
+   <p>برای دنبال کردن اخبار و نسخه‌های جدید برنامه.</p>
   </div>
-  <div class="contact-item">
-   <small>آیدی روبیکا سازنده</small>
-   <a href="https://rubika.ir/kasracraft_ir" target="_blank">@kasracraft_ir</a>
-  </div>
-  <div class="contact-item">
-   <small>کانال روبیکا</small>
-   <a href="https://rubika.ir/kasracraftty" target="_blank">مشاهده کانال روبیکا</a>
+
+  <div class="contact-grid">
+   <div class="contact-card reveal">
+    <h3>سازنده برنامه</h3>
+    <p>توسعه‌دهنده: کسرا</p>
+   </div>
+
+   <div class="contact-card reveal">
+    <h3>روبیکا</h3>
+    <p>
+     حساب سازنده:
+     <a href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener noreferrer">@kasracraft_ir</a>
+    </p>
+    <p>
+     کانال:
+     <a href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener noreferrer">@kasracraftty</a>
+    </p>
+   </div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
- <p>NOVA TOOLS</p>
- <p style="margin-top:8px">ساخته شده با تلاش و خلاقیت کسرا</p>
- <p style="margin-top:8px">© 2026 All Rights Reserved</p>
+ <div class="footer-brand">NOVA <span>TOOLS</span></div>
+ <div class="footer-line"></div>
+ <p>ساخته‌شده با تمرکز بر سادگی، کاربرد و تجربه بهتر.</p>
+ <p>© 2026 NOVA TOOLS. All rights reserved.</p>
 </footer>
+
+<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+ navLinks.classList.toggle('open');
+ menuBtn.textContent = navLinks.classList.contains('open') ? '×' : '☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+ link.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.textContent = '☰';
+ });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Back to top
+const backTop = document.getElementById('backTop');
+
+window.addEventListener('scroll', () => {
+ backTop.classList.toggle('visible', window.scrollY > 500);
+});
+
+backTop.addEventListener('click', () => {
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
 
 </body>
 </html>
