@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>NOVA TOOLS | ابزارهای هوشمند</title>
+<meta name="theme-color" content="#050a16">
+<title>NOVA TOOLS | Official Website</title>
 
 <style>
 * {
@@ -14,26 +14,43 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: Tahoma, Arial, sans-serif;
-  background: #080d1b;
+  background: #050a16;
   color: #fff;
-  min-height: 100vh;
   overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 15%,#006eff22,transparent 35%),
+    radial-gradient(circle at 85% 55%,#00c8ff16,transparent 35%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .container {
   width: 90%;
-  max-width: 1000px;
+  max-width: 1050px;
   margin: auto;
 }
 
 header {
-  padding: 22px 0;
-  border-bottom: 1px solid #142b4b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #050a16eF;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #16365a;
 }
 
 nav {
+  min-height: 75px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -49,150 +66,212 @@ nav {
 }
 
 .logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: linear-gradient(135deg,#087cff,#00d5ff);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  color: white;
-  font-size: 25px;
-  box-shadow: 0 0 20px #008cff66;
+  font-size: 27px;
+  font-weight: bold;
+  background: linear-gradient(135deg,#087cff,#00e5ff);
+  box-shadow: 0 0 25px #008cff77;
 }
 
 .version {
-  color: #00c8ff;
-  border: 1px solid #087cff66;
-  padding: 7px 12px;
+  border: 1px solid #078cff77;
+  padding: 8px 13px;
   border-radius: 20px;
+  color: #55caff;
   font-size: 12px;
+  background: #087cff13;
 }
 
 .hero {
   text-align: center;
-  padding: 85px 10px 55px;
+  padding: 100px 10px 75px;
+}
+
+.hero-label {
+  display: inline-block;
+  color: #53caff;
+  border: 1px solid #087cff55;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 25px;
+  background: #087cff12;
 }
 
 .hero h1 {
-  font-size: clamp(35px,8vw,65px);
-  margin-bottom: 20px;
-  background: linear-gradient(90deg,#008cff,#00e5ff);
+  font-size: clamp(42px,9vw,76px);
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,#087cff,#00e5ff,#087cff);
+  background-size: 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: shine 5s linear infinite;
+}
+
+@keyframes shine {
+  to { background-position: 200%; }
 }
 
 .hero p {
-  color: #a9b8ce;
+  color: #a4b5cd;
+  max-width: 620px;
+  margin: 25px auto;
   line-height: 2.2;
-  max-width: 600px;
-  margin: auto;
-  font-size: 15px;
+  font-size: 14px;
 }
 
-.download-area {
-  margin-top: 35px;
+.buttons {
   display: flex;
   justify-content: center;
-  gap: 13px;
   flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
 }
 
 .btn {
-  display: inline-block;
   text-decoration: none;
+  display: inline-block;
   padding: 16px 27px;
   border-radius: 12px;
-  font-weight: bold;
   font-size: 14px;
-  transition: .2s;
-}
-
-.btn-primary {
-  background: linear-gradient(120deg,#087cff,#00bfff);
-  color: white;
-  box-shadow: 0 0 25px #008cff44;
-}
-
-.btn-secondary {
-  border: 1px solid #168bff;
-  color: #73caff;
+  font-weight: bold;
+  transition: .25s;
 }
 
 .btn:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+}
+
+.primary {
+  color: white;
+  background: linear-gradient(120deg,#087cff,#00bfff);
+  box-shadow: 0 0 25px #008cff55;
+}
+
+.secondary {
+  color: #65caff;
+  border: 1px solid #168bff;
+  background: #087cff0d;
+}
+
+.section {
+  padding: 45px 0;
 }
 
 .section-title {
   text-align: center;
-  margin: 35px 0 25px;
-  font-size: 24px;
+  font-size: 25px;
+  margin-bottom: 32px;
+}
+
+.section-title span {
+  color: #36baff;
 }
 
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 16px;
-  padding-bottom: 45px;
+  gap: 17px;
 }
 
-.feature {
-  background: #101b30;
-  border: 1px solid #1b3555;
-  border-radius: 16px;
-  padding: 23px;
-  transition: .2s;
+.card {
+  background: linear-gradient(145deg,#101d34,#0a1427);
+  border: 1px solid #1b385d;
+  border-radius: 18px;
+  padding: 25px;
+  transition: .3s;
 }
 
-.feature:hover {
+.card:hover {
+  transform: translateY(-6px);
   border-color: #078cff;
-  transform: translateY(-4px);
+  box-shadow: 0 8px 30px #007bff20;
 }
 
 .symbol {
-  font-size: 28px;
-  margin-bottom: 15px;
+  font-size: 31px;
+  margin-bottom: 18px;
 }
 
-.feature h3 {
-  color: #50c8ff;
-  margin-bottom: 12px;
+.card h3 {
+  color: #53caff;
   font-size: 16px;
+  margin-bottom: 12px;
 }
 
-.feature p {
-  color: #a9b8ce;
-  line-height: 2;
+.card p {
+  color: #9eafc7;
   font-size: 13px;
+  line-height: 2;
 }
 
-.about {
-  background: #101b30;
-  border: 1px solid #1b3555;
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 40px;
+.specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+}
+
+.spec {
+  background: #101d34;
+  border: 1px solid #1c3c62;
+  padding: 22px;
+  border-radius: 15px;
   text-align: center;
 }
 
-.about h2 {
-  color: #39c5ff;
+.spec .icon {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.spec small {
+  display: block;
+  color: #8fa5c0;
+  margin-bottom: 10px;
+}
+
+.spec strong {
+  color: #42c7ff;
+  font-size: 17px;
+}
+
+.contact {
+  background: linear-gradient(135deg,#102440,#091326);
+  border: 1px solid #087cff66;
+  border-radius: 20px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  color: #4bc7ff;
   margin-bottom: 15px;
 }
 
-.about p {
-  color: #a9b8ce;
-  line-height: 2.2;
-  font-size: 14px;
+.contact p {
+  color: #a4b5cd;
+  line-height: 2;
+  font-size: 13px;
+  margin-bottom: 22px;
 }
 
 footer {
-  border-top: 1px solid #142b4b;
-  padding: 25px 0;
+  border-top: 1px solid #183451;
+  padding: 28px 0;
   text-align: center;
-  color: #72849f;
+  color: #7187a5;
   font-size: 12px;
-  line-height: 2;
+  line-height: 2.2;
+}
+
+@media(max-width:500px) {
+  .hero { padding-top: 70px; }
+  .brand { font-size: 15px; }
 }
 </style>
 </head>
@@ -213,94 +292,134 @@ footer {
 
 <main class="container">
 
-  <section class="hero">
-    <h1>NOVA TOOLS</h1>
-    <p>
-      مجموعه‌ای از ابزارهای کاربردی در یک برنامه.
-      ساده، سریع و مدرن؛ طراحی‌شده برای تجربه‌ای بهتر.
-    </p>
+<section class="hero">
+  <div class="hero-label">✦ OFFICIAL NOVA PROJECT</div>
 
-    <div class="download-area">
-      <a class="btn btn-primary"
-         href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
-         target="_blank"
-         rel="noopener noreferrer">
-         دانلود برنامه
-      </a>
+  <h1>NOVA TOOLS</h1>
 
-      <a class="btn btn-secondary" href="#features">
-         مشاهده امکانات
-      </a>
-    </div>
-  </section>
+  <p>
+    ابزارهای کاربردی، طراحی مدرن و تجربه‌ای ساده.
+    همه چیزهایی که برای کارهای روزمره نیاز داری
+    در یک برنامه جمع شده‌اند.
+  </p>
 
-  <h2 class="section-title" id="features">امکانات NOVA TOOLS</h2>
+  <div class="buttons">
+    <a class="btn primary"
+       href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
+       target="_blank"
+       rel="noopener noreferrer">
+       ↓ دانلود NOVA TOOLS
+    </a>
 
-  <section class="features">
+    <a class="btn secondary" href="#features">
+       مشاهده امکانات
+    </a>
+  </div>
+</section>
 
-    <div class="feature">
+<section class="section" id="features">
+  <h2 class="section-title">امکانات <span>برنامه</span></h2>
+
+  <div class="features">
+
+    <div class="card">
       <div class="symbol">🧮</div>
       <h3>ماشین حساب</h3>
-      <p>محاسبات سریع و آسان در محیطی ساده.</p>
+      <p>انجام محاسبات سریع و آسان.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
       <div class="symbol">📝</div>
       <h3>یادداشت‌ها</h3>
-      <p>ثبت و نگهداری یادداشت‌های شخصی.</p>
+      <p>ثبت و ذخیره یادداشت‌های شخصی.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
       <div class="symbol">⏱️</div>
       <h3>کرنومتر</h3>
       <p>اندازه‌گیری زمان با دقت مناسب.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
       <div class="symbol">📱</div>
       <h3>ساخت QR</h3>
       <p>تبدیل متن و لینک به کد QR.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
       <div class="symbol">🔐</div>
       <h3>رمزساز</h3>
-      <p>تولید رمزهای تصادفی برای حساب‌ها.</p>
+      <p>ساخت رمزهای تصادفی.</p>
     </div>
 
-    <div class="feature">
+    <div class="card">
       <div class="symbol">🕒</div>
       <h3>ساعت و تاریخ</h3>
-      <p>نمایش ساعت و تاریخ در برنامه.</p>
+      <p>نمایش ساعت و تاریخ.</p>
     </div>
 
-  </section>
+  </div>
+</section>
 
-  <section class="about">
-    <h2>درباره NOVA TOOLS</h2>
+<section class="section" id="specifications">
+  <h2 class="section-title">مشخصات <span>برنامه</span></h2>
+
+  <div class="specs">
+
+    <div class="spec">
+      <div class="icon">📦</div>
+      <small>نسخه برنامه</small>
+      <strong>1.3</strong>
+    </div>
+
+    <div class="spec">
+      <div class="icon">💾</div>
+      <small>حجم فایل</small>
+      <strong>10.5 MB</strong>
+    </div>
+
+    <div class="spec">
+      <div class="icon">🤖</div>
+      <small>سیستم عامل</small>
+      <strong>Android</strong>
+    </div>
+
+    <div class="spec">
+      <div class="icon">📁</div>
+      <small>فرمت فایل</small>
+      <strong>APK</strong>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="contact">
+    <h2>ارتباط با سازنده</h2>
+
     <p>
-      NOVA TOOLS یک پروژه مستقل نرم‌افزاری است
-      که با هدف ساخت ابزارهای کاربردی و تجربه کاربری بهتر توسعه داده می‌شود.
-      این فقط شروع مسیر NOVA است.
+      پیشنهاد، انتقاد یا گزارش مشکل داری؟
+      از طریق کانال رسمی NOVA TOOLS با ما در ارتباط باش.
     </p>
-  </section>
 
-  <section class="download-area" style="padding-bottom:50px">
-    <a class="btn btn-primary"
-       href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
+    <a class="btn primary"
+       href="https://rubika.ir/kasracraftty"
        target="_blank"
        rel="noopener noreferrer">
-       دریافت نسخه 1.3
+       ورود به کانال روبیکا
     </a>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer>
   <div class="container">
-    © 2026 NOVA TOOLS
+    <strong>NOVA TOOLS</strong>
     <br>
-    ساخته‌شده با علاقه به فناوری و برنامه‌نویسی
+    © 2026 NOVA TOOLS — All Rights Reserved
+    <br>
+    Designed with passion for technology.
   </div>
 </footer>
 
