@@ -4,222 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050a18">
-<title>NOVA TOOLS | ابزارهای هوشمند</title>
+<meta name="theme-color" content="#030817">
+<title>NOVA TOOLS | دنیای ابزارهای هوشمند</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#050a18;
- --panel:#0d1730;
+ --bg:#030817;
+ --panel:#0a1530;
  --blue:#087cff;
  --cyan:#00e5ff;
- --text:#f4f8ff;
+ --white:#f5f9ff;
  --muted:#91a5c5;
- --border:rgba(73,153,255,.2);
+ --border:rgba(65,153,255,.2);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
  margin:0;
  background:
- radial-gradient(ellipse at 50% -10%,#0754a83d,transparent 45%),
- radial-gradient(ellipse at 100% 50%,#005eff12,transparent 35%),
+ radial-gradient(ellipse at 50% -15%,rgba(0,116,255,.24),transparent 42%),
+ radial-gradient(ellipse at 0% 40%,rgba(0,229,255,.07),transparent 32%),
+ radial-gradient(ellipse at 100% 75%,rgba(0,85,255,.08),transparent 35%),
  var(--bg);
- color:var(--text);
+ color:var(--white);
  font-family:Vazirmatn,Tahoma,sans-serif;
  overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
-.container{width:min(1120px,91%);margin:auto}
+.container{width:min(1150px,91%);margin:auto}
+.gradient{
+ background:linear-gradient(100deg,#168bff,#00e5ff,#7beaff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
 header{
- position:sticky;top:0;z-index:10;
- background:rgba(5,10,24,.82);
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:20;
+ background:rgba(3,8,23,.78);
+ backdrop-filter:blur(22px);
+ border-bottom:1px solid rgba(75,158,255,.16);
 }
 .nav{
- height:75px;display:flex;
+ height:78px;display:flex;
  align-items:center;justify-content:space-between;
 }
 .brand{
- display:flex;align-items:center;gap:12px;
+ display:flex;align-items:center;gap:13px;
  font-size:21px;font-weight:900;letter-spacing:1px;
 }
 .logo{
- width:45px;height:45px;border-radius:15px;
+ width:46px;height:46px;border-radius:15px;
  display:grid;place-items:center;
- background:linear-gradient(135deg,#087cff,#00dfff);
- color:white;font-size:27px;font-weight:900;
- box-shadow:0 0 30px #008cff66;
+ background:linear-gradient(145deg,#168bff,#0050b9 60%,#00dfff);
+ color:white;font-size:28px;font-weight:900;
+ box-shadow:0 0 25px #087cff80,inset 0 1px 5px #ffffff55;
  position:relative;
 }
 .logo:after{
  content:"";position:absolute;inset:-5px;
  border:1px solid #00cfff55;border-radius:19px;
 }
-.gradient{
- background:linear-gradient(100deg,#168bff,#00e5ff);
- -webkit-background-clip:text;
- background-clip:text;color:transparent;
-}
-.nav-links{display:flex;gap:26px;color:var(--muted);font-size:13px}
+.nav-links{display:flex;gap:28px;color:var(--muted);font-size:13px}
+.nav-links a{transition:.25s}
 .nav-links a:hover{color:var(--cyan)}
 .hero{
- min-height:570px;display:flex;align-items:center;
- justify-content:space-between;gap:35px;padding:70px 0 55px;
+ min-height:610px;display:flex;align-items:center;
+ justify-content:space-between;gap:30px;padding:75px 0 65px;
+ position:relative;
 }
-.hero-content{max-width:620px}
+.hero-content{max-width:640px;position:relative;z-index:2}
 .tag{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid #168bff45;background:#0b1b35;
- color:#5ceaff;padding:9px 16px;border-radius:30px;font-size:12px;
+ display:inline-flex;align-items:center;gap:10px;
+ border:1px solid #168bff50;
+ background:linear-gradient(110deg,#0b1c39,#0b2440);
+ color:#75eaff;padding:10px 17px;border-radius:30px;
+ font-size:12px;box-shadow:0 0 25px #087cff12;
 }
 .tag span{
- width:7px;height:7px;border-radius:50%;
- background:#00e5ff;box-shadow:0 0 12px #00e5ff;
+ width:8px;height:8px;border-radius:50%;
+ background:#00e5ff;box-shadow:0 0 14px #00e5ff;
 }
 .hero h1{
- font-size:clamp(39px,6.5vw,70px);
- line-height:1.45;margin:22px 0 14px;font-weight:900;
+ font-size:clamp(39px,6.5vw,73px);
+ line-height:1.48;margin:24px 0 15px;font-weight:900;
+ letter-spacing:-1px;
 }
 .hero p{
- color:var(--muted);font-size:14px;line-height:2.2;
+ color:var(--muted);font-size:14px;line-height:2.4;
  max-width:540px;
 }
-.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;
- padding:13px 22px;border-radius:12px;font-size:13px;font-weight:800;
- transition:.25s;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ padding:14px 23px;border-radius:13px;font-size:13px;font-weight:800;
+ transition:.3s;position:relative;overflow:hidden;
 }
 .btn-primary{
  background:linear-gradient(110deg,#087cff,#00bde9);
- box-shadow:0 9px 30px #008cff42;color:white;
+ box-shadow:0 10px 32px #008cff45;color:white;
 }
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #008cff70}
-.btn-outline{border:1px solid #168bff55;background:#0d1a31;color:#d9f7ff}
-.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-primary:hover{
+ transform:translateY(-4px);
+ box-shadow:0 15px 40px #008cff75;
+}
+.btn-outline{
+ border:1px solid #168bff65;
+ background:linear-gradient(145deg,#101d39,#091226);
+ color:#d9f7ff;
+}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
 .hero-art{
- width:360px;height:360px;flex-shrink:0;
+ width:390px;height:390px;flex-shrink:0;
  display:grid;place-items:center;position:relative;
 }
 .orbit{
  position:absolute;border:1px solid #168bff38;
- border-radius:50%;animation:spin 18s linear infinite;
+ border-radius:50%;animation:spin 20s linear infinite;
 }
-.orbit.one{width:310px;height:310px}
-.orbit.two{width:250px;height:250px;animation-direction:reverse;animation-duration:13s}
+.orbit.one{width:340px;height:340px}
+.orbit.two{width:275px;height:275px;animation-direction:reverse;animation-duration:15s}
+.orbit.three{width:205px;height:205px;border-style:dashed;animation-duration:30s}
 .orbit:before{
  content:"";position:absolute;width:9px;height:9px;
- background:#00e5ff;border-radius:50%;top:35px;left:45px;
- box-shadow:0 0 18px #00e5ff;
+ background:#00e5ff;border-radius:50%;top:40px;left:45px;
+ box-shadow:0 0 18px #00e5ff,0 0 35px #00e5ff;
 }
 .hero-logo{
- width:170px;height:170px;border-radius:45px;
+ width:185px;height:185px;border-radius:48px;
  display:grid;place-items:center;
- font-size:100px;font-weight:900;color:white;
- background:linear-gradient(145deg,#087cff,#06356c 70%,#00cfff);
- border:1px solid #4ddfff88;
- box-shadow:0 0 70px #087cff55,inset 0 0 35px #ffffff18;
+ font-size:110px;font-weight:900;color:white;
+ background:
+ linear-gradient(145deg,rgba(255,255,255,.22),transparent 35%),
+ linear-gradient(145deg,#168bff,#06356c 70%,#00cfff);
+ border:1px solid #4ddfff99;
+ box-shadow:0 0 80px #087cff70,inset 0 0 35px #ffffff18;
  transform:rotate(-8deg);
+ text-shadow:0 5px 15px #001c52;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
-.section{padding:55px 0}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:29px;margin:0 0 9px}
+
+.section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:32px;margin:0 0 10px;font-weight:900}
 .section-title p{color:var(--muted);font-size:13px}
 .features{
- display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
 }
 .feature{
  position:relative;overflow:hidden;
- background:linear-gradient(145deg,#101d39,#091226);
+ background:
+ linear-gradient(145deg,rgba(18,34,65,.96),rgba(6,15,34,.98));
  border:1px solid var(--border);
- border-radius:19px;padding:23px;
- transition:.3s;
+ border-radius:23px;padding:27px;
+ transition:.35s;
+ box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
 .feature:before{
- content:"";position:absolute;width:100px;height:100px;
- background:#087cff15;filter:blur(35px);top:-35px;left:-30px;
+ content:"";position:absolute;width:160px;height:160px;
+ background:#087cff18;filter:blur(55px);top:-65px;left:-50px;
+ transition:.35s;
+}
+.feature:after{
+ content:"";position:absolute;top:0;right:25px;left:25px;
+ height:1px;background:linear-gradient(90deg,transparent,#00dfff75,transparent);
 }
 .feature:hover{
- transform:translateY(-5px);
- border-color:#168bff88;
- box-shadow:0 15px 40px #007bff19;
+ transform:translateY(-8px);
+ border-color:#168bff90;
+ box-shadow:0 20px 55px #007bff20;
 }
+.feature:hover:before{background:#087cff30}
 .icon{
- width:49px;height:49px;border-radius:15px;
+ width:58px;height:58px;border-radius:18px;
  display:grid;place-items:center;
- background:linear-gradient(145deg,#087cff25,#00e5ff0b);
- border:1px solid #168bff45;
- color:#55eaff;margin-bottom:16px;
+ background:linear-gradient(145deg,#087cff32,#00e5ff0b);
+ border:1px solid #168bff55;
+ color:#55eaff;margin-bottom:20px;
+ box-shadow:inset 0 0 20px #168bff0b,0 5px 20px #087cff12;
 }
 .icon svg{
- width:25px;height:25px;stroke:currentColor;fill:none;
+ width:28px;height:28px;stroke:currentColor;fill:none;
  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
-.feature h3{font-size:16px;margin:0 0 8px}
-.feature p{font-size:12px;color:var(--muted);line-height:2;margin:0}
+.feature h3{font-size:17px;margin:0 0 10px}
+.feature p{font-size:12px;color:var(--muted);line-height:2.2;margin:0}
+
 .download-section{
- margin:55px 0 20px;
- padding:48px 25px;text-align:center;
- border:1px solid #168bff48;border-radius:25px;
+ margin:65px 0 30px;padding:60px 25px;text-align:center;
+ border:1px solid #168bff55;border-radius:30px;
  background:
- radial-gradient(ellipse at 50% 0%,#087cff30,transparent 65%),
- linear-gradient(145deg,#101e3b,#081226);
- box-shadow:0 20px 70px #007bff13;
+ radial-gradient(ellipse at 50% 0%,#087cff35,transparent 65%),
+ linear-gradient(145deg,#101f40,#071126);
+ box-shadow:0 25px 80px #007bff18,inset 0 1px 0 #ffffff0b;
  position:relative;overflow:hidden;
 }
-.download-section h2{font-size:30px;margin:0 0 12px}
-.download-section p{color:var(--muted);font-size:13px;line-height:2}
-.download-section .btn{margin-top:17px}
-.download-icon{
- width:65px;height:65px;margin:0 auto 20px;
- display:grid;place-items:center;border-radius:20px;
- background:#087cff25;border:1px solid #168bff55;
- color:#5ceaff;
+.download-section:before,.download-section:after{
+ content:"";position:absolute;width:180px;height:180px;
+ border:1px solid #168bff18;border-radius:50%;
 }
-.download-icon svg{width:33px;height:33px;stroke:currentColor;fill:none;stroke-width:1.7}
+.download-section:before{top:-100px;right:-60px}
+.download-section:after{bottom:-120px;left:-50px}
+.download-section h2{font-size:clamp(24px,4vw,34px);margin:0 0 14px;font-weight:900}
+.download-section p{color:var(--muted);font-size:13px;line-height:2.2}
+.download-section .btn{margin-top:22px}
+.download-icon{
+ width:75px;height:75px;margin:0 auto 23px;
+ display:grid;place-items:center;border-radius:23px;
+ background:linear-gradient(145deg,#087cff35,#00e5ff10);
+ border:1px solid #168bff75;
+ color:#5ceaff;
+ box-shadow:0 0 35px #087cff25,inset 0 0 20px #087cff16;
+}
+.download-icon svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 .community{
  display:flex;justify-content:space-between;align-items:center;
- gap:20px;padding:25px;margin-top:30px;
- border:1px solid var(--border);border-radius:18px;
- background:#0b1429;
+ gap:20px;padding:30px;margin-top:35px;
+ border:1px solid var(--border);border-radius:23px;
+ background:linear-gradient(120deg,#0d1b37,#081226);
+ box-shadow:0 15px 45px #0002;
 }
-.community h3{margin:0 0 7px;font-size:17px}
-.community p{margin:0;color:var(--muted);font-size:12px}
+.community h3{margin:0 0 9px;font-size:18px}
+.community p{margin:0;color:var(--muted);font-size:12px;line-height:2}
+.rubika-id{
+ direction:ltr;display:inline-block;margin-top:10px;
+ color:#65e8ff;font-size:13px;font-weight:800;
+ letter-spacing:.5px;
+}
+.rubika-id:hover{color:white}
 footer{
  border-top:1px solid var(--border);
- padding:30px 0;margin-top:60px;text-align:center;
+ padding:35px 0;margin-top:75px;text-align:center;
  color:var(--muted);font-size:12px;
+ background:linear-gradient(180deg,transparent,#07112766);
 }
-.footer-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:18px;color:white}
-footer p{line-height:2}
+.footer-brand{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ font-weight:900;font-size:19px;color:white;
+}
+footer p{line-height:2.3}
+.footer-link{color:#65e8ff;display:inline-block;margin:8px}
+
 @media(max-width:850px){
- .hero{min-height:auto;padding:65px 0 35px}
- .hero-art{width:260px;height:260px}
- .orbit.one{width:240px;height:240px}
- .orbit.two{width:190px;height:190px}
- .hero-logo{width:125px;height:125px;font-size:75px;border-radius:34px}
+ .hero{min-height:auto;padding:65px 0 40px}
+ .hero-art{width:280px;height:280px}
+ .orbit.one{width:260px;height:260px}
+ .orbit.two{width:210px;height:210px}
+ .orbit.three{width:160px;height:160px}
+ .hero-logo{width:140px;height:140px;font-size:82px;border-radius:37px}
  .features{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:580px){
- .nav{height:65px}
+ .nav{height:68px}
  .brand{font-size:17px}
- .logo{width:38px;height:38px;font-size:23px}
- .nav-links{gap:12px;font-size:11px}
- .hero{display:flex;flex-direction:column-reverse;text-align:center;padding-top:45px;gap:30px}
- .hero-art{height:230px}
- .hero h1{font-size:40px}
+ .logo{width:39px;height:39px;font-size:24px}
+ .nav-links{gap:13px;font-size:11px}
+ .hero{display:flex;flex-direction:column-reverse;text-align:center;padding-top:40px;gap:28px}
+ .hero-art{height:235px;width:100%}
+ .orbit.one{width:225px;height:225px}
+ .orbit.two{width:185px;height:185px}
+ .orbit.three{width:145px;height:145px}
+ .hero-logo{width:120px;height:120px;font-size:72px;border-radius:32px}
+ .hero h1{font-size:39px;line-height:1.5}
  .hero p{font-size:13px}
  .buttons{justify-content:center}
  .features{grid-template-columns:1fr}
- .section-title h2{font-size:24px}
- .download-section{padding:35px 17px}
- .download-section h2{font-size:25px}
- .community{flex-direction:column;text-align:center}
+ .feature{padding:23px}
+ .section-title h2{font-size:26px}
+ .download-section{padding:42px 18px}
+ .community{flex-direction:column;text-align:center;padding:25px}
 }
 </style>
 </head>
@@ -243,7 +298,7 @@ footer p{line-height:2}
 
 <section class="hero">
  <div class="hero-content">
-  <div class="tag"><span></span> ابزارهای کاربردی در یک برنامه</div>
+  <div class="tag"><span></span> نسل جدید ابزارهای کاربردی</div>
   <h1>دنیای ابزارهای<br><span class="gradient">هوشمند و کاربردی</span></h1>
   <p>
    با NOVA TOOLS مجموعه‌ای از ابزارهای کاربردی را در یک محیط مدرن و ساده تجربه کن.
@@ -261,6 +316,7 @@ footer p{line-height:2}
  <div class="hero-art">
   <div class="orbit one"></div>
   <div class="orbit two"></div>
+  <div class="orbit three"></div>
   <div class="hero-logo">N</div>
  </div>
 </section>
@@ -268,7 +324,7 @@ footer p{line-height:2}
 <section class="section" id="features">
  <div class="section-title">
   <h2>امکانات <span class="gradient">NOVA TOOLS</span></h2>
-  <p>ابزارهایی که در برنامه در اختیار شما قرار می‌گیرند</p>
+  <p>ابزارهای کاربردی در یک برنامه</p>
  </div>
 
  <div class="features">
@@ -340,6 +396,7 @@ footer p{line-height:2}
   <div>
    <h3>همراه NOVA TOOLS باش</h3>
    <p>برای دنبال کردن اخبار و اطلاعیه‌های برنامه به کانال روبیکا بپیوند.</p>
+   <a class="rubika-id" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">@kasracraftty</a>
   </div>
   <a class="btn btn-outline" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">
    ورود به کانال روبیکا
@@ -356,8 +413,10 @@ footer p{line-height:2}
    <span>NOVA <span class="gradient">TOOLS</span></span>
   </div>
   <p>ابزارهای کاربردی، در یک تجربه مدرن.</p>
-  <span>© 2026 NOVA TOOLS — تمامی حقوق محفوظ است.</span>
+  <a class="footer-link" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">@kasracraftty</a>
+  <p>© 2026 NOVA TOOLS — تمامی حقوق محفوظ است.</p>
  </div>
 </footer>
+
 </body>
 </html>
