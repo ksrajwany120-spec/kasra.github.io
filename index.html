@@ -5,211 +5,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-<meta name="description" content="وب سایت رسمی NOVA TOOLS؛ دانلود برنامه و مشاهده امکانات">
-<title>NOVA TOOLS | Official Website</title>
+<meta name="description" content="وب‌سایت رسمی NOVA TOOLS">
+<title>NOVA TOOLS | وب‌سایت رسمی</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  background:#080d1b;color:#edf4ff;
+  line-height:1.9;padding:20px;
 }
-
-body {
-  font-family: Tahoma, Arial, sans-serif;
-  background: #070b16;
-  color: #fff;
-  line-height: 1.8;
+.container{max-width:900px;margin:auto}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:15px 0;
+  border-bottom:1px solid #1c2a43;
 }
-
-header {
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #172b4b;
-  background: #090f20;
+.logo{font-size:23px;font-weight:bold;color:#39aaff}
+.tag{color:#8fa4c4;font-size:13px}
+.hero{
+  text-align:center;padding:65px 15px 45px;
+  background:linear-gradient(145deg,#101d36,#080d1b);
+  border:1px solid #1b355b;border-radius:22px;
+  margin-top:25px;
 }
-
-.logo {
-  color: #42baff;
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-shadow: 0 0 15px #008cff;
+.app-icon{
+  width:85px;height:85px;margin:0 auto 18px;
+  display:grid;place-items:center;
+  border-radius:24px;font-size:42px;font-weight:bold;
+  color:white;background:linear-gradient(135deg,#087cff,#00c8ff);
+  box-shadow:0 0 35px #087cff55;
 }
-
-header span {
-  color: #9eb4d1;
-  font-size: 12px;
+h1{font-size:34px;letter-spacing:2px}
+.subtitle{color:#a8bad5;margin:8px 0 15px}
+.version{
+  display:inline-block;padding:4px 15px;
+  border:1px solid #168cff;border-radius:30px;
+  color:#55baff;font-size:13px;
 }
-
-.hero {
-  text-align: center;
-  padding: 75px 20px 65px;
-  background:
-    radial-gradient(ellipse at 50% 20%, #123a68 0%, #0a1429 38%, #070b16 75%);
+.download{
+  display:inline-block;margin-top:25px;
+  padding:13px 35px;border-radius:12px;
+  background:linear-gradient(90deg,#087cff,#00baff);
+  color:white;text-decoration:none;
+  font-weight:bold;font-size:17px;
+  box-shadow:0 5px 25px #087cff44;
 }
-
-.app-icon {
-  width: 115px;
-  height: 115px;
-  border-radius: 30px;
-  margin: auto auto 25px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg,#168fff,#071b42);
-  border: 2px solid #43baff;
-  box-shadow: 0 0 30px #087cff88,
-              0 15px 35px #000;
-  font-size: 42px;
-  font-weight: bold;
-  color: white;
+.download:hover{filter:brightness(1.15)}
+section{margin-top:45px}
+.section-title{
+  font-size:23px;margin-bottom:18px;
+  border-right:4px solid #168cff;padding-right:12px;
 }
-
-h1 {
-  font-size: clamp(32px, 8vw, 55px);
-  color: #54bdff;
-  text-shadow: 0 0 25px #087cff;
-  direction: ltr;
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
 }
-
-.subtitle {
-  color: #a9bad3;
-  margin: 12px 0 25px;
-  font-size: 14px;
+.card{
+  background:#101a2d;border:1px solid #203653;
+  border-radius:15px;padding:20px;
 }
-
-.version {
-  display: inline-block;
-  background: #102b4b;
-  border: 1px solid #168fff;
-  color: #6bc8ff;
-  padding: 5px 17px;
-  border-radius: 30px;
-  font-size: 12px;
-  direction: ltr;
+.symbol{font-size:27px;color:#39aaff}
+.card h3{margin:5px 0;color:#eaf5ff}
+.card p,.about p{color:#a8bad5;font-size:14px}
+.about{
+  background:#101a2d;border:1px solid #203653;
+  padding:22px;border-radius:15px;
 }
-
-.download {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 13px 35px;
-  border-radius: 12px;
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  background: linear-gradient(135deg,#087cff,#00baff);
-  box-shadow: 0 8px 25px #087cff66;
-  transition: .25s;
+footer{
+  text-align:center;color:#7185a4;
+  border-top:1px solid #1c2a43;
+  margin-top:45px;padding:25px 0;font-size:13px;
 }
-
-.download:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 35px #087cff99;
-}
-
-section {
-  padding: 45px 7%;
-}
-
-.section-title {
-  text-align: center;
-  color: #55baff;
-  font-size: 23px;
-  margin-bottom: 30px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 16px;
-}
-
-.card {
-  background: linear-gradient(145deg,#14243e,#0b1222);
-  border: 1px solid #203e62;
-  border-radius: 17px;
-  padding: 23px 12px;
-  text-align: center;
-  box-shadow: 0 9px 22px #0008;
-  transition: .25s;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #168fff;
-  box-shadow: 0 12px 28px #087cff33;
-}
-
-.card .symbol {
-  font-size: 30px;
-  color: #51baff;
-  margin-bottom: 8px;
-}
-
-.card h3 {
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-
-.card p {
-  color: #91a7c4;
-  font-size: 11px;
-}
-
-.about {
-  text-align: center;
-  background: #0a1120;
-  border-top: 1px solid #162a46;
-  border-bottom: 1px solid #162a46;
-}
-
-.about p {
-  color: #a8b8ce;
-  max-width: 600px;
-  margin: auto;
-  font-size: 14px;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #7188a6;
-  font-size: 12px;
-}
-
-footer strong {
-  color: #45baff;
+.small-link{color:#59baff;word-break:break-all}
+@media(max-width:500px){
+  body{padding:13px}
+  h1{font-size:28px}
+  .hero{padding-top:45px}
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
 <header>
   <div class="logo">NOVA TOOLS</div>
-  <span>وب‌سایت رسمی</span>
+  <div class="tag">وب‌سایت رسمی</div>
 </header>
 
 <div class="hero">
-
   <div class="app-icon">N</div>
-
   <h1>NOVA TOOLS</h1>
-
-  <p class="subtitle">
-    جعبه‌ابزار دیجیتال شما
-  </p>
-
+  <p class="subtitle">جعبه‌ابزار دیجیتال شما</p>
   <span class="version">VERSION 1.3</span>
-
   <br>
 
-  <a class="download" href="NOVA-TOOLS-v1.3.apk">
-    دانلود برنامه
+  <a class="download"
+     href="./NOVA-TOOLS-v1.3.apk"
+     download>
+     دانلود برنامه
   </a>
 
+  <p style="font-size:12px;color:#8195b4;margin-top:12px">
+    نسخه اندروید ۱.۳
+  </p>
 </div>
 
 <section>
@@ -226,13 +126,13 @@ footer strong {
     <div class="card">
       <div class="symbol">▤</div>
       <h3>یادداشت‌ها</h3>
-      <p>ثبت و ذخیره یادداشت</p>
+      <p>ثبت و نگهداری یادداشت‌های شخصی</p>
     </div>
 
     <div class="card">
       <div class="symbol">◷</div>
       <h3>کرنومتر</h3>
-      <p>اندازه‌گیری زمان</p>
+      <p>اندازه‌گیری زمان با دقت مناسب</p>
     </div>
 
     <div class="card">
@@ -243,33 +143,51 @@ footer strong {
 
     <div class="card">
       <div class="symbol">✦</div>
-      <h3>رمزساز</h3>
-      <p>ساخت رمز عبور</p>
+      <h3>تولید رمز</h3>
+      <p>ساخت رمزهای تصادفی</p>
     </div>
 
     <div class="card">
       <div class="symbol">⚙</div>
       <h3>تنظیمات</h3>
-      <p>شخصی‌سازی برنامه</p>
+      <p>مدیریت تنظیمات برنامه</p>
     </div>
 
   </div>
 </section>
 
-<section class="about">
+<section>
   <h2 class="section-title">درباره NOVA TOOLS</h2>
-  <p>
-    NOVA TOOLS یک مجموعه ابزار کاربردی برای گوشی‌های
-    اندرویدی است که با هدف ساده‌تر کردن کارهای روزمره
-    طراحی و توسعه داده شده است.
-  </p>
+  <div class="about">
+    <p>
+      NOVA TOOLS یک جعبه‌ابزار دیجیتال برای دسترسی
+      آسان به ابزارهای کاربردی است.
+      این پروژه با هدف یادگیری برنامه‌نویسی و ساخت
+      ابزارهای مفید توسعه داده شده است.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">دانلود و نصب</h2>
+  <div class="about">
+    <p>
+      برای دریافت نسخه اندروید، روی دکمه دانلود برنامه
+      در بالای صفحه بزنید. پس از دریافت فایل،
+      آن را باز کنید و مراحل نصب اندروید را دنبال کنید.
+    </p>
+    <p style="margin-top:12px">
+      نام فایل:
+      <span class="small-link">NOVA-TOOLS-v1.3.apk</span>
+    </p>
+  </div>
 </section>
 
 <footer>
-  <strong>NOVA TOOLS</strong>
+  <p>NOVA TOOLS © 2026</p>
   <p>Designed and developed by Kasra</p>
-  <p>© 2026 All Rights Reserved</p>
 </footer>
 
+</div>
 </body>
 </html>
