@@ -4,664 +4,497 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b16">
-<meta name="description" content="NOVA TOOLS - مجموعه‌ای از ابزارهای کاربردی در یک برنامه مدرن اندرویدی">
-<title>NOVA TOOLS | ابزارهای هوشمند</title>
+<meta name="theme-color" content="#14251a">
+<title>BLOCK WORLD | Minecraft Bedrock</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
-
 :root{
- --bg:#070b16;
- --bg2:#0b1222;
- --card:#101a2d;
- --blue:#168bff;
- --cyan:#36d5ff;
- --text:#f2f7ff;
- --muted:#91a2bc;
- --border:rgba(110,165,255,.15);
- --glow:0 0 45px rgba(0,130,255,.18);
+ --green:#65d64a;
+ --dark:#101b14;
+ --panel:#1b2b20;
+ --light:#eaffdf;
+ --brown:#79502e;
+ --gold:#f2c45b;
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
- font-family:'Vazirmatn',sans-serif;
- background:var(--bg);
- color:var(--text);
+ background:#101a13;
+ color:#f4f5ec;
+ font-family:Vazirmatn,sans-serif;
  overflow-x:hidden;
- line-height:1.8;
 }
+button,input{font:inherit}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-::selection{background:#168bff;color:white}
+button{cursor:pointer}
+::selection{background:#65d64a;color:#102012}
 
-/* BACKGROUND */
-.background{
- position:fixed;inset:0;z-index:-2;overflow:hidden;
- background:
- radial-gradient(ellipse at 15% 15%,rgba(0,104,255,.13),transparent 38%),
- radial-gradient(ellipse at 85% 55%,rgba(0,190,255,.08),transparent 35%),
- #070b16;
-}
-.orb{
- position:absolute;border-radius:50%;
- filter:blur(90px);opacity:.2;
- animation:float 12s ease-in-out infinite alternate;
-}
-.orb.one{width:300px;height:300px;background:#006aff;top:10%;left:-100px}
-.orb.two{width:250px;height:250px;background:#00bfff;right:-100px;top:55%;animation-delay:-5s}
-.grid-bg{
- position:absolute;inset:0;opacity:.12;
- background-image:
- linear-gradient(rgba(60,130,220,.12) 1px,transparent 1px),
- linear-gradient(90deg,rgba(60,130,220,.12) 1px,transparent 1px);
- background-size:55px 55px;
- mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-@keyframes float{to{transform:translate(50px,-40px) scale(1.2)}}
-
-/* HEADER */
+/* NAVBAR */
 header{
- position:fixed;top:0;left:0;width:100%;z-index:100;
- background:rgba(7,11,22,.75);
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:100;
+ background:rgba(13,25,17,.92);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #426b3b;
 }
 .nav{
- max-width:1200px;margin:auto;padding:14px 22px;
- display:flex;align-items:center;justify-content:space-between;
+ max-width:1200px;margin:auto;padding:13px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-.brand{display:flex;align-items:center;gap:11px}
-.brand-logo{
- width:43px;height:43px;border-radius:13px;
- display:grid;place-items:center;
- background:linear-gradient(145deg,#168bff,#0043a8);
- font-size:25px;font-weight:900;
- box-shadow:0 0 24px rgba(0,130,255,.35);
- border:1px solid rgba(255,255,255,.2);
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:19px}
+.brand-icon{
+ width:42px;height:42px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#8de45a,#287d34);
+ border:3px solid #b6fa79;
+ box-shadow:inset -5px -5px #155324,0 5px 15px #0008;
+ font-size:23px;
+ transform:rotate(-5deg);
 }
-.brand-name{font-size:19px;font-weight:900;letter-spacing:1px}
-.brand-name span{color:var(--cyan)}
-.nav-links{display:flex;gap:28px;align-items:center}
-.nav-links a{font-size:13px;color:#aabbd2;transition:.3s}
-.nav-links a:hover{color:var(--cyan)}
-.nav-download{
- padding:9px 18px;border-radius:10px;
- background:linear-gradient(120deg,#0877ed,#00a9e8);
- font-size:13px;font-weight:700;
- box-shadow:0 5px 25px rgba(0,130,255,.2);
-}
+.brand span{color:var(--green)}
+.nav-links{display:flex;gap:23px;align-items:center;font-size:13px;color:#c5d5c2}
+.nav-links a:hover{color:var(--green)}
 .menu-btn{
- display:none;background:none;border:0;color:white;
- font-size:26px;cursor:pointer;
+ display:none;background:#29452c;color:white;border:1px solid #59894d;
+ padding:8px 12px;border-radius:8px;
 }
 
 /* HERO */
 .hero{
- max-width:1200px;margin:auto;
- min-height:740px;padding:145px 25px 90px;
- display:grid;grid-template-columns:1.1fr .9fr;
- align-items:center;gap:45px;
+ min-height:640px;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ background:linear-gradient(#193d48 0%,#427b72 52%,#182b1a 100%);
 }
+.sun{
+ position:absolute;width:110px;height:110px;border-radius:50%;
+ background:#f7d77c;top:85px;left:15%;
+ box-shadow:0 0 90px 30px #f7d77c55;
+}
+.cloud{
+ position:absolute;width:130px;height:35px;background:#d9e8d5;
+ opacity:.7;top:150px;left:60%;
+ box-shadow:25px -20px 0 -3px #d9e8d5,-30px -10px 0 -5px #d9e8d5;
+ animation:cloud 18s linear infinite alternate;
+}
+@keyframes cloud{to{transform:translateX(-130px)}}
+.mountain{
+ position:absolute;bottom:115px;width:0;height:0;
+ border-left:180px solid transparent;border-right:180px solid transparent;
+ border-bottom:280px solid #294c37;
+ filter:drop-shadow(12px 0 #203c2b);
+}
+.m1{left:-40px}.m2{right:-20px;transform:scale(1.3);border-bottom-color:#345d3d}
+.m3{left:36%;transform:scale(.8);border-bottom-color:#416b42}
+.ground{
+ position:absolute;bottom:0;left:0;width:100%;height:130px;
+ background:
+ linear-gradient(#478d39 0 24px,#744c2d 24px 100%);
+ border-top:8px solid #68b74a;
+ box-shadow:inset 0 10px 0 #82d15b;
+}
+.ground:after{
+ content:"";position:absolute;inset:30px 0 0;
+ background-image:linear-gradient(90deg,#0002 2px,transparent 2px),linear-gradient(#0002 2px,transparent 2px);
+ background-size:45px 35px;opacity:.5;
+}
+.hero-content{position:relative;z-index:5;padding:60px 20px 150px}
 .eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid rgba(54,213,255,.22);
- background:rgba(22,139,255,.08);
- padding:7px 15px;border-radius:50px;
- color:#75d8ff;font-size:12px;margin-bottom:25px;
-}
-.status-dot{
- width:7px;height:7px;background:#29d6ff;
- border-radius:50%;box-shadow:0 0 12px #29d6ff;
+ display:inline-block;padding:8px 16px;border:1px solid #b1e69b;
+ background:#102a1bbd;border-radius:30px;font-size:12px;color:#d9ffca;
+ margin-bottom:25px;
 }
 .hero h1{
- font-size:clamp(43px,6vw,76px);
- font-weight:900;line-height:1.25;
- letter-spacing:-2px;
+ font-size:clamp(39px,8vw,82px);font-weight:900;
+ color:#fff;text-shadow:5px 5px 0 #28542a,9px 10px 0 #142e1b,0 15px 35px #0009;
+ letter-spacing:1px;
 }
-.hero h1 span{
- background:linear-gradient(100deg,#168bff,#51dfff);
- -webkit-background-clip:text;background-clip:text;
- color:transparent;
-}
-.hero-desc{
- color:var(--muted);font-size:16px;
- max-width:540px;margin:22px 0 30px;
- line-height:2.1;
-}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero h1 span{color:#8df15e}
+.hero p{max-width:620px;margin:25px auto;color:#efffe9;line-height:2;font-size:16px;text-shadow:0 2px 6px #0008}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
 .btn{
- display:inline-flex;align-items:center;justify-content:center;
- gap:9px;padding:13px 22px;border-radius:12px;
- font-size:14px;font-weight:700;transition:.3s;
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ padding:13px 24px;border:0;border-radius:5px;
+ font-weight:800;transition:.2s;box-shadow:0 5px 0 #163c20;
 }
-.btn-primary{
- color:white;background:linear-gradient(120deg,#0877ed,#00a9e8);
- box-shadow:0 10px 35px rgba(0,130,255,.25);
-}
-.btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,130,255,.4)}
-.btn-secondary{
- border:1px solid var(--border);
- background:rgba(255,255,255,.035);color:#d7e8ff;
-}
-.btn-secondary:hover{border-color:#168bff;background:rgba(22,139,255,.1)}
-.hero-meta{
- display:flex;gap:22px;margin-top:35px;
- color:#7f91ac;font-size:12px;flex-wrap:wrap;
-}
-.hero-meta span{display:flex;align-items:center;gap:7px}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.1)}
+.btn-primary{background:linear-gradient(#8bea58,#4baf37);color:#142a13}
+.btn-secondary{background:#243c2b;color:#efffe9;border:1px solid #82c96b}
 
-/* HERO VISUAL */
-.visual{
- min-height:420px;display:grid;place-items:center;position:relative;
+/* FLOATING BLOCKS */
+.float-block{
+ position:absolute;width:65px;height:65px;z-index:3;
+ background:linear-gradient(135deg,#83d54e 0 28%,#4b983c 28% 100%);
+ border:4px solid #a1e86c;
+ box-shadow:inset -10px -10px #245a2c,8px 12px 0 #132c1d;
+ animation:float 5s ease-in-out infinite;
 }
-.visual-ring{
- width:350px;height:350px;border-radius:50%;
- border:1px solid rgba(40,150,255,.2);
- display:grid;place-items:center;position:relative;
- box-shadow:0 0 100px rgba(0,100,255,.1),inset 0 0 60px rgba(0,100,255,.05);
- animation:ring 8s linear infinite;
-}
-.visual-ring:before,.visual-ring:after{
- content:"";position:absolute;border:1px solid rgba(40,150,255,.15);
- border-radius:50%;
-}
-.visual-ring:before{inset:25px}
-.visual-ring:after{inset:55px}
-@keyframes ring{to{transform:rotate(360deg)}}
-.big-logo{
- width:190px;height:190px;border-radius:48px;
- display:grid;place-items:center;
- font-size:115px;font-weight:900;
- color:white;
- background:linear-gradient(145deg,#1c9cff,#0646a7 65%,#071d50);
- border:1px solid rgba(150,220,255,.5);
- box-shadow:0 0 70px rgba(0,130,255,.4),inset 0 3px 20px rgba(255,255,255,.2);
- transform:rotate(-8deg);
- animation:logoFloat 4s ease-in-out infinite;
- text-shadow:0 5px 15px rgba(0,0,0,.4);
-}
-@keyframes logoFloat{
- 50%{transform:rotate(-3deg) translateY(-12px)}
-}
-.float-label{
- position:absolute;padding:10px 15px;
- background:rgba(13,28,51,.88);
- border:1px solid rgba(70,160,255,.25);
- border-radius:12px;font-size:12px;
- box-shadow:var(--glow);backdrop-filter:blur(12px);
-}
-.float-label.one{top:55px;right:-5px}
-.float-label.two{bottom:65px;left:-15px}
-.float-label strong{color:var(--cyan)}
+.fb1{left:10%;top:40%;transform:rotate(12deg)}
+.fb2{right:12%;top:25%;background:linear-gradient(135deg,#62b8d5,#256b9d);border-color:#9ee5f5;animation-delay:1s}
+.fb3{right:24%;bottom:22%;width:43px;height:43px;background:#b9b9b9;border-color:#eee;animation-delay:2s}
+@keyframes float{50%{translate:0 -22px;rotate:8deg}}
 
-/* SECTION */
-section{padding:90px 22px}
-.container{max-width:1150px;margin:auto}
-.section-head{text-align:center;margin-bottom:48px}
-.section-tag{
- color:var(--cyan);font-size:12px;
- letter-spacing:2px;font-weight:700;
+/* COMMON */
+.section{max-width:1200px;margin:auto;padding:75px 20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:28px}
+.section h2{font-size:27px;font-weight:900}
+.section h2 span{color:var(--green)}
+.section-head p{font-size:12px;color:#aab8a8;margin-top:8px}
+.tag{
+ font-size:11px;background:#29452c;border:1px solid #497b43;
+ color:#b8f5a1;padding:6px 12px;border-radius:5px;
 }
-.section-head h2{font-size:clamp(27px,4vw,39px);margin:10px 0}
-.section-head p{color:var(--muted);font-size:14px}
+.categories{
+ display:grid;grid-template-columns:repeat(6,1fr);gap:13px;
+}
+.category{
+ background:linear-gradient(145deg,#263d2b,#17271c);
+ border:1px solid #395c3b;border-radius:10px;padding:22px 10px;
+ text-align:center;transition:.25s;cursor:pointer;
+ box-shadow:0 7px 0 #0a140d;
+}
+.category:hover{transform:translateY(-7px);border-color:#82df5d;background:#2c4b31}
+.cat-icon{font-size:35px;display:block;margin-bottom:12px}
+.category strong{font-size:13px}
 
-/* FEATURES */
-.features-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+/* CONTENT CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.content-card{
+ overflow:hidden;background:#1a2a1e;border:1px solid #35583a;
+ border-radius:10px;transition:.25s;
 }
-.feature-card{
- position:relative;overflow:hidden;
- padding:27px 24px;min-height:205px;
- border:1px solid var(--border);
- background:linear-gradient(145deg,rgba(19,34,58,.85),rgba(10,18,33,.8));
- border-radius:19px;transition:.35s;
+.content-card:hover{transform:translateY(-6px);border-color:#80d65b;box-shadow:0 15px 30px #0005}
+.card-art{
+ height:175px;position:relative;display:grid;place-items:center;
+ background:linear-gradient(140deg,#315c39,#142a1c);
+ overflow:hidden;
 }
-.feature-card:before{
- content:"";position:absolute;width:150px;height:150px;
- background:#0877ed;filter:blur(90px);opacity:0;
- top:-70px;left:-70px;transition:.4s;
-}
-.feature-card:hover{
- transform:translateY(-7px);
- border-color:rgba(54,180,255,.45);
- box-shadow:0 18px 50px rgba(0,100,255,.12);
-}
-.feature-card:hover:before{opacity:.25}
-.feature-icon{
- width:52px;height:52px;display:grid;place-items:center;
- border-radius:15px;margin-bottom:17px;
- background:linear-gradient(145deg,rgba(22,139,255,.2),rgba(0,190,255,.06));
- border:1px solid rgba(54,180,255,.18);
- color:#53caff;font-size:24px;
-}
-.feature-card h3{font-size:17px;margin-bottom:7px}
-.feature-card p{color:var(--muted);font-size:12px;line-height:2}
-
-/* GALLERY */
-.gallery-section{
- background:linear-gradient(180deg,transparent,rgba(13,30,55,.35),transparent);
-}
-.gallery-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
-}
-.gallery-item{
- padding:10px;border-radius:24px;
- background:linear-gradient(145deg,#172844,#0a1426);
- border:1px solid var(--border);
- transition:.35s;
-}
-.gallery-item:hover{transform:translateY(-7px);border-color:#168bff}
-.phone{
- max-width:260px;margin:auto;
- background:#050b16;padding:8px;
- border:1px solid #293d5c;border-radius:27px;
- box-shadow:0 15px 40px rgba(0,0,0,.35);
-}
-.phone img{
- width:100%;display:block;border-radius:19px;
-}
-.gallery-caption{text-align:center;padding:14px 5px 7px;font-size:13px;color:#c7d8ed}
-
-/* SPECS */
-.specs{
- display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
-}
-.spec{
- text-align:center;padding:23px 10px;
- background:rgba(16,28,48,.75);
- border:1px solid var(--border);border-radius:16px;
-}
-.spec strong{display:block;color:#52caff;font-size:21px}
-.spec span{font-size:12px;color:var(--muted)}
-
-/* DOWNLOAD */
-.download-box{
- position:relative;overflow:hidden;
- padding:55px 30px;text-align:center;
- border-radius:25px;
- border:1px solid rgba(45,150,255,.3);
- background:
- radial-gradient(circle at 50% 110%,rgba(0,130,255,.22),transparent 55%),
- linear-gradient(135deg,#101d35,#0b1425);
-}
-.download-box:before{
+.card-art:before{
  content:"";position:absolute;inset:0;
- background:linear-gradient(110deg,transparent,rgba(80,180,255,.05),transparent);
- pointer-events:none;
+ background-image:linear-gradient(90deg,#ffffff0a 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px);
+ background-size:25px 25px;
 }
-.download-box h2{font-size:30px;margin-bottom:10px}
-.download-box p{color:var(--muted);font-size:14px;margin-bottom:25px}
+.art-emoji{font-size:75px;position:relative;z-index:1;filter:drop-shadow(8px 10px 4px #0007)}
+.card-body{padding:18px}
+.card-body h3{font-size:16px;margin-bottom:8px}
+.card-body p{font-size:12px;color:#aabbaa;line-height:1.9;min-height:44px}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.version{font-size:10px;color:#b9e8a7;background:#29462c;padding:5px 8px;border-radius:4px}
+.card-link{font-size:12px;color:#9be875;font-weight:800}
 
-/* CONTACT */
-.contact-grid{
- display:grid;grid-template-columns:1fr 1fr;gap:18px;
+/* SEARCH */
+.search-wrap{margin-bottom:24px}
+.search{
+ width:100%;padding:14px 18px;border-radius:8px;
+ border:1px solid #476e47;background:#142319;color:white;outline:none;
 }
-.contact-card{
- border:1px solid var(--border);
- border-radius:17px;padding:23px;
- background:rgba(16,28,48,.7);
+.search:focus{border-color:#8bea58;box-shadow:0 0 0 3px #8bea5822}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filter{
+ border:1px solid #3c6040;background:#1b2c20;color:#dcebd8;
+ padding:7px 14px;border-radius:5px;font-size:12px;
 }
-.contact-card h3{font-size:16px;margin-bottom:8px}
-.contact-card p{font-size:13px;color:var(--muted)}
-.contact-card a{color:var(--cyan)}
-.contact-card a:hover{text-decoration:underline}
+.filter.active,.filter:hover{background:#64b94a;color:#102013;border-color:#9bea76}
+.empty{display:none;text-align:center;padding:35px;color:#b6c8b3}
+
+/* FEATURE BANNER */
+.banner{
+ max-width:1160px;margin:10px auto 60px;padding:40px 30px;
+ border:1px solid #4c7844;border-radius:12px;
+ background:linear-gradient(110deg,#294b2b,#17291c);
+ display:flex;align-items:center;justify-content:space-between;gap:25px;
+}
+.banner h2{font-size:25px;margin-bottom:10px}
+.banner p{color:#c4d5c0;font-size:13px;line-height:2}
+.banner-icon{font-size:75px;filter:drop-shadow(0 10px 8px #0008)}
 
 /* FOOTER */
-footer{
- border-top:1px solid var(--border);
- padding:30px 20px;text-align:center;
- background:rgba(5,9,18,.65);
-}
-.footer-brand{font-weight:900;font-size:18px;letter-spacing:1px}
-.footer-brand span{color:var(--cyan)}
-footer p{font-size:11px;color:#71829d;margin-top:8px}
-.footer-line{
- width:70px;height:2px;margin:15px auto;
- background:linear-gradient(90deg,#168bff,#36d5ff);
- border-radius:5px;
-}
+footer{background:#0b140e;border-top:1px solid #304b32;padding:35px 20px;text-align:center}
+footer .brand{justify-content:center;margin-bottom:13px}
+footer p{font-size:12px;color:#8da18b;line-height:2}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:17px 0;font-size:12px;color:#b5c5b1}
+footer small{color:#687c68;font-size:10px}
 
-/* REVEAL */
-.reveal{
- opacity:0;transform:translateY(25px);
- transition:opacity .7s ease,transform .7s ease;
-}
-.reveal.show{opacity:1;transform:translateY(0)}
-.back-top{
- position:fixed;bottom:20px;left:20px;z-index:50;
- width:42px;height:42px;border-radius:13px;
- background:#0877ed;color:white;border:0;
- font-size:20px;cursor:pointer;
- box-shadow:0 5px 25px rgba(0,120,255,.3);
- opacity:0;pointer-events:none;transition:.3s;
-}
-.back-top.visible{opacity:1;pointer-events:auto}
-
-/* RESPONSIVE */
 @media(max-width:850px){
- .hero{grid-template-columns:1fr;text-align:center;padding-top:130px;gap:10px}
- .hero-desc{margin-left:auto;margin-right:auto}
- .hero-actions,.hero-meta{justify-content:center}
- .visual{min-height:390px}
- .features-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-grid{grid-template-columns:repeat(2,1fr)}
- .gallery-item:last-child{grid-column:1/-1}
- .gallery-item:last-child .phone{max-width:230px}
-}
-@media(max-width:600px){
- .nav{padding:12px 16px}
- .menu-btn{display:block}
- .nav-links{
-  display:none;position:absolute;top:68px;right:12px;left:12px;
-  padding:18px;background:#0d192d;
-  border:1px solid var(--border);border-radius:15px;
-  flex-direction:column;gap:15px;align-items:stretch;
- }
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .nav-links{display:none;position:absolute;top:67px;right:0;left:0;background:#122117;padding:20px;flex-direction:column;border-bottom:1px solid #456b42}
  .nav-links.open{display:flex}
- .nav-links a{text-align:center}
- .nav-download{text-align:center}
- .hero{min-height:auto;padding:125px 20px 55px}
- .hero h1{font-size:46px}
- .hero-desc{font-size:14px}
- .visual{min-height:330px}
- .visual-ring{width:270px;height:270px}
- .big-logo{width:145px;height:145px;font-size:85px;border-radius:38px}
- .float-label.one{right:-5px;top:35px}
- .float-label.two{left:-5px;bottom:40px}
- section{padding:65px 17px}
- .features-grid{grid-template-columns:1fr}
- .feature-card{min-height:170px}
- .gallery-grid{grid-template-columns:1fr}
- .gallery-item:last-child{grid-column:auto}
- .gallery-item .phone{max-width:250px}
- .specs{grid-template-columns:repeat(2,1fr)}
- .contact-grid{grid-template-columns:1fr}
- .download-box{padding:40px 18px}
- .download-box h2{font-size:24px}
+ .menu-btn{display:block}
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
+@media(max-width:560px){
+ .hero{min-height:590px}
+ .hero-content{padding-top:75px}
+ .hero p{font-size:14px}
+ .cards{grid-template-columns:1fr}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .section{padding:55px 15px}
+ .section-head{align-items:start;flex-direction:column}
+ .banner{margin:0 15px 45px;padding:25px 20px}
+ .banner-icon{font-size:48px}
+ .float-block{scale:.7}
 }
 </style>
 </head>
 
 <body>
 
-<div class="background">
- <div class="grid-bg"></div>
- <div class="orb one"></div>
- <div class="orb two"></div>
-</div>
-
 <header>
  <nav class="nav">
-  <a href="#home" class="brand">
-   <div class="brand-logo">N</div>
-   <div class="brand-name">NOVA <span>TOOLS</span></div>
+  <a class="brand" href="#home">
+   <div class="brand-icon">⛏</div>
+   <div>BLOCK <span>WORLD</span></div>
   </a>
-
-  <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
-
   <div class="nav-links" id="navLinks">
    <a href="#home">خانه</a>
-   <a href="#features">قابلیت‌ها</a>
-   <a href="#gallery">تصاویر</a>
-   <a href="#specs">مشخصات</a>
-   <a href="#contact">ارتباط</a>
-   <a class="nav-download" href="#download">دانلود برنامه</a>
+   <a href="#categories">دسته‌بندی‌ها</a>
+   <a href="#downloads">دانلودها</a>
+   <a href="#servers">سرورها</a>
+   <a href="#tools">ابزارها</a>
   </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰ منو</button>
  </nav>
 </header>
 
 <main>
-
-<!-- HERO -->
 <section class="hero" id="home">
- <div class="hero-content reveal">
-  <div class="eyebrow"><span class="status-dot"></span> نسل جدید ابزارهای کاربردی</div>
+ <div class="sun"></div>
+ <div class="cloud"></div>
+ <div class="mountain m1"></div>
+ <div class="mountain m2"></div>
+ <div class="mountain m3"></div>
+ <div class="float-block fb1"></div>
+ <div class="float-block fb2"></div>
+ <div class="float-block fb3"></div>
 
-  <h1>
-   ابزارهای بیشتر،<br>
-   تجربه‌ای <span>هوشمندتر.</span>
-  </h1>
-
-  <p class="hero-desc">
-   با NOVA TOOLS مجموعه‌ای از ابزارهای کاربردی را در یک محیط مدرن و ساده تجربه کن.
-   طراحی شده برای دسترسی سریع، استفاده آسان و تجربه‌ای متفاوت.
+ <div class="hero-content">
+  <div class="eyebrow">دنیای بزرگ Minecraft Bedrock</div>
+  <h1>BLOCK <span>WORLD</span></h1>
+  <p>
+   به دنیای بلوک‌ها خوش آمدی! اینجا می‌تونی مپ،
+   تکسچر، اسکین، آموزش و سرورهای Minecraft Bedrock رو پیدا کنی.
   </p>
-
-  <div class="hero-actions">
-   <a href="#download" class="btn btn-primary">↓ دانلود NOVA TOOLS</a>
-   <a href="#features" class="btn btn-secondary">مشاهده قابلیت‌ها ←</a>
-  </div>
-
-  <div class="hero-meta">
-   <span>✦ نسخه 1.3</span>
-   <span>◈ مخصوص اندروید</span>
-   <span>● طراحی مدرن</span>
+  <div class="actions">
+   <a href="#downloads" class="btn btn-primary">◈ مشاهده دانلودها</a>
+   <a href="#categories" class="btn btn-secondary">گشت‌وگذار در سایت</a>
   </div>
  </div>
+ <div class="ground"></div>
+</section>
 
- <div class="visual reveal">
-  <div class="visual-ring">
-   <div class="big-logo">N</div>
+<section class="section" id="categories">
+ <div class="section-head">
+  <div>
+   <h2>دسته‌بندی <span>محتوا</span></h2>
+   <p>هر چیزی که برای ماجراجویی در بدراک نیاز داری</p>
   </div>
-  <div class="float-label one">NOVA <strong>TOOLS</strong></div>
-  <div class="float-label two">⚡ سریع و کاربردی</div>
+  <span class="tag">BEDROCK EDITION</span>
+ </div>
+
+ <div class="categories">
+  <a class="category" href="#downloads" onclick="setFilter('texture')"><span class="cat-icon">🧱</span><strong>تکسچر پک</strong></a>
+  <a class="category" href="#downloads" onclick="setFilter('map')"><span class="cat-icon">🗺️</span><strong>مپ‌ها</strong></a>
+  <a class="category" href="#downloads" onclick="setFilter('skin')"><span class="cat-icon">🧑</span><strong>اسکین‌ها</strong></a>
+  <a class="category" href="#tutorials"><span class="cat-icon">📚</span><strong>آموزش‌ها</strong></a>
+  <a class="category" href="#servers"><span class="cat-icon">🌐</span><strong>سرورها</strong></a>
+  <a class="category" href="#tools"><span class="cat-icon">⚒️</span><strong>ابزارها</strong></a>
  </div>
 </section>
 
-<!-- FEATURES -->
-<section id="features">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="section-tag">FEATURES</span>
-   <h2>ابزارهایی برای کارهای روزمره</h2>
-   <p>قابلیت‌های NOVA TOOLS را در یک نگاه ببین.</p>
+<section class="section" id="downloads">
+ <div class="section-head">
+  <div>
+   <h2>دانلودهای <span>Minecraft</span></h2>
+   <p>محتوای مخصوص Minecraft Bedrock</p>
   </div>
+  <span class="tag">نسخه بدراک</span>
+ </div>
 
-  <div class="features-grid">
-   <article class="feature-card reveal">
-    <div class="feature-icon">⌗</div>
-    <h3>ماشین حساب</h3>
-    <p>محاسبات روزمره با محیطی ساده و دسترسی سریع.</p>
-   </article>
-
-   <article class="feature-card reveal">
-    <div class="feature-icon">▤</div>
-    <h3>یادداشت‌ها</h3>
-    <p>یادداشت‌های خود را ثبت کن و در برنامه نگه دار.</p>
-   </article>
-
-   <article class="feature-card reveal">
-    <div class="feature-icon">◷</div>
-    <h3>کرنومتر</h3>
-    <p>اندازه‌گیری زمان با ابزار کرنومتر داخلی.</p>
-   </article>
-
-   <article class="feature-card reveal">
-    <div class="feature-icon">▦</div>
-    <h3>QR Studio</h3>
-    <p>ساخت کد QR برای اطلاعات و لینک‌های مختلف.</p>
-   </article>
-
-   <article class="feature-card reveal">
-    <div class="feature-icon">⚿</div>
-    <h3>تولید رمز عبور</h3>
-    <p>ساخت رمزهای تصادفی برای استفاده‌های مختلف.</p>
-   </article>
-
-   <article class="feature-card reveal">
-    <div class="feature-icon">◉</div>
-    <h3>ساعت و تاریخ</h3>
-    <p>دسترسی سریع به ساعت و تاریخ در برنامه.</p>
-   </article>
+ <div class="search-wrap">
+  <input class="search" id="searchInput" type="search" placeholder="🔍 جست‌وجو بین محتوا..." oninput="renderCards()">
+  <div class="filters">
+   <button class="filter active" onclick="setFilter('all',this)">همه</button>
+   <button class="filter" onclick="setFilter('texture',this)">تکسچر</button>
+   <button class="filter" onclick="setFilter('map',this)">مپ</button>
+   <button class="filter" onclick="setFilter('skin',this)">اسکین</button>
   </div>
+ </div>
+
+ <div class="cards" id="downloadCards">
+  <article class="content-card" data-type="texture" data-search="تکسچر پک گرافیکی">
+   <div class="card-art"><span class="art-emoji">💎</span></div>
+   <div class="card-body">
+    <h3>تکسچر پک گرافیکی</h3>
+    <p>مجموعه‌ای از تکسچرهای زیبا برای تغییر ظاهر دنیای بازی.</p>
+    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
+  <article class="content-card" data-type="map" data-search="مپ شهر قرون وسطایی">
+   <div class="card-art" style="background:linear-gradient(140deg,#526b3e,#263c2c)"><span class="art-emoji">🏰</span></div>
+   <div class="card-body">
+    <h3>مپ شهر قرون وسطایی</h3>
+    <p>یک شهر بلوکی با ساختمان‌ها و مسیرهای ماجراجویی.</p>
+    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
+  <article class="content-card" data-type="skin" data-search="اسکین ماجراجو">
+   <div class="card-art" style="background:linear-gradient(140deg,#536c83,#253849)"><span class="art-emoji">🧑‍🚀</span></div>
+   <div class="card-body">
+    <h3>اسکین ماجراجو</h3>
+    <p>اسکین‌های متنوع برای شخصیت Minecraft شما.</p>
+    <div class="meta"><span class="version">Bedrock</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
+ </div>
+ <div class="empty" id="emptyMessage">موردی پیدا نشد.</div>
+</section>
+
+<section class="section" id="tutorials">
+ <div class="section-head">
+  <div>
+   <h2>آموزش‌های <span>Minecraft</span></h2>
+   <p>ترفندها و راهنماهای کاربردی برای بازیکنان بدراک</p>
+  </div>
+ </div>
+ <div class="cards">
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">🌾</span></div>
+   <div class="card-body">
+    <h3>آموزش ساخت فارم</h3>
+    <p>راهنمای ساخت فارم‌های کاربردی در دنیای بقا.</p>
+    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">🔴</span></div>
+   <div class="card-body">
+    <h3>آموزش ردستون</h3>
+    <p>با مدارهای ردستونی و سیستم‌های خودکار آشنا شو.</p>
+    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">⚔️</span></div>
+   <div class="card-body">
+    <h3>ترفندهای بقا</h3>
+    <p>ترفندهای مفید برای ماجراجویی و پیشرفت در بازی.</p>
+    <div class="meta"><span class="version">آموزش</span><span class="card-link">به‌زودی</span></div>
+   </div>
+  </article>
  </div>
 </section>
 
-<!-- GALLERY -->
-<section class="gallery-section" id="gallery">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="section-tag">SCREENSHOTS</span>
-   <h2>نگاهی به محیط برنامه</h2>
-   <p>تصاویر واقعی از رابط کاربری NOVA TOOLS</p>
+<section class="section" id="servers">
+ <div class="banner">
+  <div>
+   <h2>دنیای سرورهای <span style="color:#9bea76">Bedrock</span></h2>
+   <p>به‌زودی مجموعه‌ای از سرورهای Minecraft Bedrock را با اطلاعات نسخه و آدرس اتصال معرفی می‌کنیم.</p>
+   <a href="#contact" class="btn btn-primary" style="margin-top:18px">اطلاعات بیشتر</a>
   </div>
-
-  <div class="gallery-grid">
-   <div class="gallery-item reveal">
-    <div class="phone">
-     <img src="nova_tools_home_screen.jpg" alt="صفحه اصلی NOVA TOOLS" loading="lazy">
-    </div>
-    <div class="gallery-caption">صفحه اصلی برنامه</div>
-   </div>
-
-   <div class="gallery-item reveal">
-    <div class="phone">
-     <img src="nova_tools_app_screen.jpg" alt="محیط یادداشت برنامه" loading="lazy">
-    </div>
-    <div class="gallery-caption">محیط ابزارها</div>
-   </div>
-
-   <div class="gallery-item reveal">
-    <div class="phone">
-     <img src="nova_tools_calculator_screen.jpg" alt="ماشین حساب NOVA TOOLS" loading="lazy">
-    </div>
-    <div class="gallery-caption">ماشین حساب</div>
-   </div>
-  </div>
+  <div class="banner-icon">🌍</div>
  </div>
 </section>
 
-<!-- SPECS -->
-<section id="specs">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="section-tag">SPECIFICATIONS</span>
-   <h2>مشخصات برنامه</h2>
-   <p>اطلاعات نسخه فعلی NOVA TOOLS</p>
+<section class="section" id="tools">
+ <div class="section-head">
+  <div>
+   <h2>ابزارهای <span>Minecraft</span></h2>
+   <p>ابزارهای کمکی برای ماجراجویی بهتر</p>
   </div>
-
-  <div class="specs reveal">
-   <div class="spec">
-    <strong>1.3</strong>
-    <span>نسخه برنامه</span>
+ </div>
+ <div class="cards">
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">✨</span></div>
+   <div class="card-body">
+    <h3>راهنمای انچنت</h3>
+    <p>آشنایی با انچنت‌ها و کاربرد هرکدام.</p>
+    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
    </div>
-   <div class="spec">
-    <strong>10.5 MB</strong>
-    <span>حجم تقریبی</span>
+  </article>
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">📐</span></div>
+   <div class="card-body">
+    <h3>تبدیل مختصات</h3>
+    <p>راهنمای تبدیل مختصات بین Overworld و Nether.</p>
+    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
    </div>
-   <div class="spec">
-    <strong>Android</strong>
-    <span>سیستم‌عامل</span>
+  </article>
+  <article class="content-card">
+   <div class="card-art"><span class="art-emoji">🛠️</span></div>
+   <div class="card-body">
+    <h3>راهنمای ساخت آیتم</h3>
+    <p>دستور ساخت آیتم‌ها و ابزارهای مختلف بازی.</p>
+    <div class="meta"><span class="version">ابزار</span><span class="card-link">به‌زودی</span></div>
    </div>
-   <div class="spec">
-    <strong>APK</strong>
-    <span>فرمت نصب</span>
-   </div>
-  </div>
+  </article>
  </div>
 </section>
 
-<!-- DOWNLOAD -->
-<section id="download">
- <div class="container">
-  <div class="download-box reveal">
-   <span class="section-tag">GET NOVA TOOLS</span>
-   <h2>آماده‌ای تجربه‌اش کنی؟</h2>
-   <p>نسخه فعلی برنامه را از لینک زیر دریافت کن.</p>
-   <a class="btn btn-primary"
-    href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
-    target="_blank" rel="noopener noreferrer">
-    ↓ دریافت فایل نصب
-   </a>
+<section class="section" id="contact">
+ <div class="banner">
+  <div>
+   <h2>به BLOCK WORLD خوش آمدی!</h2>
+   <p>این دنیا با کمک بازیکنان Minecraft ساخته می‌شود. محتوای جدید در راه است.</p>
   </div>
+  <div class="banner-icon">⛏️</div>
  </div>
 </section>
-
-<!-- CONTACT -->
-<section id="contact">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="section-tag">CONTACT</span>
-   <h2>ارتباط با سازنده</h2>
-   <p>برای دنبال کردن اخبار و نسخه‌های جدید برنامه.</p>
-  </div>
-
-  <div class="contact-grid">
-   <div class="contact-card reveal">
-    <h3>سازنده برنامه</h3>
-    <p>توسعه‌دهنده: کسرا</p>
-   </div>
-
-   <div class="contact-card reveal">
-    <h3>روبیکا</h3>
-    <p>
-     حساب سازنده:
-     <a href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener noreferrer">@kasracraft_ir</a>
-    </p>
-    <p>
-     کانال:
-     <a href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener noreferrer">@kasracraftty</a>
-    </p>
-   </div>
-  </div>
- </div>
-</section>
-
 </main>
 
 <footer>
- <div class="footer-brand">NOVA <span>TOOLS</span></div>
- <div class="footer-line"></div>
- <p>ساخته‌شده با تمرکز بر سادگی، کاربرد و تجربه بهتر.</p>
- <p>© 2026 NOVA TOOLS. All rights reserved.</p>
+ <div class="brand"><div class="brand-icon">⛏</div><div>BLOCK <span>WORLD</span></div></div>
+ <p>مرجع محتوای Minecraft Bedrock</p>
+ <div class="footer-links">
+  <a href="#home">خانه</a>
+  <a href="#downloads">دانلودها</a>
+  <a href="#tutorials">آموزش‌ها</a>
+  <a href="#servers">سرورها</a>
+ </div>
+ <small>© 2026 BLOCK WORLD — ساخته‌شده برای طرفداران Minecraft</small>
 </footer>
 
-<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
-
 <script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-
-menuBtn.addEventListener('click', () => {
- navLinks.classList.toggle('open');
- menuBtn.textContent = navLinks.classList.contains('open') ? '×' : '☰';
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
- link.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  menuBtn.textContent = '☰';
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("open");
+}
+document.querySelectorAll(".nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.remove("open");
  });
 });
 
-// Scroll animations
-const observer = new IntersectionObserver(entries => {
- entries.forEach(entry => {
-  if(entry.isIntersecting){
-   entry.target.classList.add('show');
-   observer.unobserve(entry.target);
-  }
+let currentFilter="all";
+
+function setFilter(type,button){
+ currentFilter=type;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ else{
+  document.querySelectorAll(".filter").forEach(b=>{
+   if((type==="all" && b.textContent.trim()==="همه") ||
+      (type==="texture" && b.textContent.trim()==="تکسچر") ||
+      (type==="map" && b.textContent.trim()==="مپ") ||
+      (type==="skin" && b.textContent.trim()==="اسکین")){
+       b.classList.add("active");
+   }
+  });
+ }
+ renderCards();
+}
+
+function renderCards(){
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const cards=document.querySelectorAll("#downloadCards .content-card");
+ let visible=0;
+ cards.forEach(card=>{
+  const matchesType=currentFilter==="all" || card.dataset.type===currentFilter;
+  const matchesText=(card.dataset.search+" "+card.innerText).toLowerCase().includes(query);
+  const show=matchesType && matchesText;
+  card.style.display=show?"":"none";
+  if(show) visible++;
  });
-},{threshold:0.12});
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// Back to top
-const backTop = document.getElementById('backTop');
-
-window.addEventListener('scroll', () => {
- backTop.classList.toggle('visible', window.scrollY > 500);
-});
-
-backTop.addEventListener('click', () => {
- window.scrollTo({top:0,behavior:'smooth'});
-});
+ document.getElementById("emptyMessage").style.display=visible?"none":"block";
+}
 </script>
 
 </body>
