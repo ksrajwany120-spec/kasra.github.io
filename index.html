@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050914">
+<meta name="description" content="وب‌سایت رسمی NOVA TOOLS؛ مجموعه‌ای از ابزارهای کاربردی دیجیتال.">
 <title>NOVA TOOLS | Official Website</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
@@ -24,9 +25,7 @@ html{scroll-behavior:smooth}
 body{
  font-family:'Vazirmatn',sans-serif;
  color:var(--text);
- background:
- radial-gradient(ellipse at 50% 0%,#102b55 0%,transparent 42%),
- var(--bg);
+ background:radial-gradient(ellipse at 50% 0%,#102b55 0%,transparent 42%),var(--bg);
  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
@@ -46,14 +45,13 @@ header{
  position:sticky;top:0;z-index:20;
  background:rgba(5,9,20,.94);
  border-bottom:1px solid var(--border);
+ backdrop-filter:blur(12px);
 }
 .nav{
  min-height:76px;display:flex;
  align-items:center;justify-content:space-between;gap:20px;
 }
 .brand{display:flex;align-items:center;gap:11px}
-
-/* ROTATING N LOGO */
 .logo{
  width:42px;height:42px;border-radius:13px;
  display:grid;place-items:center;
@@ -62,17 +60,15 @@ header{
  border:1px solid #65eaff;
  box-shadow:0 0 12px #1688ff88;
  animation:rotateN 5s linear infinite;
- transform-origin:center;
 }
 @keyframes rotateN{
  from{transform:rotate(0deg)}
  to{transform:rotate(360deg)}
 }
-
 .brand-name{font-size:18px;font-weight:900;direction:ltr}
 .brand-name span{color:var(--cyan)}
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{font-size:12px;color:#aabbd3;transition:.2s}
+.nav-links{display:flex;align-items:center;gap:23px}
+.nav-links a{font-size:11px;color:#aabbd3;transition:.2s}
 .nav-links a:hover{color:var(--cyan)}
 .nav-button{
  padding:10px 17px;border-radius:10px;
@@ -189,7 +185,7 @@ header{
  direction:ltr;color:#a8eaff;
 }
 
-/* SECTION */
+/* GENERAL SECTION */
 section{scroll-margin-top:90px}
 .section{padding:65px 0}
 .section-title{text-align:center;margin-bottom:34px}
@@ -201,6 +197,46 @@ section{scroll-margin-top:90px}
 .section-title p{
  color:var(--muted);font-size:12px;
  margin-top:9px;line-height:2;
+}
+
+/* GALLERY */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+.gallery-card{
+ overflow:hidden;
+ border:1px solid var(--border);
+ border-radius:17px;
+ background:linear-gradient(145deg,#101e32,#0a1220);
+ transition:.25s;
+}
+.gallery-card:hover{
+ transform:translateY(-5px);
+ border-color:#39dfff99;
+ box-shadow:0 0 22px #087bff22;
+}
+.gallery-card img{
+ display:block;
+ width:100%;
+ aspect-ratio:4/5;
+ object-fit:cover;
+ background:#0b1425;
+}
+.gallery-caption{
+ padding:15px;
+ text-align:center;
+ font-size:12px;
+ font-weight:700;
+ color:#dcecff;
+}
+.gallery-caption span{
+ display:block;
+ color:var(--cyan);
+ font-size:10px;
+ margin-top:5px;
+ direction:ltr;
 }
 
 /* FEATURES */
@@ -232,7 +268,6 @@ section{scroll-margin-top:90px}
 /* DOWNLOAD */
 .download-section{padding:50px 0 75px}
 .download-panel{
- position:relative;overflow:hidden;
  display:flex;align-items:center;
  justify-content:space-between;gap:25px;
  padding:38px 40px;border-radius:20px;
@@ -244,7 +279,7 @@ section{scroll-margin-top:90px}
 .download-panel p{font-size:12px;color:#a3b8d1;line-height:2}
 .download-panel .btn{white-space:nowrap}
 
-/* RUBIKA */
+/* RUBIKA SUPPORT */
 .social-list{
  display:grid;grid-template-columns:1fr 1fr;
  gap:16px;max-width:760px;margin:auto;
@@ -272,6 +307,42 @@ section{scroll-margin-top:90px}
 .social small{font-size:10px;color:var(--muted)}
 .social-arrow{color:var(--cyan);font-size:20px}
 
+/* REVIEWS */
+.reviews-box{
+ max-width:700px;
+ margin:auto;
+ padding:35px 20px;
+ text-align:center;
+ border:1px solid #258fff55;
+ border-radius:20px;
+ background:linear-gradient(145deg,#101e32,#091321);
+ box-shadow:0 0 25px #087bff12;
+}
+.reviews-icon{
+ width:58px;height:58px;
+ margin:0 auto 17px;
+ display:grid;place-items:center;
+ border-radius:17px;
+ background:#0c3158;
+ border:1px solid #2e9cff55;
+ color:var(--cyan);
+ font-size:27px;
+}
+.reviews-box h3{font-size:19px;margin-bottom:10px}
+.reviews-box p{font-size:12px;color:var(--muted);line-height:2}
+.coming-soon{
+ display:inline-block;
+ margin-top:18px;
+ padding:9px 22px;
+ border-radius:30px;
+ background:#102a50;
+ border:1px solid #2788ff66;
+ color:var(--cyan);
+ font-size:13px;
+ font-weight:800;
+}
+
+/* FOOTER */
 footer{
  border-top:1px solid var(--border);
  padding:24px 0;text-align:center;
@@ -292,6 +363,8 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  .section-title h2{font-size:25px}
  .features{grid-template-columns:repeat(2,1fr);gap:12px}
  .feature{padding:17px;min-height:165px}
+ .gallery{grid-template-columns:1fr 1fr}
+ .gallery-card:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}
  .download-panel{display:block;padding:28px}
  .download-panel .btn{margin-top:22px;width:100%}
 }
@@ -299,6 +372,8 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  .hero h1{font-size:49px}
  .features{grid-template-columns:1fr 1fr}
  .feature{padding:14px;min-height:155px}
+ .gallery{grid-template-columns:1fr}
+ .gallery-card:last-child{grid-column:auto;width:100%}
  .social-list{grid-template-columns:1fr}
  .preview{width:95%}
 }
@@ -323,16 +398,22 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
    <div class="logo">N</div>
    <div class="brand-name">NOVA <span>TOOLS</span></div>
   </a>
+
   <nav class="nav-links">
+   <a href="#gallery">گالری</a>
    <a href="#features">امکانات</a>
    <a href="#download">دانلود</a>
-   <a href="#community">روبیکا</a>
+   <a href="#community">پشتیبانی</a>
+   <a href="#reviews">نظرات</a>
   </nav>
+
   <a class="nav-button" href="#download">دانلود برنامه ↓</a>
  </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="container hero">
  <div>
   <div class="tag"><i></i> ابزارهای کاربردی در یک مجموعه</div>
@@ -370,6 +451,51 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  </div>
 </section>
 
+<!-- GALLERY -->
+<section class="container section" id="gallery">
+ <div class="section-title">
+  <small>APP GALLERY</small>
+  <h2>گالری NOVA TOOLS</h2>
+  <p>نگاهی به محیط و بخش‌های مختلف برنامه</p>
+ </div>
+
+ <div class="gallery">
+  <article class="gallery-card">
+   <img
+    src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_app_screen.jpg"
+    alt="نمای برنامه NOVA TOOLS"
+    loading="lazy">
+   <div class="gallery-caption">
+    نمای برنامه
+    <span>APP INTERFACE</span>
+   </div>
+  </article>
+
+  <article class="gallery-card">
+   <img
+    src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_calculator_screen.jpg"
+    alt="ماشین حساب NOVA TOOLS"
+    loading="lazy">
+   <div class="gallery-caption">
+    ماشین حساب
+    <span>CALCULATOR</span>
+   </div>
+  </article>
+
+  <article class="gallery-card">
+   <img
+    src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_home_screen.jpg"
+    alt="صفحه اصلی NOVA TOOLS"
+    loading="lazy">
+   <div class="gallery-caption">
+    صفحه اصلی
+    <span>HOME SCREEN</span>
+   </div>
+  </article>
+ </div>
+</section>
+
+<!-- FEATURES -->
 <section class="container section" id="features">
  <div class="section-title">
   <small>FEATURES</small>
@@ -411,6 +537,7 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  </div>
 </section>
 
+<!-- DOWNLOAD -->
 <section class="container download-section" id="download">
  <div class="download-panel">
   <div>
@@ -425,11 +552,12 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  </div>
 </section>
 
+<!-- COMMUNITY AND SUPPORT -->
 <section class="container section" id="community">
  <div class="section-title">
-  <small>OUR COMMUNITY</small>
-  <h2>ما را دنبال کن</h2>
-  <p>برای دنبال کردن اخبار و مطالب، وارد صفحه‌های روبیکا شو.</p>
+  <small>COMMUNITY & SUPPORT</small>
+  <h2>ارتباط و پشتیبانی</h2>
+  <p>برای دنبال کردن اخبار و ارتباط با ما، از طریق روبیکا اقدام کن.</p>
  </div>
 
  <div class="social-list">
@@ -456,14 +584,30 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
   </a>
  </div>
 </section>
+
+<!-- REVIEWS -->
+<section class="container section" id="reviews">
+ <div class="section-title">
+  <small>USER REVIEWS</small>
+  <h2>نظرات کاربران</h2>
+  <p>تجربه کاربران از NOVA TOOLS</p>
+ </div>
+
+ <div class="reviews-box">
+  <div class="reviews-icon">✦</div>
+  <h3>نظرات کاربران</h3>
+  <p>این بخش به‌زودی در دسترس قرار می‌گیرد.</p>
+  <div class="coming-soon">به‌زودی</div>
+ </div>
+</section>
+
 </main>
 
 <footer>
  <div class="container">
-  <b>NOVA TOOLS</b> — ساخته‌شده با علاقه به تکنولوژی
-  <br><br>
-  © 2026 NOVA TOOLS. All rights reserved.
+  © 2026 <b>NOVA TOOLS</b> — All Rights Reserved.
  </div>
 </footer>
+
 </body>
 </html>
