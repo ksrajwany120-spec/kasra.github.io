@@ -4,549 +4,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b13">
-<title>NOVA TOOLS | ابزارهای هوشمند</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="theme-color" content="#050914">
+<title>NOVA TOOLS | Official Website</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#080b13;
-  --panel:#101725;
-  --panel2:#121e30;
-  --blue:#3985ff;
-  --cyan:#50e5ff;
-  --white:#f4f7ff;
-  --muted:#8795aa;
-  --line:rgba(143,177,225,.13);
+ --bg:#050914;
+ --surface:#0b1425;
+ --surface2:#101e34;
+ --blue:#1677ff;
+ --cyan:#39dfff;
+ --text:#f4f8ff;
+ --muted:#91a2bc;
+ --border:rgba(66,151,255,.19);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'Vazirmatn',sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  overflow-x:hidden;
+ font-family:'Vazirmatn',sans-serif;
+ color:var(--text);
+ background:
+ radial-gradient(ellipse at 50% 0%,#102b55 0%,transparent 42%),
+ var(--bg);
+ overflow-x:hidden;
 }
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,90%);margin:auto}
+.neon{
+ position:fixed;width:350px;height:350px;
+ border-radius:50%;filter:blur(130px);
+ opacity:.17;pointer-events:none;z-index:-1;
+}
+.neon-a{background:#087bff;top:150px;right:-190px}
+.neon-b{background:#00d9ff;top:900px;left:-200px}
+.neon-c{background:#155cff;bottom:-200px;right:35%}
 
-/* BACKGROUND */
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-1;
-  background:
-  linear-gradient(rgba(67,117,185,.045) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(67,117,185,.045) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(to bottom,black,transparent 85%);
-}
-.glow{
-  position:absolute;
-  width:450px;height:450px;
-  background:#1464e8;
-  filter:blur(170px);
-  opacity:.16;
-  border-radius:50%;
-  z-index:-1;
-  pointer-events:none;
-}
-.glow.one{top:100px;right:-180px}
-.glow.two{top:750px;left:-200px}
-
-/* HEADER */
 header{
-  padding:22px 0;
-  border-bottom:1px solid var(--line);
-  background:rgba(8,11,19,.8);
-  backdrop-filter:blur(16px);
-  position:sticky;top:0;z-index:10;
+ position:sticky;top:0;z-index:20;
+ background:rgba(5,9,20,.88);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(18px);
 }
 .nav{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+ min-height:76px;display:flex;
+ align-items:center;justify-content:space-between;gap:20px;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
-  width:42px;height:42px;
-  border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(140deg,#55eaff,#2866ff 70%);
-  color:#06101e;
-  font-size:25px;font-weight:900;
-  box-shadow:0 7px 30px #247bff55;
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:42px;height:42px;border-radius:13px;
+ display:grid;place-items:center;
+ font-size:25px;font-weight:900;color:white;
+ background:linear-gradient(145deg,#35dfff,#1264ff);
+ box-shadow:0 0 22px #1688ff77;
 }
-.brand-name{font-weight:900;font-size:19px;letter-spacing:1px}
+.brand-name{font-size:18px;font-weight:900;direction:ltr}
 .brand-name span{color:var(--cyan)}
-.nav-links{display:flex;gap:28px;color:#aab8ca;font-size:13px}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:12px;color:#aabbd3;transition:.2s}
 .nav-links a:hover{color:var(--cyan)}
-.nav-download{
-  padding:10px 18px;
-  border:1px solid #347aff70;
-  background:#1b3d72;
-  border-radius:10px;
-  font-size:12px;font-weight:700;
+.nav-button{
+ padding:10px 17px;border-radius:10px;
+ background:#102a50;border:1px solid #2788ff66;
+ color:#d9f4ff;font-size:12px;font-weight:700;
+ box-shadow:0 0 15px #087bff20;
 }
 
 /* HERO */
 .hero{
-  min-height:650px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:45px;
-  padding:80px 0 90px;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:55px;
+ padding:90px 0 80px;
+ min-height:610px;
 }
-.eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  border:1px solid #3c83ff44;
-  background:#15305a55;
-  padding:8px 14px;border-radius:30px;
-  color:#8dc5ff;font-size:12px;
-  margin-bottom:25px;
+.tag{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid #278bff55;
+ background:#0b2344;
+ color:#8ddcff;border-radius:30px;
+ padding:8px 14px;font-size:11px;
+ margin-bottom:24px;
 }
-.dot{
-  width:7px;height:7px;border-radius:50%;
-  background:#55eaff;box-shadow:0 0 12px #55eaff;
+.tag i{
+ width:7px;height:7px;border-radius:50%;
+ background:#3de7ff;box-shadow:0 0 12px #3de7ff;
 }
 .hero h1{
-  font-size:clamp(48px,7vw,86px);
-  line-height:1.13;
-  font-weight:900;
-  letter-spacing:-3px;
-  direction:ltr;text-align:right;
+ direction:ltr;text-align:right;
+ font-size:clamp(48px,7vw,78px);
+ font-weight:900;line-height:1.15;
+ letter-spacing:-3px;
 }
 .hero h1 span{
-  display:block;
-  background:linear-gradient(90deg,#4c91ff,#5ceaff);
-  color:transparent;background-clip:text;
+ display:block;color:var(--cyan);
+ text-shadow:0 0 28px #168bff55;
 }
-.hero-description{
-  color:var(--muted);
-  font-size:15px;line-height:2.2;
-  max-width:490px;margin:25px 0 30px;
+.hero p{
+ color:var(--muted);font-size:14px;
+ line-height:2.2;margin:23px 0 27px;
+ max-width:440px;
 }
-.hero-actions{display:flex;flex-wrap:wrap;gap:13px}
-.primary-btn,.secondary-btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:10px;padding:14px 22px;border-radius:12px;
-  font-size:13px;font-weight:800;transition:.25s;
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:9px;
+ padding:13px 20px;border-radius:11px;
+ font-size:12px;font-weight:800;
+ transition:.25s;
 }
-.primary-btn{
-  color:#06101e;
-  background:linear-gradient(110deg,#5ceaff,#4385ff);
-  box-shadow:0 10px 35px #2879ff35;
+.btn-primary{
+ color:#03101e;
+ background:linear-gradient(110deg,#48eaff,#2580ff);
+ box-shadow:0 0 23px #168aff55;
 }
-.primary-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px #2879ff55}
-.secondary-btn{
-  border:1px solid var(--line);
-  background:#111927;color:#d9e7fa;
+.btn-primary:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 35px #168aff99;
 }
-.secondary-btn:hover{border-color:#4385ff}
+.btn-secondary{
+ border:1px solid #3676bd66;
+ background:#0c1729;color:#d7eaff;
+}
+.btn-secondary:hover{border-color:var(--cyan)}
 
-/* PRODUCT ART */
-.visual{
-  position:relative;
-  min-height:440px;
-  display:grid;place-items:center;
+/* APP PREVIEW */
+.preview-area{
+ display:grid;place-items:center;
+ position:relative;min-height:400px;
 }
-.visual-orbit{
-  position:absolute;
-  width:390px;height:390px;
-  border:1px solid #3a8bff28;
-  border-radius:50%;
-  transform:rotate(-25deg) scaleY(.65);
+.preview-glow{
+ position:absolute;width:270px;height:270px;
+ background:#087bff;filter:blur(100px);opacity:.28;
 }
-.visual-orbit:before,.visual-orbit:after{
-  content:"";position:absolute;inset:30px;
-  border:1px solid #4de4ff20;border-radius:50%;
+.preview{
+ position:relative;width:min(350px,100%);
+ padding:21px;border-radius:22px;
+ background:linear-gradient(145deg,#152b49,#091321);
+ border:1px solid #398fff66;
+ box-shadow:0 0 35px #087bff22,0 30px 70px #0008;
 }
-.visual-orbit:after{inset:65px}
-.app-window{
-  position:relative;
-  width:min(340px,90%);
-  min-height:355px;
-  border:1px solid #5a91d44d;
-  border-radius:25px;
-  background:linear-gradient(145deg,#17263b,#0d1421 65%);
-  box-shadow:0 35px 100px #0009,0 0 55px #2879ff22;
-  padding:20px;
-  transform:rotate(-5deg);
-  overflow:hidden;
+.preview-head{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #ffffff13;
+ padding-bottom:15px;
 }
-.app-window:before{
-  content:"";position:absolute;
-  width:220px;height:220px;
-  top:-130px;left:-100px;
-  border-radius:50%;
-  background:#3c8dff;
-  filter:blur(90px);opacity:.4;
+.preview-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:12px;direction:ltr}
+.preview-logo{
+ width:27px;height:27px;border-radius:8px;
+ display:grid;place-items:center;
+ background:linear-gradient(140deg,#45eaff,#2472ff);
+ color:#fff;font-weight:900;
 }
-.window-top{
-  position:relative;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid var(--line);
-  padding-bottom:16px;
+.status{font-size:9px;color:#63eaff}
+.preview-title{
+ direction:ltr;text-align:left;
+ font-size:24px;font-weight:900;margin-top:24px;
 }
-.window-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:12px}
-.mini-n{
-  width:25px;height:25px;border-radius:8px;
-  display:grid;place-items:center;
-  background:linear-gradient(140deg,#55eaff,#3477ff);
-  color:#06101e;font-weight:900;
+.preview-title span{color:var(--cyan)}
+.preview-caption{font-size:10px;color:#90a7c4;margin-top:5px}
+.preview-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:11px;margin-top:25px;
 }
-.window-dots{display:flex;gap:5px}
-.window-dots i{width:6px;height:6px;border-radius:50%;background:#647b9b}
-.window-label{font-size:10px;color:#91a7c3;margin:20px 0 12px}
-.window-title{font-size:24px;font-weight:900;direction:ltr;text-align:left}
-.window-title span{color:var(--cyan)}
-.window-sub{font-size:10px;color:#8296b2;margin-top:5px}
-.mock-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:10px;margin-top:25px;
+.preview-item{
+ padding:15px 12px;min-height:88px;
+ border:1px solid #4d94d52b;
+ border-radius:12px;
+ background:linear-gradient(140deg,#172b45,#101b2c);
 }
-.mock-card{
-  min-height:72px;padding:12px;
-  border:1px solid #547ba52b;
-  background:#1c2b40a6;border-radius:13px;
+.preview-item b{
+ display:block;color:#62dcff;
+ font-size:20px;margin-bottom:5px;
 }
-.mock-symbol{font-size:18px;color:#66dfff}
-.mock-card strong{display:block;font-size:10px;margin-top:5px}
-.mock-card small{font-size:8px;color:#7f93ae}
-.mock-bottom{
-  margin-top:13px;padding:13px;
-  border-radius:12px;
-  background:linear-gradient(100deg,#17447b,#16335c);
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:10px;
+.preview-item span{font-size:11px;font-weight:700}
+.preview-footer{
+ margin-top:14px;border-radius:10px;
+ padding:12px;text-align:center;
+ background:linear-gradient(90deg,#103e77,#0c2850);
+ border:1px solid #398fff44;
+ font-size:10px;letter-spacing:1px;
+ direction:ltr;color:#a8eaff;
 }
-.mock-bottom b{color:#65e8ff;font-size:15px}
-.floating-tag{
-  position:absolute;
-  background:#16263b;
-  border:1px solid #4c9aff55;
-  box-shadow:0 12px 35px #0008;
-  padding:12px 16px;border-radius:13px;
-  font-size:11px;color:#cde4ff;
-}
-.tag-one{top:45px;right:-5px}
-.tag-two{bottom:45px;left:-5px}
-.tag-one b,.tag-two b{color:var(--cyan)}
 
-/* SECTION */
-.section{padding:85px 0}
-.section-head{
-  display:flex;align-items:end;justify-content:space-between;
-  gap:20px;margin-bottom:35px;
+/* SECTION TITLES */
+section{scroll-margin-top:90px}
+.section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:34px}
+.section-title small{
+ color:var(--cyan);font-size:11px;
+ font-weight:800;letter-spacing:2px;
 }
-.kicker{
-  color:var(--cyan);font-size:11px;
-  letter-spacing:2px;font-weight:800;margin-bottom:12px;
+.section-title h2{font-size:30px;font-weight:900;margin-top:9px}
+.section-title p{
+ color:var(--muted);font-size:12px;
+ margin-top:9px;line-height:2;
 }
-.section h2{font-size:clamp(27px,4vw,40px);font-weight:900}
-.section-head p{font-size:12px;color:var(--muted);max-width:330px;line-height:2}
 
 /* FEATURES */
-.feature-layout{
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:15px;
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;
 }
-.feature-main{
-  position:relative;min-height:290px;
-  padding:30px;border-radius:22px;
-  background:linear-gradient(130deg,#142c4c,#101927 70%);
-  border:1px solid #4c91ff35;
-  overflow:hidden;
+.feature{
+ min-height:175px;padding:23px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#101e32,#0a1220);
+ border:1px solid var(--border);
+ transition:.25s;
 }
-.feature-main:after{
-  content:"01";
-  position:absolute;left:15px;bottom:-45px;
-  font-size:190px;font-weight:900;
-  color:#72b9ff09;direction:ltr;
+.feature:hover{
+ transform:translateY(-5px);
+ border-color:#38baff99;
+ box-shadow:0 0 25px #087bff1f;
 }
 .feature-icon{
-  width:53px;height:53px;
-  display:grid;place-items:center;
-  border-radius:16px;background:#2c73ca33;
-  color:#69dcff;font-size:25px;margin-bottom:24px;
+ width:43px;height:43px;
+ border-radius:12px;display:grid;place-items:center;
+ background:#0c3158;border:1px solid #2e9cff55;
+ color:#62eaff;font-size:21px;
+ box-shadow:0 0 16px #087bff22;
+ margin-bottom:17px;
 }
-.feature-main h3{font-size:23px;margin-bottom:12px}
-.feature-main p{font-size:13px;color:#a0b0c5;line-height:2;max-width:400px}
-.feature-side{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.feature-card{
-  padding:20px 17px;border-radius:18px;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,#131e2d,#0e1520);
-  min-height:135px;transition:.25s;
-}
-.feature-card:hover{
-  transform:translateY(-4px);
-  border-color:#4385ff77;
-  background:#15243a;
-}
-.feature-card .feature-icon{
-  width:39px;height:39px;border-radius:12px;
-  font-size:19px;margin-bottom:13px;
-}
-.feature-card h3{font-size:14px;margin-bottom:5px}
-.feature-card p{font-size:10px;color:var(--muted);line-height:1.8}
+.feature h3{font-size:14px;margin-bottom:7px}
+.feature p{font-size:11px;color:var(--muted);line-height:1.9}
 
 /* DOWNLOAD */
-.download-section{padding:45px 0 90px}
-.download-box{
-  position:relative;overflow:hidden;
-  border-radius:27px;
-  border:1px solid #4c9aff4a;
-  padding:45px;
-  background:
-  radial-gradient(circle at 10% 10%,#286bba55,transparent 35%),
-  linear-gradient(115deg,#142b49,#0e1726 65%);
-  display:flex;align-items:center;justify-content:space-between;gap:30px;
+.download-section{padding:50px 0 75px}
+.download-panel{
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:25px;
+ padding:38px 40px;
+ border-radius:20px;
+ border:1px solid #258fff66;
+ background:
+ radial-gradient(circle at 90% 50%,#1262ba55,transparent 35%),
+ linear-gradient(110deg,#0d1b30,#10294a);
+ box-shadow:0 0 35px #087bff17;
 }
-.download-box:after{
-  content:"NOVA";
-  position:absolute;left:-15px;bottom:-65px;
-  font-size:140px;font-weight:900;
-  color:#8acbff08;direction:ltr;
+.download-panel:before{
+ content:"N";position:absolute;left:25px;top:-60px;
+ font-size:190px;font-weight:900;
+ color:#80caff0a;direction:ltr;
 }
-.download-content{position:relative;z-index:1}
-.download-content h2{font-size:30px;margin-bottom:12px}
-.download-content p{color:#a7b8ce;font-size:13px;line-height:2}
-.download-action{position:relative;z-index:1;flex-shrink:0}
-.download-action .primary-btn{min-width:190px}
+.download-panel h2{font-size:25px;margin-bottom:10px}
+.download-panel p{font-size:12px;color:#a3b8d1;line-height:2}
+.download-panel .btn{position:relative;z-index:1;white-space:nowrap}
 
-/* COMMUNITY */
-.community{
-  border-top:1px solid var(--line);
-  padding:55px 0;
+/* RUBIKA */
+.social-list{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:16px;max-width:760px;margin:auto;
 }
-.community-top{text-align:center;margin-bottom:28px}
-.community-top h2{font-size:25px}
-.community-top p{color:var(--muted);font-size:12px;margin-top:8px}
-.social-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:15px;
-  max-width:720px;margin:auto;
+.social{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:12px;padding:19px;
+ border:1px solid var(--border);
+ border-radius:15px;background:#0d1728;
+ transition:.25s;
 }
-.social-card{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:20px;
-  border-radius:17px;border:1px solid var(--line);
-  background:#101927;transition:.2s;
+.social:hover{
+ border-color:#37caff;
+ box-shadow:0 0 20px #087bff22;
+ transform:translateY(-3px);
 }
-.social-card:hover{border-color:#4c9aff77;transform:translateY(-3px)}
-.social-info{display:flex;align-items:center;gap:13px}
+.social-left{display:flex;align-items:center;gap:12px}
 .social-icon{
-  width:42px;height:42px;display:grid;place-items:center;
-  border-radius:13px;background:#2878db2b;color:#65dfff;
-  font-size:18px;font-weight:900;
+ width:42px;height:42px;border-radius:12px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#124d91,#0b274b);
+ border:1px solid #328dff66;
+ color:#70eaff;font-weight:900;font-size:17px;
 }
-.social-info strong{display:block;font-size:13px}
-.social-info small{color:var(--muted);font-size:10px}
+.social strong{display:block;font-size:12px;direction:ltr;text-align:right}
+.social small{font-size:10px;color:var(--muted)}
 .social-arrow{color:var(--cyan);font-size:20px}
 
-/* FOOTER */
 footer{
-  padding:22px 0;border-top:1px solid var(--line);
-  color:#6f8097;font-size:11px;text-align:center;
+ border-top:1px solid var(--border);
+ padding:24px 0;text-align:center;
+ color:#7488a4;font-size:11px;
 }
-footer b{color:#a9cfff}
+footer b{color:#61dfff;direction:ltr;display:inline-block}
 
 @media(max-width:760px){
-  .nav-links{display:none}
-  .hero{grid-template-columns:1fr;gap:10px;padding:65px 0 45px}
-  .hero h1{font-size:57px}
-  .visual{min-height:390px}
-  .visual-orbit{width:320px;height:320px}
-  .section{padding:60px 0}
-  .section-head{display:block}
-  .section-head p{margin-top:12px}
-  .feature-layout{grid-template-columns:1fr}
-  .feature-main{min-height:240px}
-  .download-box{padding:30px;display:block}
-  .download-action{margin-top:25px}
-  .download-action .primary-btn{width:100%}
+ .nav{min-height:68px}
+ .nav-links{display:none}
+ .hero{
+  grid-template-columns:1fr;
+  padding:65px 0 45px;gap:25px;
+ }
+ .hero h1{font-size:58px}
+ .preview-area{min-height:390px}
+ .section{padding:50px 0}
+ .section-title h2{font-size:25px}
+ .features{grid-template-columns:repeat(2,1fr);gap:12px}
+ .feature{padding:17px;min-height:165px}
+ .download-panel{display:block;padding:28px}
+ .download-panel .btn{margin-top:22px;width:100%}
 }
-@media(max-width:420px){
-  .hero h1{font-size:48px}
-  .feature-side{grid-template-columns:1fr 1fr}
-  .feature-card{padding:15px 12px}
-  .social-grid{grid-template-columns:1fr}
-  .floating-tag{font-size:9px}
+@media(max-width:430px){
+ .hero h1{font-size:49px}
+ .features{grid-template-columns:1fr 1fr}
+ .feature{padding:14px;min-height:155px}
+ .social-list{grid-template-columns:1fr}
+ .preview{width:95%}
 }
 </style>
 </head>
 
 <body>
-<div class="glow one"></div>
-<div class="glow two"></div>
+<div class="neon neon-a"></div>
+<div class="neon neon-b"></div>
+<div class="neon neon-c"></div>
 
 <header>
-  <div class="container nav">
-    <a class="brand" href="#">
-      <div class="brand-icon">N</div>
-      <div class="brand-name">NOVA <span>TOOLS</span></div>
-    </a>
-    <nav class="nav-links">
-      <a href="#features">امکانات</a>
-      <a href="#download">دانلود</a>
-      <a href="#community">ارتباط با ما</a>
-    </nav>
-    <a class="nav-download" href="#download">دریافت برنامه ↙</a>
-  </div>
+ <div class="container nav">
+  <a class="brand" href="#">
+   <div class="logo">N</div>
+   <div class="brand-name">NOVA <span>TOOLS</span></div>
+  </a>
+  <nav class="nav-links">
+   <a href="#features">امکانات</a>
+   <a href="#download">دانلود</a>
+   <a href="#community">روبیکا</a>
+  </nav>
+  <a class="nav-button" href="#download">دانلود برنامه ↓</a>
+ </div>
 </header>
 
 <main>
 <section class="container hero">
-  <div class="hero-content">
-    <div class="eyebrow"><span class="dot"></span> نسل جدید ابزارهای کاربردی</div>
-    <h1>NOVA <span>TOOLS.</span></h1>
-    <p class="hero-description">
-      مجموعه‌ای از ابزارهای کاربردی در یک محیط مدرن و ساده.
-      سریع، منظم و طراحی‌شده برای استفاده روزمره.
-    </p>
-    <div class="hero-actions">
-      <a class="primary-btn" href="#download">دانلود NOVA TOOLS <span>↙</span></a>
-      <a class="secondary-btn" href="#features">مشاهده امکانات</a>
-    </div>
+ <div>
+  <div class="tag"><i></i> ابزارهای کاربردی در یک مجموعه</div>
+  <h1>NOVA <span>TOOLS.</span></h1>
+  <p>
+   یک مجموعه ابزار دیجیتال با طراحی مدرن و محیطی ساده؛
+   برای انجام سریع‌تر کارهای روزمره، همه‌چیز در یک برنامه.
+  </p>
+  <div class="actions">
+   <a class="btn btn-primary" href="#download">دریافت برنامه ↓</a>
+   <a class="btn btn-secondary" href="#features">مشاهده امکانات</a>
   </div>
+ </div>
 
-  <div class="visual">
-    <div class="visual-orbit"></div>
-    <div class="app-window">
-      <div class="window-top">
-        <div class="window-brand"><span class="mini-n">N</span> NOVA TOOLS</div>
-        <div class="window-dots"><i></i><i></i><i></i></div>
-      </div>
-      <div class="window-label">YOUR DIGITAL TOOLBOX</div>
-      <div class="window-title">MAKE IT <span>SMART.</span></div>
-      <div class="window-sub">Everything you need, in one place.</div>
-      <div class="mock-grid">
-        <div class="mock-card"><span class="mock-symbol">＋</span><strong>ماشین حساب</strong><small>محاسبات سریع</small></div>
-        <div class="mock-card"><span class="mock-symbol">◷</span><strong>کرنومتر</strong><small>مدیریت زمان</small></div>
-        <div class="mock-card"><span class="mock-symbol">▦</span><strong>کد QR</strong><small>ابزار کاربردی</small></div>
-        <div class="mock-card"><span class="mock-symbol">✎</span><strong>یادداشت</strong><small>ثبت ایده‌ها</small></div>
-      </div>
-      <div class="mock-bottom"><span>DESIGNED FOR EVERYDAY</span><b>✦</b></div>
+ <div class="preview-area">
+  <div class="preview-glow"></div>
+  <div class="preview">
+   <div class="preview-head">
+    <div class="preview-brand">
+     <div class="preview-logo">N</div>
+     NOVA TOOLS
     </div>
-    <div class="floating-tag tag-one">✦ <b>MODERN</b> INTERFACE</div>
-    <div class="floating-tag tag-two"><b>NOVA</b> / VERSION 01</div>
+    <div class="status">● SYSTEM READY</div>
+   </div>
+   <div class="preview-title">SMART <span>TOOLS.</span></div>
+   <div class="preview-caption">YOUR EVERYDAY DIGITAL COMPANION</div>
+   <div class="preview-grid">
+    <div class="preview-item"><b>＋</b><span>ماشین حساب</span></div>
+    <div class="preview-item"><b>◷</b><span>کرنومتر</span></div>
+    <div class="preview-item"><b>▦</b><span>کد QR</span></div>
+    <div class="preview-item"><b>✎</b><span>یادداشت</span></div>
+   </div>
+   <div class="preview-footer">DESIGNED TO BE USEFUL</div>
   </div>
+ </div>
 </section>
 
 <section class="container section" id="features">
-  <div class="section-head">
-    <div>
-      <div class="kicker">WHAT'S INSIDE</div>
-      <h2>ابزارها، یک‌جا.</h2>
-    </div>
-    <p>امکانات NOVA TOOLS برای ساده‌تر کردن کارهای روزمره در یک محیط یکپارچه جمع شده‌اند.</p>
-  </div>
+ <div class="section-title">
+  <small>FEATURES</small>
+  <h2>امکانات NOVA TOOLS</h2>
+  <p>ابزارهای موردنیاز، در یک محیط ساده و منظم</p>
+ </div>
 
-  <div class="feature-layout">
-    <article class="feature-main">
-      <div class="feature-icon">⌗</div>
-      <h3>ابزارهای کاربردی روزانه</h3>
-      <p>از محاسبات و مدیریت زمان تا ثبت یادداشت‌ها؛ ابزارهای موردنیاز خود را در یک مجموعه در دسترس داشته باش.</p>
-    </article>
-
-    <div class="feature-side">
-      <article class="feature-card">
-        <div class="feature-icon">＋</div>
-        <h3>ماشین حساب</h3>
-        <p>برای محاسبات روزمره</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">◷</div>
-        <h3>کرنومتر</h3>
-        <p>اندازه‌گیری زمان</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">▦</div>
-        <h3>کد QR</h3>
-        <p>ابزار کدهای QR</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">✎</div>
-        <h3>یادداشت</h3>
-        <p>ثبت نوشته‌ها و ایده‌ها</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">⌘</div>
-        <h3>تولید رمز</h3>
-        <p>ساخت رمز عبور</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">◈</div>
-        <h3>طراحی مدرن</h3>
-        <p>رابط کاربری ساده و زیبا</p>
-      </article>
-    </div>
-  </div>
+ <div class="features">
+  <article class="feature">
+   <div class="feature-icon">＋</div>
+   <h3>ماشین حساب</h3>
+   <p>انجام محاسبات روزمره به‌سادگی</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">◷</div>
+   <h3>کرنومتر</h3>
+   <p>اندازه‌گیری و مدیریت زمان</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">▦</div>
+   <h3>کد QR</h3>
+   <p>ابزار کاربردی برای کدهای QR</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">✎</div>
+   <h3>یادداشت</h3>
+   <p>ثبت نوشته‌ها و ایده‌های روزانه</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">⌘</div>
+   <h3>تولید رمز</h3>
+   <p>ساخت رمز عبور برای حساب‌ها</p>
+  </article>
+  <article class="feature">
+   <div class="feature-icon">◈</div>
+   <h3>رابط مدرن</h3>
+   <p>ظاهر ساده، منظم و آبی نئونی</p>
+  </article>
+ </div>
 </section>
 
 <section class="container download-section" id="download">
-  <div class="download-box">
-    <div class="download-content">
-      <div class="kicker">GET NOVA TOOLS</div>
-      <h2>آماده‌ای تجربه‌اش کنی؟</h2>
-      <p>نسخه فعلی NOVA TOOLS را دریافت کن و ابزارهای آن را در گوشی خودت داشته باش.</p>
-    </div>
-    <div class="download-action">
-      <a class="primary-btn" href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04" target="_blank" rel="noopener">
-        دریافت NOVA TOOLS <span>↓</span>
-      </a>
-    </div>
+ <div class="download-panel">
+  <div>
+   <h2>وقت تجربه NOVA TOOLS است.</h2>
+   <p>نسخه فعلی برنامه را دریافت کن و ابزارهای کاربردی آن را همراه داشته باش.</p>
   </div>
+  <a class="btn btn-primary"
+   href="https://1drv.ms/u/c/59120836d0f4519a/IQDkGe2F2z_ZS6N0GhE_gR5UAfkQdvFhjs4b-lqLwyljg04"
+   target="_blank" rel="noopener">
+   دانلود NOVA TOOLS ↓
+  </a>
+ </div>
 </section>
 
-<section class="community" id="community">
-  <div class="container">
-    <div class="community-top">
-      <div class="kicker">JOIN OUR COMMUNITY</div>
-      <h2>با ما در ارتباط باش</h2>
-      <p>صفحه‌های روبیکای ما را دنبال کن.</p>
-    </div>
+<section class="container section" id="community">
+ <div class="section-title">
+  <small>OUR COMMUNITY</small>
+  <h2>ما را دنبال کن</h2>
+  <p>برای دنبال کردن اخبار و مطالب، وارد صفحه‌های روبیکا شو.</p>
+ </div>
 
-    <div class="social-grid">
-      <a class="social-card" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">
-        <div class="social-info">
-          <div class="social-icon">R</div>
-          <div>
-            <strong>@kasracraftty</strong>
-            <small>کانال روبیکا</small>
-          </div>
-        </div>
-        <span class="social-arrow">↗</span>
-      </a>
-
-      <a class="social-card" href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener">
-        <div class="social-info">
-          <div class="social-icon">R</div>
-          <div>
-            <strong>@kasracraft_ir</strong>
-            <small>صفحه روبیکا</small>
-          </div>
-        </div>
-        <span class="social-arrow">↗</span>
-      </a>
+ <div class="social-list">
+  <a class="social" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">
+   <div class="social-left">
+    <div class="social-icon">R</div>
+    <div>
+     <strong>@kasracraftty</strong>
+     <small>کانال روبیکا</small>
     </div>
-  </div>
+   </div>
+   <span class="social-arrow">↗</span>
+  </a>
+
+  <a class="social" href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener">
+   <div class="social-left">
+    <div class="social-icon">R</div>
+    <div>
+     <strong>@kasracraft_ir</strong>
+     <small>صفحه روبیکا</small>
+    </div>
+   </div>
+   <span class="social-arrow">↗</span>
+  </a>
+ </div>
 </section>
 </main>
 
 <footer>
-  <div class="container">
-    <b>NOVA TOOLS</b> — ساخته‌شده با علاقه به تکنولوژی
-    <br><br>
-    © 2026 NOVA TOOLS. All rights reserved.
-  </div>
+ <div class="container">
+  <b>NOVA TOOLS</b> — ساخته‌شده با علاقه به تکنولوژی
+  <br><br>
+  © 2026 NOVA TOOLS. All rights reserved.
+ </div>
 </footer>
-
 </body>
 </html>
