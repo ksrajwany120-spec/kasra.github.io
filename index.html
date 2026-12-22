@@ -30,6 +30,60 @@ body{
 }
 a{color:inherit;text-decoration:none}
 .container{width:min(1080px,90%);margin:auto}
+
+/* NOVA LOADING SCREEN */
+#nova-loader{
+ position:fixed;
+ inset:0;
+ z-index:999999;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:#050914;
+ transition:opacity .6s ease,visibility .6s ease;
+}
+#nova-loader.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+.nova-loader-logo{
+ width:130px;
+ height:130px;
+ animation:nova-float 2.4s ease-in-out infinite alternate;
+ filter:drop-shadow(0 0 18px #087cff88);
+}
+@keyframes nova-float{
+ from{transform:translateY(-8px)}
+ to{transform:translateY(8px)}
+}
+.nova-loading-text{
+ margin-top:22px;
+ color:#9ccfff;
+ font-size:14px;
+}
+.nova-progress{
+ width:190px;
+ height:5px;
+ margin-top:15px;
+ background:#14243d;
+ border-radius:20px;
+ overflow:hidden;
+}
+#nova-progress-bar{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#087cff,#65d8ff);
+ border-radius:20px;
+}
+#nova-percent{
+ margin-top:9px;
+ color:#65baff;
+ font-size:12px;
+ font-variant-numeric:tabular-nums;
+}
+
 .neon{
  position:fixed;width:250px;height:250px;
  border-radius:50%;filter:blur(75px);
@@ -411,6 +465,43 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
 </head>
 
 <body>
+
+<!-- NOVA LOADING SCREEN -->
+<div id="nova-loader">
+
+ <svg class="nova-loader-logo"
+      viewBox="0 0 360 360"
+      xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+   <linearGradient id="novaBlue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#d8f5ff"/>
+    <stop offset="45%" stop-color="#168cff"/>
+    <stop offset="100%" stop-color="#063b9c"/>
+   </linearGradient>
+  </defs>
+
+  <path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z"
+   fill="#031a3b"
+   transform="translate(12 14)"/>
+
+  <path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z"
+   fill="url(#novaBlue)"
+   stroke="#8bdcff"
+   stroke-width="3"/>
+
+ </svg>
+
+ <div class="nova-loading-text">در حال بارگذاری...</div>
+
+ <div class="nova-progress">
+  <div id="nova-progress-bar"></div>
+ </div>
+
+ <div id="nova-percent">0%</div>
+
+</div>
+
 <div class="neon neon-a"></div>
 <div class="neon neon-b"></div>
 <div class="neon neon-c"></div>
@@ -597,5 +688,35 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  <span style="font-size:25px;">⬇</span>
  دانلود نسخه جدید
 </a>
+
+<script>
+(() => {
+ const loader = document.getElementById("nova-loader");
+ const bar = document.getElementById("nova-progress-bar");
+ const percent = document.getElementById("nova-percent");
+
+ const duration = 10000;
+ const start = Date.now();
+
+ function updateLoading() {
+  const elapsed = Date.now() - start;
+  const progress = Math.min(elapsed / duration * 100, 100);
+
+  bar.style.width = progress + "%";
+  percent.textContent = Math.floor(progress) + "%";
+
+  if (progress >= 100) {
+   loader.classList.add("hide");
+   setTimeout(() => loader.remove(), 650);
+   return;
+  }
+
+  requestAnimationFrame(updateLoading);
+ }
+
+ requestAnimationFrame(updateLoading);
+})();
+</script>
+
 </body>
 </html>
