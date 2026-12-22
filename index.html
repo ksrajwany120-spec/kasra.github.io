@@ -250,7 +250,9 @@ section{scroll-margin-top:90px}
 
 /* NOVA MARKET */
 .market-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:18px;
 }
 .market-card{
  overflow:hidden;border:1px solid var(--border);
@@ -272,16 +274,34 @@ section{scroll-margin-top:90px}
 .market-info h3{font-size:14px;margin-bottom:8px}
 .market-info p{
  color:var(--muted);font-size:11px;margin-bottom:14px;
+ line-height:1.9;
 }
 .market-price{
  color:var(--cyan);font-size:17px;
  font-weight:900;margin-bottom:14px;
+}
+.market-details{
+ display:flex;justify-content:space-between;
+ gap:8px;flex-wrap:wrap;margin-bottom:15px;
+}
+.market-detail{
+ font-size:10px;color:#b8d5ef;
+ background:#102744;border:1px solid #2788ff44;
+ border-radius:8px;padding:7px 10px;
 }
 .market-buy{
  display:block;text-align:center;padding:11px;
  border-radius:10px;
  background:linear-gradient(110deg,#48eaff,#2580ff);
  color:#03101e;font-size:12px;font-weight:900;
+ transition:.2s;
+}
+.market-buy:hover{filter:brightness(1.12)}
+.market-note{
+ margin-top:17px;padding:15px;
+ border:1px solid #2788ff44;
+ background:#0b1c34;border-radius:12px;
+ color:#a9c5e3;font-size:11px;line-height:2;
 }
 
 /* DOWNLOAD */
@@ -493,20 +513,39 @@ footer b{color:#61dfff;direction:ltr;display:inline-block}
  <div class="section-title">
   <small>NOVA MARKET</small>
   <h2>فروشگاه NOVA</h2>
-  <p>محصولات دیجیتالی اختصاصی NOVA MARKET</p>
+  <p>محصولات دیجیتالی و آیتم‌های اختصاصی NOVA MARKET</p>
  </div>
+
  <div class="market-grid">
   <article class="market-card">
-   <img src="naruto-wallpaper.png" alt="والپیپر انیمه ناروتو" loading="lazy">
+   <img src="octopus-blue.png" alt="بال اختاپوس آبی" loading="lazy">
    <div class="market-info">
-    <h3>والپیپر انیمه ناروتو</h3>
-    <p>والپیپر خاص و باکیفیت برای گوشی</p>
-    <div class="market-price">۵٬۰۰۰ تومان</div>
-    <a class="market-buy" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">
-     سفارش محصول ←
+    <h3>بال اختاپوس آبی</h3>
+    <p>آیتم اختصاصی ماینکرفت</p>
+
+    <div class="market-details">
+     <span class="market-detail">فروشنده: kasra</span>
+     <span class="market-detail">موجودی: ۱ عدد</span>
+    </div>
+
+    <div class="market-price">۳۰٬۰۰۰ تومان</div>
+
+    <a class="market-buy"
+       href="https://rubika.ir/kasracrsft_ir"
+       target="_blank"
+       rel="noopener">
+       سفارش محصول ←
     </a>
    </div>
   </article>
+ </div>
+
+ <div class="market-note">
+  <strong>راهنمای سفارش:</strong>
+  پیش از پرداخت، موجودی و جزئیات محصول را از فروشنده تأیید کن.
+  پس از هماهنگی و پرداخت، رسید و مبلغ پرداختی را برای فروشنده ارسال کن.
+  تحویل محصول پس از تأیید پرداخت و هماهنگی انجام می‌شود.
+  اگر محصول تحویل نشد یا سفارش با مشکل روبه‌رو شد، موضوع باید پیگیری شود.
  </div>
 </section>
 
