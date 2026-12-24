@@ -1,1 +1,1338 @@
-<!DOCTYPE html> <html lang="fa" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <meta name="theme-color" content="#050914"> <meta name="description" content="وب‌سایت رسمی NOVA TOOLS؛ ابزارهای دیجیتال و فروشگاه NOVA MARKET."> <title>NOVA TOOLS | Official Website</title> <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"> <style> :root{ --bg:#050914;--surface:#0b1425;--surface2:#101e34; --blue:#1677ff;--cyan:#39dfff;--text:#f4f8ff; --muted:#91a2bc;--border:rgba(66,151,255,.19); } *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth} body{ font-family:'Vazirmatn',sans-serif;color:var(--text); background:radial-gradient(ellipse at 50% 0%,#102b55 0%,transparent 42%),var(--bg); overflow-x:hidden } a{color:inherit;text-decoration:none} .container{width:min(1080px,90%);margin:auto} #nova-loader{ position:fixed;inset:0;z-index:999999;display:flex; flex-direction:column;align-items:center;justify-content:center; background:#050914;transition:opacity .6s,visibility .6s } #nova-loader.hide{opacity:0;visibility:hidden;pointer-events:none} .nova-loader-logo{ width:130px;height:130px; animation:nova-float 2.4s ease-in-out infinite alternate; filter:drop-shadow(0 0 18px #087cff88) } @keyframes nova-float{from{transform:translateY(-8px)}to{transform:translateY(8px)}} .nova-loading-text{margin-top:22px;color:#9ccfff;font-size:14px} .nova-progress{width:190px;height:5px;margin-top:15px;background:#14243d;border-radius:20px;overflow:hidden} #nova-progress-bar{width:0%;height:100%;background:linear-gradient(90deg,#087cff,#65d8ff);border-radius:20px} #nova-percent{margin-top:9px;color:#65baff;font-size:12px} .neon{position:fixed;width:250px;height:250px;border-radius:50%;filter:blur(75px);opacity:.10;pointer-events:none;z-index:-1} .neon-a{background:#087bff;top:150px;right:-150px} .neon-b{background:#00d9ff;top:900px;left:-150px} .neon-c{background:#155cff;bottom:-150px;right:35%} header{ position:sticky;top:0;z-index:20;background:rgba(5,9,20,.94); border-bottom:1px solid var(--border);backdrop-filter:blur(12px) } .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px} .brand{display:flex;align-items:center;gap:11px} .logo{ width:42px;height:42px;border-radius:13px;display:grid;place-items:center; font-size:25px;font-weight:900;color:white; background:linear-gradient(145deg,#35dfff,#1264ff); border:1px solid #65eaff;box-shadow:0 0 12px #1688ff88; animation:rotateN 5s linear infinite } @keyframes rotateN{from{transform:rotate(0)}to{transform:rotate(360deg)}} .brand-name{font-size:18px;font-weight:900;direction:ltr} .brand-name span{color:var(--cyan)} .nav-links{display:flex;align-items:center;gap:23px} .nav-links a{font-size:11px;color:#aabbd3;transition:.2s} .nav-links a:hover{color:var(--cyan)} .nav-button{ padding:10px 17px;border-radius:10px;background:#102a50; border:1px solid #2788ff66;color:#d9f4ff;font-size:12px;font-weight:700 } .hero{ display:grid;grid-template-columns:1fr 1fr;align-items:center; gap:55px;padding:90px 0 80px;min-height:610px } .tag{ display:inline-flex;align-items:center;gap:9px;border:1px solid #278bff55; background:#0b2344;color:#8ddcff;border-radius:30px;padding:8px 14px; font-size:11px;margin-bottom:24px } .tag i{width:7px;height:7px;border-radius:50%;background:#3de7ff;box-shadow:0 0 12px #3de7ff} .hero h1{direction:ltr;text-align:right;font-size:clamp(48px,7vw,78px);font-weight:900;line-height:1.15;letter-spacing:-3px} .hero h1 span{display:block;color:var(--cyan);text-shadow:0 0 20px #168bff55} .hero p{color:var(--muted);font-size:14px;line-height:2.2;margin:23px 0 27px;max-width:440px} .actions{display:flex;gap:12px;flex-wrap:wrap} .btn{ display:inline-flex;align-items:center;justify-content:center;gap:9px; padding:13px 20px;border-radius:11px;font-size:12px;font-weight:800;transition:.2s } .btn-primary{color:#03101e;background:linear-gradient(110deg,#48eaff,#2580ff);box-shadow:0 0 18px #168aff44} .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 25px #168aff77} .btn-secondary{border:1px solid #3676bd66;background:#0c1729;color:#d7eaff} .btn-secondary:hover{border-color:var(--cyan)} .preview-area{display:grid;place-items:center;position:relative;min-height:400px} .preview-glow{position:absolute;width:220px;height:220px;background:#087bff;filter:blur(75px);opacity:.20} .preview{ position:relative;width:min(350px,100%);padding:21px;border-radius:22px; background:linear-gradient(145deg,#152b49,#091321); border:1px solid #398fff66;box-shadow:0 0 25px #087bff22,0 25px 50px #0007 } .preview-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13;padding-bottom:15px} .preview-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:12px;direction:ltr} .preview-logo{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,#45eaff,#2472ff);color:#fff;font-weight:900} .status{font-size:9px;color:#63eaff} .preview-title{direction:ltr;text-align:left;font-size:24px;font-weight:900;margin-top:24px} .preview-title span{color:var(--cyan)} .preview-caption{font-size:10px;color:#90a7c4;margin-top:5px} .preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:25px} .preview-item{padding:15px 12px;min-height:88px;border:1px solid #4d94d52b;border-radius:12px;background:linear-gradient(140deg,#172b45,#101b2c)} .preview-item b{display:block;color:#62dcff;font-size:20px;margin-bottom:5px} .preview-item span{font-size:11px;font-weight:700} .preview-footer{margin-top:14px;border-radius:10px;padding:12px;text-align:center;background:linear-gradient(90deg,#103e77,#0c2850);border:1px solid #398fff44;font-size:10px;letter-spacing:1px;direction:ltr;color:#a8eaff} section{scroll-margin-top:90px} .section{padding:65px 0} .section-title{text-align:center;margin-bottom:34px} .section-title small{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px} .section-title h2{font-size:30px;font-weight:900;margin-top:9px} .section-title p{color:var(--muted);font-size:12px;margin-top:9px;line-height:2} .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px} .gallery-card{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:linear-gradient(145deg,#101e32,#0a1220);transition:.25s} .gallery-card:hover{transform:translateY(-5px);border-color:#39dfff99;box-shadow:0 0 22px #087bff22} .gallery-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#0b1425} .gallery-caption{padding:15px;text-align:center;font-size:12px;font-weight:700;color:#dcecff} .gallery-caption span{display:block;color:var(--cyan);font-size:10px;margin-top:5px;direction:ltr} .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px} .feature{ min-height:175px;padding:23px;border-radius:17px; background:linear-gradient(145deg,#101e32,#0a1220); border:1px solid var(--border);transition:.2s } .feature:hover{transform:translateY(-3px);border-color:#38baff99;box-shadow:0 0 18px #087bff1f} .feature-icon{ width:43px;height:43px;border-radius:12px;display:grid;place-items:center; background:#0c3158;border:1px solid #2e9cff55;color:#62eaff;font-size:21px;margin-bottom:17px } .feature h3{font-size:14px;margin-bottom:7px} .feature p{font-size:11px;color:var(--muted);line-height:1.9} .market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px} .market-card{overflow:hidden;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#101e32,#0a1220);transition:.25s} .market-card:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 0 22px #087bff33} .market-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#0b1425} .market-info{padding:17px} .market-info h3{font-size:14px;margin-bottom:8px} .market-info p{color:var(--muted);font-size:11px;margin-bottom:14px;line-height:1.9} .market-price{color:var(--cyan);font-size:17px;font-weight:900;margin-bottom:14px} .market-details{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:15px} .market-detail{font-size:10px;color:#b8d5ef;background:#102744;border:1px solid #2788ff44;border-radius:8px;padding:7px 10px} .market-buy{display:block;text-align:center;padding:11px;border-radius:10px;background:linear-gradient(110deg,#48eaff,#2580ff);color:#03101e;font-size:12px;font-weight:900;transition:.2s} .market-buy:hover{filter:brightness(1.12)} .market-note{margin-top:17px;padding:15px;border:1px solid #2788ff44;background:#0b1c34;border-radius:12px;color:#a9c5e3;font-size:11px;line-height:2} .download-section{padding:50px 0 75px} .download-panel{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:38px 40px;border-radius:20px;border:1px solid #258fff66;background:linear-gradient(110deg,#0d1b30,#10294a);box-shadow:0 0 25px #087bff17} .download-panel h2{font-size:25px;margin-bottom:10px} .download-panel p{font-size:12px;color:#a3b8d1;line-height:2} .download-panel .btn{white-space:nowrap} .social-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:auto} .social{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px;border:1px solid var(--border);border-radius:15px;background:#0d1728;transition:.2s} .social:hover{border-color:#37caff;box-shadow:0 0 18px #087bff22;transform:translateY(-2px)} .social-left{display:flex;align-items:center;gap:12px} .social-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#124d91,#0b274b);border:1px solid #328dff66;color:#70eaff;font-weight:900;font-size:17px} .social strong{display:block;font-size:12px;direction:ltr;text-align:right} .social small{font-size:10px;color:var(--muted)} .social-arrow{color:var(--cyan);font-size:20px} .reviews-box{max-width:700px;margin:auto;padding:35px 20px;text-align:center;border:1px solid #258fff55;border-radius:20px;background:linear-gradient(145deg,#101e32,#091321);box-shadow:0 0 25px #087bff12} .reviews-icon{width:58px;height:58px;margin:0 auto 17px;display:grid;place-items:center;border-radius:17px;background:#0c3158;border:1px solid #2e9cff55;color:var(--cyan);font-size:27px} .reviews-box h3{font-size:19px;margin-bottom:10px} .reviews-box p{font-size:12px;color:var(--muted);line-height:2} .coming-soon{display:inline-block;margin-top:18px;padding:9px 22px;border-radius:30px;background:#102a50;border:1px solid #2788ff66;color:var(--cyan);font-size:13px;font-weight:800} footer{border-top:1px solid var(--border);padding:24px 0;text-align:center;color:#7488a4;font-size:11px} footer b{color:#61dfff;direction:ltr;display:inline-block} @media(max-width:760px){ .nav{min-height:68px}.nav-links{display:none} .hero{grid-template-columns:1fr;padding:65px 0 45px;gap:25px} .hero h1{font-size:58px}.preview-area{min-height:390px} .section{padding:50px 0}.section-title h2{font-size:25px} .features{grid-template-columns:repeat(2,1fr);gap:12px} .feature{padding:17px;min-height:165px} .gallery{grid-template-columns:1fr 1fr} .gallery-card:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center} .download-panel{display:block;padding:28px} .download-panel .btn{margin-top:22px;width:100%} .market-grid{grid-template-columns:repeat(2,1fr)} } @media(max-width:430px){ .hero h1{font-size:49px}.features{grid-template-columns:1fr 1fr} .feature{padding:14px;min-height:155px} .gallery{grid-template-columns:1fr} .gallery-card:last-child{grid-column:auto;width:100%} .social-list{grid-template-columns:1fr} .preview{width:95%}.market-grid{grid-template-columns:1fr} } @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important} } </style> </head> <body> <div id="nova-loader"> <svg class="nova-loader-logo" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"> <defs> <linearGradient id="novaBlue" x1="0" y1="0" x2="1" y2="1"> <stop offset="0%" stop-color="#d8f5ff"/> <stop offset="45%" stop-color="#168cff"/> <stop offset="100%" stop-color="#063b9c"/> </linearGradient> </defs> <path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z" fill="#031a3b" transform="translate(12 14)"/> <path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z" fill="url(#novaBlue)" stroke="#8bdcff" stroke-width="3"/> </svg> <div class="nova-loading-text">در حال بارگذاری...</div> <div class="nova-progress"><div id="nova-progress-bar"></div></div> <div id="nova-percent">0%</div> </div> <div class="neon neon-a"></div> <div class="neon neon-b"></div> <div class="neon neon-c"></div> <header> <div class="container nav"> <a class="brand" href="#"> <div class="logo">N</div> <div class="brand-name">NOVA <span>TOOLS</span></div> </a> <nav class="nav-links"> <a href="#gallery">گالری</a> <a href="#features">امکانات</a> <a href="#market">فروشگاه</a> <a href="#download">دانلود</a> <a href="#community">پشتیبانی</a> <a href="#reviews">نظرات</a> </nav> <a class="nav-button" href="#download">دانلود برنامه ↓</a> </div> </header> <main> <section class="container hero"> <div> <div class="tag"><i></i> ابزارهای کاربردی در یک مجموعه</div> <h1>NOVA <span>TOOLS.</span></h1> <p>یک مجموعه ابزار دیجیتال با طراحی مدرن و محیطی ساده؛ برای انجام سریع‌تر کارهای روزمره، همه‌چیز در یک برنامه.</p> <div class="actions"> <a class="btn btn-primary" href="#download">دریافت برنامه ↓</a> <a class="btn btn-secondary" href="#features">مشاهده امکانات</a> </div> </div> <div class="preview-area"> <div class="preview-glow"></div> <div class="preview"> <div class="preview-head"> <div class="preview-brand"><div class="preview-logo">N</div>NOVA TOOLS</div> <div class="status">● SYSTEM READY</div> </div> <div class="preview-title">SMART <span>TOOLS.</span></div> <div class="preview-caption">YOUR EVERYDAY DIGITAL COMPANION</div> <div class="preview-grid"> <div class="preview-item"><b>＋</b><span>ماشین حساب</span></div> <div class="preview-item"><b>◷</b><span>کرنومتر</span></div> <div class="preview-item"><b>▦</b><span>کد QR</span></div> <div class="preview-item"><b>✎</b><span>یادداشت</span></div> </div> <div class="preview-footer">DESIGNED TO BE USEFUL</div> </div> </div> </section> <section class="container section" id="gallery"> <div class="section-title"> <small>APP GALLERY</small> <h2>گالری NOVA TOOLS</h2> <p>نگاهی به محیط و بخش‌های مختلف برنامه</p> </div> <div class="gallery"> <article class="gallery-card"> <img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_app_screen.jpg" alt="نمای برنامه NOVA TOOLS" loading="lazy"> <div class="gallery-caption">نمای برنامه<span>APP INTERFACE</span></div> </article> <article class="gallery-card"> <img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_calculator_screen.jpg" alt="ماشین حساب NOVA TOOLS" loading="lazy"> <div class="gallery-caption">ماشین حساب<span>CALCULATOR</span></div> </article> <article class="gallery-card"> <img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_home_screen.jpg" alt="صفحه اصلی NOVA TOOLS" loading="lazy"> <div class="gallery-caption">صفحه اصلی<span>HOME SCREEN</span></div> </article> </div> </section> <section class="container section" id="features"> <div class="section-title"> <small>FEATURES</small> <h2>امکانات NOVA TOOLS</h2> <p>ابزارهای موردنیاز، در یک محیط ساده و منظم</p> </div> <div class="features"> <article class="feature"><div class="feature-icon">＋</div><h3>ماشین حساب</h3><p>انجام محاسبات روزمره به‌سادگی</p></article> <article class="feature"><div class="feature-icon">◷</div><h3>کرنومتر</h3><p>اندازه‌گیری و مدیریت زمان</p></article> <article class="feature"><div class="feature-icon">▦</div><h3>کد QR</h3><p>ساخت و اسکن کدهای QR</p></article> <article class="feature"><div class="feature-icon">✎</div><h3>یادداشت</h3><p>ثبت نوشته‌ها و ایده‌های روزانه</p></article> <article class="feature"><div class="feature-icon">⌘</div><h3>تولید رمز</h3><p>ساخت رمز عبور برای حساب‌ها</p></article> <article class="feature"><div class="feature-icon">⇄</div><h3>مبدل واحد</h3><p>تبدیل واحدهای مختلف</p></article> <article class="feature"><div class="feature-icon">☑</div><h3>مدیریت کارها</h3><p>ثبت و پیگیری کارهای روزانه</p></article> <article class="feature"><div class="feature-icon">◈</div><h3>اطلاعات دستگاه</h3><p>مشاهده اطلاعات و مشخصات دستگاه</p></article> <article class="feature"><div class="feature-icon">☀</div><h3>NOVA WEATHER</h3><p>نمایش اطلاعات آب‌وهوا</p></article> <article class="feature"><div class="feature-icon">⚙</div><h3>تنظیمات</h3><p>مدیریت تنظیمات برنامه</p></article> <article class="feature"><div class="feature-icon">⌕</div><h3>جستجو</h3><p>ابزار جستجو برای دسترسی سریع‌تر به اطلاعات</p></article> <article class="feature"><div class="feature-icon">◎</div><h3>نام کاربری</h3><p>امکان استفاده از نام کاربری در برنامه</p></article> <article class="feature"><div class="feature-icon">✦</div><h3>NOVA HUB</h3><p>دسترسی به بخش‌های مختلف NOVA</p></article> <article class="feature"><div class="feature-icon">◉</div><h3>رابط مدرن</h3><p>ظاهر ساده، منظم و آبی نئونی</p></article> </div> </section> <section class="container section" id="market"> <div class="section-title"> <small>NOVA MARKET</small> <h2>فروشگاه NOVA</h2> <p>محصولات دیجیتالی و آیتم‌های اختصاصی NOVA MARKET</p> </div> <div class="market-grid"> <article class="market-card"> <img src="octopus-blue.png" alt="بال اختاپوس آبی" loading="lazy"> <div class="market-info"> <h3>بال اختاپوس آبی</h3> <p>آیتم اختصاصی ماینکرفت</p> <div class="market-details"> <span class="market-detail">فروشنده: kasra</span> <span class="market-detail">موجودی: ۱ عدد</span> </div> <div class="market-price">۳۰٬۰۰۰ تومان</div> <a class="market-buy" href="https://rubika.ir/kasracrsft_ir" target="_blank" rel="noopener">سفارش محصول ←</a> </div> </article> </div> <div class="market-note"> <strong>راهنمای سفارش:</strong> پیش از پرداخت، موجودی و جزئیات محصول را از فروشنده تأیید کن. پس از هماهنگی و پرداخت، رسید و مبلغ پرداختی را برای فروشنده ارسال کن. تحویل محصول پس از تأیید پرداخت و هماهنگی انجام می‌شود. اگر محصول تحویل نشد یا سفارش با مشکل روبه‌رو شد، موضوع باید پیگیری شود. </div> </section> <section class="container download-section" id="download"> <div class="download-panel"> <div> <h2>وقت تجربه NOVA TOOLS است.</h2> <p>برای دریافت آخرین نسخه منتشرشده برنامه، از لینک زیر استفاده کن.</p> </div> <a class="btn btn-primary" href="https://github.com/ksrajwany120-spec/kasra.github.io/releases/latest" target="_blank" rel="noopener"> دانلود آخرین نسخه NOVA TOOLS ↓ </a> </div> </section> <section class="container section" id="community"> <div class="section-title"> <small>COMMUNITY & SUPPORT</small> <h2>ارتباط و پشتیبانی</h2> <p>برای دنبال کردن اخبار و ارتباط با ما، از طریق روبیکا اقدام کن.</p> </div> <div class="social-list"> <a class="social" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener"> <div class="social-left"><div class="social-icon">R</div><div><strong>@kasracraftty</strong><small>کانال روبیکا</small></div></div> <span class="social-arrow">↗</span> </a> <a class="social" href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener"> <div class="social-left"><div class="social-icon">R</div><div><strong>@kasracraft_ir</strong><small>صفحه روبیکا</small></div></div> <span class="social-arrow">↗</span> </a> </div> </section> <section class="container section" id="reviews"> <div class="section-title"> <small>USER REVIEWS</small> <h2>نظرات کاربران</h2> <p>تجربه کاربران از NOVA TOOLS</p> </div> <div class="reviews-box"> <div class="reviews-icon">✦</div> <h3>نظرات کاربران</h3> <p>این بخش به‌زودی در دسترس قرار می‌گیرد.</p> <div class="coming-soon">به‌زودی</div> </div> </section> </main> <footer> <div class="container">© 2026 <b>NOVA TOOLS</b> — All Rights Reserved.</div> </footer> <script> (() => { const loader=document.getElementById("nova-loader"); const bar=document.getElementById("nova-progress-bar"); const percent=document.getElementById("nova-percent"); const duration=1800; const start=Date.now(); function updateLoading(){ const elapsed=Date.now()-start; const progress=Math.min(elapsed/duration*100,100); bar.style.width=progress+"%"; percent.textContent=Math.floor(progress)+"%"; if(progress>=100){ loader.classList.add("hide"); setTimeout(()=>loader.remove(),650); return; } requestAnimationFrame(updateLoading); } requestAnimationFrame(updateLoading); })(); </script> </body> </html> 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="وب‌سایت رسمی NOVA TOOLS؛ ابزارهای دیجیتال و فروشگاه NOVA MARKET.">
+<title>NOVA TOOLS | Official Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#050914;
+--surface:#0b1425;
+--surface2:#101e34;
+--blue:#1677ff;
+--cyan:#39dfff;
+--text:#f4f8ff;
+--muted:#91a2bc;
+--border:rgba(66,151,255,.19);
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Vazirmatn',sans-serif;
+color:var(--text);
+background:radial-gradient(ellipse at 50% 0%,#102b55 0%,transparent 42%),var(--bg);
+overflow-x:hidden;
+}
+
+a{
+color:inherit;
+text-decoration:none;
+}
+
+.container{
+width:min(1080px,90%);
+margin:auto;
+}
+
+#nova-loader{
+position:fixed;
+inset:0;
+z-index:999999;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:#050914;
+transition:opacity .6s,visibility .6s;
+}
+
+#nova-loader.hide{
+opacity:0;
+visibility:hidden;
+pointer-events:none;
+}
+
+.nova-loader-logo{
+width:130px;
+height:130px;
+animation:nova-float 2.4s ease-in-out infinite alternate;
+filter:drop-shadow(0 0 18px #087cff88);
+}
+
+@keyframes nova-float{
+from{transform:translateY(-8px)}
+to{transform:translateY(8px)}
+}
+
+.nova-loading-text{
+margin-top:22px;
+color:#9ccfff;
+font-size:14px;
+}
+
+.nova-progress{
+width:190px;
+height:5px;
+margin-top:15px;
+background:#14243d;
+border-radius:20px;
+overflow:hidden;
+}
+
+#nova-progress-bar{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#087cff,#65d8ff);
+border-radius:20px;
+}
+
+#nova-percent{
+margin-top:9px;
+color:#65baff;
+font-size:12px;
+}
+
+.neon{
+position:fixed;
+width:250px;
+height:250px;
+border-radius:50%;
+filter:blur(75px);
+opacity:.10;
+pointer-events:none;
+z-index:-1;
+}
+
+.neon-a{
+background:#087bff;
+top:150px;
+right:-150px;
+}
+
+.neon-b{
+background:#00d9ff;
+top:900px;
+left:-150px;
+}
+
+.neon-c{
+background:#155cff;
+bottom:-150px;
+right:35%;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:rgba(5,9,20,.94);
+border-bottom:1px solid var(--border);
+backdrop-filter:blur(12px);
+}
+
+.nav{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+}
+
+.logo{
+width:42px;
+height:42px;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-size:25px;
+font-weight:900;
+color:white;
+background:linear-gradient(145deg,#35dfff,#1264ff);
+border:1px solid #65eaff;
+box-shadow:0 0 12px #1688ff88;
+animation:rotateN 5s linear infinite;
+}
+
+@keyframes rotateN{
+from{transform:rotate(0)}
+to{transform:rotate(360deg)}
+}
+
+.brand-name{
+font-size:18px;
+font-weight:900;
+direction:ltr;
+}
+
+.brand-name span{
+color:var(--cyan);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:23px;
+}
+
+.nav-links a{
+font-size:11px;
+color:#aabbd3;
+transition:.2s;
+}
+
+.nav-links a:hover{
+color:var(--cyan);
+}
+
+.nav-button{
+padding:10px 17px;
+border-radius:10px;
+background:#102a50;
+border:1px solid #2788ff66;
+color:#d9f4ff;
+font-size:12px;
+font-weight:700;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:55px;
+padding:90px 0 80px;
+min-height:610px;
+}
+
+.tag{
+display:inline-flex;
+align-items:center;
+gap:9px;
+border:1px solid #278bff55;
+background:#0b2344;
+color:#8ddcff;
+border-radius:30px;
+padding:8px 14px;
+font-size:11px;
+margin-bottom:24px;
+}
+
+.tag i{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#3de7ff;
+box-shadow:0 0 12px #3de7ff;
+}
+
+.hero h1{
+direction:ltr;
+text-align:right;
+font-size:clamp(48px,7vw,78px);
+font-weight:900;
+line-height:1.15;
+letter-spacing:-3px;
+}
+
+.hero h1 span{
+display:block;
+color:var(--cyan);
+text-shadow:0 0 20px #168bff55;
+}
+
+.hero p{
+color:var(--muted);
+font-size:14px;
+line-height:2.2;
+margin:23px 0 27px;
+max-width:440px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:13px 20px;
+border-radius:11px;
+font-size:12px;
+font-weight:800;
+transition:.2s;
+}
+
+.btn-primary{
+color:#03101e;
+background:linear-gradient(110deg,#48eaff,#2580ff);
+box-shadow:0 0 18px #168aff44;
+}
+
+.btn-primary:hover{
+transform:translateY(-2px);
+box-shadow:0 0 25px #168aff77;
+}
+
+.btn-secondary{
+border:1px solid #3676bd66;
+background:#0c1729;
+color:#d7eaff;
+}
+
+.btn-secondary:hover{
+border-color:var(--cyan);
+}
+
+.preview-area{
+display:grid;
+place-items:center;
+position:relative;
+min-height:400px;
+}
+
+.preview-glow{
+position:absolute;
+width:220px;
+height:220px;
+background:#087bff;
+filter:blur(75px);
+opacity:.20;
+}
+
+.preview{
+position:relative;
+width:min(350px,100%);
+padding:21px;
+border-radius:22px;
+background:linear-gradient(145deg,#152b49,#091321);
+border:1px solid #398fff66;
+box-shadow:0 0 25px #087bff22,0 25px 50px #0007;
+}
+
+.preview-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff13;
+padding-bottom:15px;
+}
+
+.preview-brand{
+display:flex;
+align-items:center;
+gap:9px;
+font-weight:900;
+font-size:12px;
+direction:ltr;
+}
+
+.preview-logo{
+width:27px;
+height:27px;
+border-radius:8px;
+display:grid;
+place-items:center;
+background:linear-gradient(140deg,#45eaff,#2472ff);
+color:#fff;
+font-weight:900;
+}
+
+.status{
+font-size:9px;
+color:#63eaff;
+}
+
+.preview-title{
+direction:ltr;
+text-align:left;
+font-size:24px;
+font-weight:900;
+margin-top:24px;
+}
+
+.preview-title span{
+color:var(--cyan);
+}
+
+.preview-caption{
+font-size:10px;
+color:#90a7c4;
+margin-top:5px;
+}
+
+.preview-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
+margin-top:25px;
+}
+
+.preview-item{
+padding:15px 12px;
+min-height:88px;
+border:1px solid #4d94d52b;
+border-radius:12px;
+background:linear-gradient(140deg,#172b45,#101b2c);
+}
+
+.preview-item b{
+display:block;
+color:#62dcff;
+font-size:20px;
+margin-bottom:5px;
+}
+
+.preview-item span{
+font-size:11px;
+font-weight:700;
+}
+
+.preview-footer{
+margin-top:14px;
+border-radius:10px;
+padding:12px;
+text-align:center;
+background:linear-gradient(90deg,#103e77,#0c2850);
+border:1px solid #398fff44;
+font-size:10px;
+letter-spacing:1px;
+direction:ltr;
+color:#a8eaff;
+}
+
+section{
+scroll-margin-top:90px;
+}
+
+.section{
+padding:65px 0;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:34px;
+}
+
+.section-title small{
+color:var(--cyan);
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.section-title h2{
+font-size:30px;
+font-weight:900;
+margin-top:9px;
+}
+
+.section-title p{
+color:var(--muted);
+font-size:12px;
+margin-top:9px;
+line-height:2;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.gallery-card{
+overflow:hidden;
+border:1px solid var(--border);
+border-radius:17px;
+background:linear-gradient(145deg,#101e32,#0a1220);
+transition:.25s;
+}
+
+.gallery-card:hover{
+transform:translateY(-5px);
+border-color:#39dfff99;
+box-shadow:0 0 22px #087bff22;
+}
+
+.gallery-card img{
+display:block;
+width:100%;
+aspect-ratio:4/5;
+object-fit:cover;
+background:#0b1425;
+}
+
+.gallery-caption{
+padding:15px;
+text-align:center;
+font-size:12px;
+font-weight:700;
+color:#dcecff;
+}
+
+.gallery-caption span{
+display:block;
+color:var(--cyan);
+font-size:10px;
+margin-top:5px;
+direction:ltr;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.feature{
+min-height:175px;
+padding:23px;
+border-radius:17px;
+background:linear-gradient(145deg,#101e32,#0a1220);
+border:1px solid var(--border);
+transition:.2s;
+}
+
+.feature:hover{
+transform:translateY(-3px);
+border-color:#38baff99;
+box-shadow:0 0 18px #087bff1f;
+}
+
+.feature-icon{
+width:43px;
+height:43px;
+border-radius:12px;
+display:grid;
+place-items:center;
+background:#0c3158;
+border:1px solid #2e9cff55;
+color:#62eaff;
+font-size:21px;
+margin-bottom:17px;
+}
+
+.feature h3{
+font-size:14px;
+margin-bottom:7px;
+}
+
+.feature p{
+font-size:11px;
+color:var(--muted);
+line-height:1.9;
+}
+
+.market-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:18px;
+}
+
+.market-card{
+overflow:hidden;
+border:1px solid var(--border);
+border-radius:18px;
+background:linear-gradient(145deg,#101e32,#0a1220);
+transition:.25s;
+}
+
+.market-card:hover{
+transform:translateY(-5px);
+border-color:var(--cyan);
+box-shadow:0 0 22px #087bff33;
+}
+
+.market-card img{
+width:100%;
+aspect-ratio:4/5;
+object-fit:cover;
+display:block;
+background:#0b1425;
+}
+
+.market-info{
+padding:17px;
+}
+
+.market-info h3{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.market-info p{
+color:var(--muted);
+font-size:11px;
+margin-bottom:14px;
+line-height:1.9;
+}
+
+.market-price{
+color:var(--cyan);
+font-size:17px;
+font-weight:900;
+margin-bottom:14px;
+}
+
+.market-details{
+display:flex;
+justify-content:space-between;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:15px;
+}
+
+.market-detail{
+font-size:10px;
+color:#b8d5ef;
+background:#102744;
+border:1px solid #2788ff44;
+border-radius:8px;
+padding:7px 10px;
+}
+
+.market-buy{
+display:block;
+text-align:center;
+padding:11px;
+border-radius:10px;
+background:linear-gradient(110deg,#48eaff,#2580ff);
+color:#03101e;
+font-size:12px;
+font-weight:900;
+transition:.2s;
+}
+
+.market-buy:hover{
+filter:brightness(1.12);
+}
+
+.market-note{
+margin-top:17px;
+padding:15px;
+border:1px solid #2788ff44;
+background:#0b1c34;
+border-radius:12px;
+color:#a9c5e3;
+font-size:11px;
+line-height:2;
+}
+
+.download-section{
+padding:50px 0 75px;
+}
+
+.download-panel{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
+padding:38px 40px;
+border-radius:20px;
+border:1px solid #258fff66;
+background:linear-gradient(110deg,#0d1b30,#10294a);
+box-shadow:0 0 25px #087bff17;
+}
+
+.download-panel h2{
+font-size:25px;
+margin-bottom:10px;
+}
+
+.download-panel p{
+font-size:12px;
+color:#a3b8d1;
+line-height:2;
+}
+
+.download-panel .btn{
+white-space:nowrap;
+}
+
+.social-list{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+max-width:760px;
+margin:auto;
+}
+
+.social{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:19px;
+border:1px solid var(--border);
+border-radius:15px;
+background:#0d1728;
+transition:.2s;
+}
+
+.social:hover{
+border-color:#37caff;
+box-shadow:0 0 18px #087bff22;
+transform:translateY(-2px);
+}
+
+.social-left{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.social-icon{
+width:42px;
+height:42px;
+border-radius:12px;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#124d91,#0b274b);
+border:1px solid #328dff66;
+color:#70eaff;
+font-weight:900;
+font-size:17px;
+}
+
+.social strong{
+display:block;
+font-size:12px;
+direction:ltr;
+text-align:right;
+}
+
+.social small{
+font-size:10px;
+color:var(--muted);
+}
+
+.social-arrow{
+color:var(--cyan);
+font-size:20px;
+}
+
+.reviews-box{
+max-width:700px;
+margin:auto;
+padding:35px 20px;
+text-align:center;
+border:1px solid #258fff55;
+border-radius:20px;
+background:linear-gradient(145deg,#101e32,#091321);
+box-shadow:0 0 25px #087bff12;
+}
+
+.reviews-icon{
+width:58px;
+height:58px;
+margin:0 auto 17px;
+display:grid;
+place-items:center;
+border-radius:17px;
+background:#0c3158;
+border:1px solid #2e9cff55;
+color:var(--cyan);
+font-size:27px;
+}
+
+.reviews-box h3{
+font-size:19px;
+margin-bottom:10px;
+}
+
+.reviews-box p{
+font-size:12px;
+color:var(--muted);
+line-height:2;
+}
+
+.coming-soon{
+display:inline-block;
+margin-top:18px;
+padding:9px 22px;
+border-radius:30px;
+background:#102a50;
+border:1px solid #2788ff66;
+color:var(--cyan);
+font-size:13px;
+font-weight:800;
+}
+
+footer{
+border-top:1px solid var(--border);
+padding:24px 0;
+text-align:center;
+color:#7488a4;
+font-size:11px;
+}
+
+footer b{
+color:#61dfff;
+direction:ltr;
+display:inline-block;
+}
+
+@media(max-width:760px){
+.nav{
+min-height:68px;
+}
+
+.nav-links{
+display:none;
+}
+
+.hero{
+grid-template-columns:1fr;
+padding:65px 0 45px;
+gap:25px;
+}
+
+.hero h1{
+font-size:58px;
+}
+
+.preview-area{
+min-height:390px;
+}
+
+.section{
+padding:50px 0;
+}
+
+.section-title h2{
+font-size:25px;
+}
+
+.features{
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.feature{
+padding:17px;
+min-height:165px;
+}
+
+.gallery{
+grid-template-columns:1fr 1fr;
+}
+
+.gallery-card:last-child{
+grid-column:1/-1;
+width:calc(50% - 8px);
+justify-self:center;
+}
+
+.download-panel{
+display:block;
+padding:28px;
+}
+
+.download-panel .btn{
+margin-top:22px;
+width:100%;
+}
+
+.market-grid{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:430px){
+.hero h1{
+font-size:49px;
+}
+
+.features{
+grid-template-columns:1fr 1fr;
+}
+
+.feature{
+padding:14px;
+min-height:155px;
+}
+
+.gallery{
+grid-template-columns:1fr;
+}
+
+.gallery-card:last-child{
+grid-column:auto;
+width:100%;
+}
+
+.social-list{
+grid-template-columns:1fr;
+}
+
+.preview{
+width:95%;
+}
+
+.market-grid{
+grid-template-columns:1fr;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+scroll-behavior:auto!important;
+transition:none!important;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="nova-loader">
+
+<svg class="nova-loader-logo" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="novaBlue" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d8f5ff"/>
+<stop offset="45%" stop-color="#168cff"/>
+<stop offset="100%" stop-color="#063b9c"/>
+</linearGradient>
+</defs>
+
+<path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z"
+fill="#031a3b"
+transform="translate(12 14)"/>
+
+<path d="M95 260 C95 240 96 128 105 91 C109 72 128 72 143 91 L225 205 C220 157 218 112 223 85 C226 67 255 70 258 91 C266 142 267 212 263 263 C261 286 237 287 223 268 L133 148 C136 193 137 232 133 265 C130 287 98 285 95 260Z"
+fill="url(#novaBlue)"
+stroke="#8bdcff"
+stroke-width="3"/>
+</svg>
+
+<div class="nova-loading-text">در حال بارگذاری...</div>
+
+<div class="nova-progress">
+<div id="nova-progress-bar"></div>
+</div>
+
+<div id="nova-percent">0%</div>
+</div>
+
+<div class="neon neon-a"></div>
+<div class="neon neon-b"></div>
+<div class="neon neon-c"></div>
+
+<header>
+<div class="container nav">
+
+<a class="brand" href="#">
+<div class="logo">N</div>
+<div class="brand-name">NOVA <span>TOOLS</span></div>
+</a>
+
+<nav class="nav-links">
+<a href="#gallery">گالری</a>
+<a href="#features">امکانات</a>
+<a href="#market">فروشگاه</a>
+<a href="#download">دانلود</a>
+<a href="#community">پشتیبانی</a>
+<a href="#reviews">نظرات</a>
+</nav>
+
+<a class="nav-button" href="#download">دانلود برنامه ↓</a>
+
+</div>
+</header>
+
+<main>
+
+<section class="container hero">
+
+<div>
+
+<div class="tag">
+<i></i>
+ابزارهای کاربردی در یک مجموعه
+</div>
+
+<h1>NOVA <span>TOOLS.</span></h1>
+
+<p>
+یک مجموعه ابزار دیجیتال با طراحی مدرن و محیطی ساده؛
+برای انجام سریع‌تر کارهای روزمره، همه‌چیز در یک برنامه.
+</p>
+
+<div class="actions">
+<a class="btn btn-primary" href="#download">دریافت برنامه ↓</a>
+<a class="btn btn-secondary" href="#features">مشاهده امکانات</a>
+</div>
+
+</div>
+
+<div class="preview-area">
+
+<div class="preview-glow"></div>
+
+<div class="preview">
+
+<div class="preview-head">
+<div class="preview-brand">
+<div class="preview-logo">N</div>
+NOVA TOOLS
+</div>
+
+<div class="status">● SYSTEM READY</div>
+</div>
+
+<div class="preview-title">SMART <span>TOOLS.</span></div>
+<div class="preview-caption">YOUR EVERYDAY DIGITAL COMPANION</div>
+
+<div class="preview-grid">
+
+<div class="preview-item">
+<b>＋</b>
+<span>ماشین حساب</span>
+</div>
+
+<div class="preview-item">
+<b>◷</b>
+<span>کرنومتر</span>
+</div>
+
+<div class="preview-item">
+<b>▦</b>
+<span>کد QR</span>
+</div>
+
+<div class="preview-item">
+<b>✎</b>
+<span>یادداشت</span>
+</div>
+
+</div>
+
+<div class="preview-footer">DESIGNED TO BE USEFUL</div>
+
+</div>
+</div>
+</section>
+
+<section class="container section" id="gallery">
+
+<div class="section-title">
+<small>APP GALLERY</small>
+<h2>گالری NOVA TOOLS</h2>
+<p>نگاهی به محیط و بخش‌های مختلف برنامه</p>
+</div>
+
+<div class="gallery">
+
+<article class="gallery-card">
+<img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_app_screen.jpg" alt="نمای برنامه NOVA TOOLS" loading="lazy">
+<div class="gallery-caption">
+نمای برنامه
+<span>APP INTERFACE</span>
+</div>
+</article>
+
+<article class="gallery-card">
+<img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_calculator_screen.jpg" alt="ماشین حساب NOVA TOOLS" loading="lazy">
+<div class="gallery-caption">
+ماشین حساب
+<span>CALCULATOR</span>
+</div>
+</article>
+
+<article class="gallery-card">
+<img src="https://raw.githubusercontent.com/ksrajwany120-spec/kasra.github.io/main/nova_tools_home_screen.jpg" alt="صفحه اصلی NOVA TOOLS" loading="lazy">
+<div class="gallery-caption">
+صفحه اصلی
+<span>HOME SCREEN</span>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="container section" id="features">
+
+<div class="section-title">
+<small>FEATURES</small>
+<h2>امکانات NOVA TOOLS</h2>
+<p>ابزارهای موردنیاز، در یک محیط ساده و منظم</p>
+</div>
+
+<div class="features">
+
+<article class="feature">
+<div class="feature-icon">＋</div>
+<h3>ماشین حساب</h3>
+<p>انجام محاسبات روزمره به‌سادگی</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◷</div>
+<h3>کرنومتر</h3>
+<p>اندازه‌گیری و مدیریت زمان</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">▦</div>
+<h3>کد QR</h3>
+<p>ساخت و اسکن کدهای QR</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">✎</div>
+<h3>یادداشت</h3>
+<p>ثبت نوشته‌ها و ایده‌های روزانه</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">⌘</div>
+<h3>تولید رمز</h3>
+<p>ساخت رمز عبور برای حساب‌ها</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">⇄</div>
+<h3>مبدل واحد</h3>
+<p>تبدیل واحدهای مختلف</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">☑</div>
+<h3>مدیریت کارها</h3>
+<p>ثبت و پیگیری کارهای روزانه</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◈</div>
+<h3>اطلاعات دستگاه</h3>
+<p>مشاهده اطلاعات و مشخصات دستگاه</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">☀</div>
+<h3>NOVA WEATHER</h3>
+<p>نمایش اطلاعات آب‌وهوا</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">⚙</div>
+<h3>تنظیمات</h3>
+<p>مدیریت تنظیمات برنامه</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">⌕</div>
+<h3>جستجو</h3>
+<p>ابزار جستجو برای دسترسی سریع‌تر به اطلاعات</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◎</div>
+<h3>نام کاربری</h3>
+<p>امکان استفاده از نام کاربری در برنامه</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">✦</div>
+<h3>NOVA HUB</h3>
+<p>دسترسی به بخش‌های مختلف NOVA</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◉</div>
+<h3>رابط مدرن</h3>
+<p>ظاهر ساده، منظم و آبی نئونی</p>
+</article>
+
+</div>
+</section>
+
+<section class="container section" id="market">
+
+<div class="section-title">
+<small>NOVA MARKET</small>
+<h2>فروشگاه NOVA</h2>
+<p>محصولات دیجیتالی و آیتم‌های اختصاصی NOVA MARKET</p>
+</div>
+
+<div class="market-grid">
+
+<article class="market-card">
+
+<img src="octopus-blue.png" alt="بال اختاپوس آبی" loading="lazy">
+
+<div class="market-info">
+
+<h3>بال اختاپوس آبی</h3>
+<p>آیتم اختصاصی ماینکرفت</p>
+
+<div class="market-details">
+<span class="market-detail">فروشنده: kasra</span>
+<span class="market-detail">موجودی: ۱ عدد</span>
+</div>
+
+<div class="market-price">۳۰٬۰۰۰ تومان</div>
+
+<a class="market-buy" href="https://rubika.ir/kasracrsft_ir" target="_blank" rel="noopener">
+سفارش محصول ←
+</a>
+
+</div>
+</article>
+
+</div>
+
+<div class="market-note">
+<strong>راهنمای سفارش:</strong>
+پیش از پرداخت، موجودی و جزئیات محصول را از فروشنده تأیید کن.
+پس از هماهنگی و پرداخت، رسید و مبلغ پرداختی را برای فروشنده ارسال کن.
+تحویل محصول پس از تأیید پرداخت و هماهنگی انجام می‌شود.
+اگر محصول تحویل نشد یا سفارش با مشکل روبه‌رو شد، موضوع باید پیگیری شود.
+</div>
+
+</section>
+
+<section class="container download-section" id="download">
+
+<div class="download-panel">
+
+<div>
+<h2>وقت تجربه NOVA TOOLS است.</h2>
+<p>برای دریافت آخرین نسخه منتشرشده برنامه، از لینک زیر استفاده کن.</p>
+</div>
+
+<a class="btn btn-primary" href="https://github.com/ksrajwany120-spec/kasra.github.io/releases/latest" target="_blank" rel="noopener">
+دانلود آخرین نسخه NOVA TOOLS ↓
+</a>
+
+</div>
+</section>
+
+<section class="container section" id="community">
+
+<div class="section-title">
+<small>COMMUNITY & SUPPORT</small>
+<h2>ارتباط و پشتیبانی</h2>
+<p>برای دنبال کردن اخبار و ارتباط با ما، از طریق روبیکا اقدام کن.</p>
+</div>
+
+<div class="social-list">
+
+<a class="social" href="https://rubika.ir/kasracraftty" target="_blank" rel="noopener">
+
+<div class="social-left">
+<div class="social-icon">R</div>
+<div>
+<strong>@kasracraftty</strong>
+<small>کانال روبیکا</small>
+</div>
+</div>
+
+<span class="social-arrow">↗</span>
+</a>
+
+<a class="social" href="https://rubika.ir/kasracraft_ir" target="_blank" rel="noopener">
+
+<div class="social-left">
+<div class="social-icon">R</div>
+<div>
+<strong>@kasracraft_ir</strong>
+<small>صفحه روبیکا</small>
+</div>
+</div>
+
+<span class="social-arrow">↗</span>
+</a>
+
+</div>
+</section>
+
+<section class="container section" id="reviews">
+
+<div class="section-title">
+<small>USER REVIEWS</small>
+<h2>نظرات کاربران</h2>
+<p>تجربه کاربران از NOVA TOOLS</p>
+</div>
+
+<div class="reviews-box">
+
+<div class="reviews-icon">✦</div>
+
+<h3>نظرات کاربران</h3>
+<p>این بخش به‌زودی در دسترس قرار می‌گیرد.</p>
+
+<div class="coming-soon">به‌زودی</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+© 2026 <b>NOVA TOOLS</b> — All Rights Reserved.
+</div>
+</footer>
+
+<script>
+(() => {
+
+const loader = document.getElementById("nova-loader");
+const bar = document.getElementById("nova-progress-bar");
+const percent = document.getElementById("nova-percent");
+
+const duration = 1800;
+const start = Date.now();
+
+function updateLoading(){
+
+const elapsed = Date.now() - start;
+const progress = Math.min(elapsed / duration * 100, 100);
+
+bar.style.width = progress + "%";
+percent.textContent = Math.floor(progress) + "%";
+
+if(progress >= 100){
+
+loader.classList.add("hide");
+
+setTimeout(() => loader.remove(), 650);
+
+return;
+}
+
+requestAnimationFrame(updateLoading);
+}
+
+requestAnimationFrame(updateLoading);
+
+})();
+</script>
+
+</body>
+</html>
